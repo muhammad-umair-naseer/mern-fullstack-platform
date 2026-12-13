@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { requestReset, checkReset, completeReset } from './passwordReset.js';
 import { requireAuth } from '../../middleware/auth.js';
 import { createLimiter } from '../../middleware/rateLimiter.js';
 import { requireTurnstile } from '../../middleware/turnstile.js';
@@ -25,10 +26,19 @@ const codeEmailLimiter = createLimiter({
   message: 'Too many codes sent to this email today — please try again tomorrow',
 });
 
+router.use((_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 router.post('/register', codeLimiter, codeEmailLimiter, requireTurnstile('signup'), register);
 router.post('/verify', verifyLimiter, verify);
 router.post('/resend', codeLimiter, codeEmailLimiter, requireTurnstile('resend'), resend);
 router.post('/login', loginLimiter, requireTurnstile('login'), login);
+const handle = fn => (req, res, next) => fn(req, res).catch(next);
+router.post('/forgot-password', codeLimiter, codeEmailLimiter, requireTurnstile('password_reset'), handle(requestReset));
+router.post('/reset-password/verify', verifyLimiter, handle(checkReset));
+router.post('/reset-password', verifyLimiter, handle(completeReset));
 router.get('/me', requireAuth, me);
 router.post('/logout', requireAuth, logout);
 

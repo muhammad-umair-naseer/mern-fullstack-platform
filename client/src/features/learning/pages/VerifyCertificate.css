@@ -1,0 +1,40 @@
+.cert-lookup {
+  position: relative;
+  padding: clamp(1.4rem, 4vw, 3.4rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at top right, #b7753b1c, transparent 60%), var(--paper);
+  box-shadow: 0 24px 60px -28px #49332142, inset 0 0 0 6px var(--paper), inset 0 0 0 7px #ab69352b;
+}
+.cert-lookup-head, .cert-match h2, .cert-sample { display:flex; align-items:center; gap:.7rem; }
+.cert-lookup-head {
+  font: 600 .76rem var(--font-mono, monospace);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--copper);
+  padding-bottom:1.3rem;
+  margin-bottom:1.7rem;
+  border-bottom:1px solid var(--line-strong);
+}
+.cert-lookup label { font-size:1rem; font-weight:600; }
+.cert-lookup input {
+  display:block; width:100%; margin-top:.6rem; padding:1rem;
+  font: 1rem monospace; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid var(--line-strong); border-radius:10px; background:#ffffffa6; color:var(--ink);
+}
+.cert-lookup input:focus-visible { outline:2px solid var(--copper); outline-offset:2px; }
+.cert-lookup p, .cert-sample p { font-size:.9rem; line-height:1.55; color:var(--ink-2); margin:.7rem 0 1.6rem; }
+.cert-lookup .cert-check-error { color:#992322; }
+.cert-lookup .btn { width:100%; justify-content:center; gap:.65rem; }
+.cert-match h2 { font-size:1.45rem; color:#286046; }
+.cert-match dl { margin:1.25rem 0; }
+.cert-match dl div { display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; border-bottom:1px solid var(--line); }
+.cert-match dt { color:var(--ink-3); flex-shrink:0; }
+.cert-match dd { margin:0; font-weight:500; text-align:right; overflow-wrap:anywhere; }
+.cert-match button { background:none; border:0; cursor:pointer; color:var(--copper); display:block; margin:1rem auto 0; text-decoration:underline; }
+.cert-sample { margin-top:2rem; gap:1.4rem; max-width:26rem; }
+.cert-sample p { margin:0; }
+.cert-mini { flex:none; position:relative; transform:rotate(-5deg); width:110px; padding:10px; border:3px double #b67547; color:var(--copper); background:var(--paper); font:8px monospace; }
+.cert-mini i { display:block; height:2px; width:56%; margin:5px 0; background:var(--line-strong); }
+.cert-mini svg { position:absolute; right:8px; top:16px; }
+.cert-mini b { display:inline-block; background:#f9deb8; padding:2px; color:#633512; }

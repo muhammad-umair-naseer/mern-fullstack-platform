@@ -87,6 +87,11 @@
     box-shadow var(--dur-base) var(--ease-out-expo);
 }
 
+/* PasswordInput supplies its own accessible reveal button. */
+.lx-auth-input[type="password"]::-ms-reveal {
+  display: none;
+}
+
 .lx-auth-input::placeholder {
   color: var(--ink-4);
 }

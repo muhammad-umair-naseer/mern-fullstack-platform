@@ -42,6 +42,8 @@ const YourBot = lazy(() => import('./features/marketing/pages/YourBot.jsx'));
 const YourBotPrivacy = lazy(() => import('./features/marketing/pages/YourBotPrivacy.jsx'));
 const YourBotTerms = lazy(() => import('./features/marketing/pages/YourBotTerms.jsx'));
 const YourBotDataDeletion = lazy(() => import('./features/marketing/pages/YourBotDataDeletion.jsx'));
+const VerifyCertificate = lazy(() => import('./features/learning/pages/VerifyCertificate.jsx'));
+const ForgotPassword = lazy(() => import('./features/auth/pages/ForgotPassword.jsx'));
 
 // Learning platform
 const Login = lazy(() => import('./features/auth/pages/AuthForm.jsx').then((m) => ({ default: m.Login })));
@@ -122,6 +124,8 @@ export default function App() {
 
             {/* Playground & multiplayer games */}
             <Route path="/games" element={<Games />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/verify" element={<VerifyCertificate />} />
             <Route path="/games/:gameId" element={<GameFrame />} />
 
             {/* Learning platform */}

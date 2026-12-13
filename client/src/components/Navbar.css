@@ -169,6 +169,18 @@
 
 /* ── Digital Solutions Dropdown (Desktop) ─────────────────────────────── */
 
+.nav-courses { position: relative; }
+.nav-courses-row { display: flex; align-items: center; }
+.nav-courses-row button { display: grid; place-items: center; background: transparent; color: var(--ink-2); border: 0; cursor: pointer; padding: 8px 2px; }
+.nav-courses-row button[aria-expanded=true] svg { transform: rotate(180deg); }
+.nav-course-links { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 218px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 44px #2418081a; }
+.nav-course-links a { display: block; padding: 12px; font-size: 15px; color: var(--ink); border-radius: 10px; text-decoration: none; }
+.nav-course-links a:is(:hover,:focus-visible) { color: var(--copper); background: #b5693610; }
+@media (max-width:1080px) {
+  .nav-courses-row { justify-content: space-between; }
+  .nav-courses-row button { width: 48px; height: 48px; }
+  .nav-course-links { position: static; width: 100%; transform: none; border: 0; box-shadow: none; }
+}
 .nav-dropdown-item {
   position: relative;
 }

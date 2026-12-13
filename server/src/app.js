@@ -154,7 +154,7 @@ if (process.env.NODE_ENV === 'production') {
     // HTTP 404s rather than an indexable 200 containing a "not found" page.
     const lessonRoute = /^\/learn\/([^/]+)\/(?:lesson\/\d+|quiz\/\d+|final)\/?$/.exec(req.path);
     const knownLesson = lessonRoute && fs.existsSync(path.join(buildDir, 'learn', lessonRoute[1], 'index.html'));
-    const known = /^\/(?:login|signup|dashboard)\/?$/.test(req.path) || /^\/certificate\/[^/]+\/?$/.test(req.path) || knownLesson;
+    const known = /^\/(?:login|signup|dashboard|verify|forgot-password)\/?$/.test(req.path) || /^\/certificate\/[^/]+\/?$/.test(req.path) || knownLesson;
     return res.status(known ? 200 : 404).sendFile(shell);
   });
 }

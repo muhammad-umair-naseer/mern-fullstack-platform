@@ -233,6 +233,7 @@ const Footer = () => {
             <h3 className="cx-ft-label">Learn</h3>
             <ul>
               <li><Link to="/courses">All {COURSE_COUNT} free courses</Link></li>
+              <li><Link to="/verify">Verify Certificate</Link></li>
               <li><Link to="/learn/full-stack-web">Full-stack web</Link></li>
               <li><Link to="/learn/python-development">Python</Link></li>
               <li><Link to="/learn/wordpress-development">WordPress</Link></li>

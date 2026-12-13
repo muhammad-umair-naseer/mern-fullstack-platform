@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { getSecret } from '../../middleware/auth.js';
-import { sendVerificationCode } from './verificationMail.js';
+import { CODE_TTL_MIN, sendVerificationCode } from './verificationMail.js';
 import { isUserAdmin } from '../../middleware/auth.js';
 
 /**
@@ -10,7 +10,7 @@ import { isUserAdmin } from '../../middleware/auth.js';
  * generating, storing and expiring codes lives here rather than in the routes.
  */
 
-export const CODE_TTL_MIN = 30;
+export { CODE_TTL_MIN };
 export const MAX_CODE_ATTEMPTS = 5;
 export const RESEND_COOLDOWN_SEC = 60;
 // Five wrong codes lock the address for this long. Neither signing up again

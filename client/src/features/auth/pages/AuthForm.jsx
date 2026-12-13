@@ -5,6 +5,7 @@ import PageHero from '../../../components/PageHero.jsx';
 import AuthFormVisual from '../../../components/heroes/AuthFormVisual.jsx';
 import Seo from '../../../seo/Seo.jsx';
 import Turnstile, { turnstileOn } from '../../../components/Turnstile.jsx';
+import PasswordInput from './PasswordInput.jsx';
 
 const RESEND_COOLDOWN = 60;
 
@@ -88,7 +89,9 @@ const AuthForm = ({ mode }) => {
     setError('');
     setBusy(true);
     try {
-      await verify(pending.email, code.trim());
+      const submitted = code.trim();
+      setCode('');
+      await verify(pending.email, submitted);
       navigate(destination, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -154,6 +157,7 @@ const AuthForm = ({ mode }) => {
           lede={
             <>
               Check your email for a 6-digit code: <strong className="lx-auth-email">{pending.email}</strong>.
+              {' '}The code expires in 2 minutes.
             </>
           }
           visual={
@@ -270,9 +274,8 @@ const AuthForm = ({ mode }) => {
                 <label htmlFor="password" className="lx-auth-label">
                   Password
                 </label>
-                <input
+                <PasswordInput
                   id="password"
-                  type="password"
                   value={form.password}
                   onChange={update('password')}
                   required
@@ -283,6 +286,8 @@ const AuthForm = ({ mode }) => {
                 />
               </div>
 
+              {!isSignup && <Link className="lx-auth-textbtn" style={{ alignSelf: 'flex-end' }}
+                state={{ email: form.email }} to="/forgot-password">Forgot password?</Link>}
               <Turnstile ref={turnstileRef} action={isSignup ? 'signup' : 'login'} onToken={setToken} onFail={setCheckFailed} />
               <button type="submit" disabled={busy || (turnstileOn && !token)} className="btn lx-btn lx-auth-submit">
                 {busy ? 'Please wait…' : turnstileOn && !token ? (checkFailed ? 'Security check failed — retry above' : 'Checking your browser…') : isSignup ? 'Create account' : 'Sign in'}

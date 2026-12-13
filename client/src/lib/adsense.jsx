@@ -17,7 +17,7 @@ const IDLE_AFTER_LOAD_MS = 8000;
 
 // Sign-in, account, course-taking, certificates, admin and the YourBot app
 // pages never get ads.
-const PRIVATE = /^\/(login|signup|dashboard|admin|your-bot|whatsapp-bot|yourbot|certificate)(\/|$)|^\/learn\/[^/]+\/(lesson|quiz|final)(\/|$)/;
+const PRIVATE = /^\/(login|signup|forgot-password|verify|dashboard|admin|your-bot|whatsapp-bot|yourbot|certificate)(\/|$)|^\/learn\/[^/]+\/(lesson|quiz|final)(\/|$)/;
 export const adsAllowed = (pathname) => !PRIVATE.test(pathname);
 
 let added = false;

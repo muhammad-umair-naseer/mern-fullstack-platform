@@ -146,7 +146,7 @@ export const verify = async (req, res) => {
     const now = new Date().toISOString();
     const result = await db.prepare(
       `UPDATE users SET emailVerified = 1, verifyCode = NULL, verifyExpires = NULL,
-       verifyAttempts = 0, verifyLockUntil = NULL, updatedAt = ? WHERE id = ? AND verifyCode = ? AND emailVerified = 0`
+       verifyAttempts = 0, verifyLockUntil = NULL, verifySentAt = NULL, updatedAt = ? WHERE id = ? AND verifyCode = ? AND emailVerified = 0`
     ).run(now, user.id, user.verifyCode);
     if (!result.changes) return res.status(400).json({ message: 'Invalid or expired code' });
 

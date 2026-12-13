@@ -25,9 +25,11 @@ process.env.REDIS_DISABLED = 'true';
 process.env.SMTP_HOST = 'smtp.test.invalid'; process.env.SMTP_USER = 'test@example.com'; process.env.SMTP_PASS = 'synthetic';
 process.env.CONTACT_TO = 'contact@example.com'; process.env.ADMIN_ALERT_TO = 'admin@example.com';
 const codes = new Map();
+const otpMail = new Map();
 const nodemailer = (await import('nodemailer')).default;
 mock.method(nodemailer, 'createTransport', () => ({ sendMail: async message => {
-  const code = message.text?.match(/verification code is (\d{6})/); if (code) codes.set(message.to, code[1]);
+  const code = message.text?.match(/(?:verification|password reset) code is (\d{6})/);
+  if (code) { codes.set(message.to, code[1]); otpMail.set(message.to, message); }
   return { accepted: [message.to], rejected: [] };
 }, close() {} }));
 process.env.ADMIN_EMAIL ??= 'admin@example.com';
@@ -53,6 +55,9 @@ const api = async (method, path, { body, token } = {}) => {
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  if (path.startsWith('/api/auth/') && res.status < 400) {
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+  }
   const json = await res.json().catch(() => ({}));
   return { status: res.status, ...json };
 };
@@ -127,6 +132,49 @@ test('register, verify by code, sign in', async () => {
 
   const dup = await api('POST', '/api/auth/register', { body: learner });
   assert.ok(dup.status >= 400, 'duplicate email is rejected');
+});
+
+test('reset code and grant are single use, with two-minute OTPs and session revocation', async () => {
+  const email = 'reset-' + Date.now() + '@example.com';
+  const post = (path, fields = {}) => api('POST', '/api/auth/' + path, { body: { email, ...fields } });
+  const checkMail = async () => {
+    const row = await q('SELECT verifyExpires, verifySentAt FROM users WHERE email = ?').get(email);
+    assert.equal(Date.parse(row.verifyExpires) - Date.parse(row.verifySentAt), 120000);
+    assert.equal(otpMail.get(email).from.address, 'no-reply@cortexissolutionhub.com');
+    assert.match(otpMail.get(email).text, /2 minutes/);
+  };
+  const registered = await post('register', { name: 'Recovery Test', password: 'original-password' });
+  assert.deepEqual(Object.keys(registered).sort(), ['email','emailQueued','emailSent','message','needsVerification','status']);
+  assert.ok(!registered.message.includes(codes.get(email)));
+  await checkMail();
+  const signup = { code: codes.get(email) };
+  assert.equal((await post('reset-password/verify', signup)).status, 400);
+  const session = await post('verify', signup);
+  assert.ok(session.token);
+  const result = await post('forgot-password');
+  assert.deepEqual(Object.keys(result).sort(), ['message', 'status']);
+  assert.ok(!result.message.includes(codes.get(email)));
+  assert.deepEqual(await post('forgot-password', { email: 'unknown@example.com' }), result);
+  await checkMail();
+  assert.match(otpMail.get(email).subject, /Reset/);
+  const otp = { code: codes.get(email) };
+  await post('forgot-password');
+  assert.equal(codes.get(email), otp.code);
+  assert.equal((await post('verify', otp)).status, 400);
+  assert.equal((await post('reset-password/verify', { code: otp.code === '123456' ? '654321' : '123456' })).status, 400);
+  const grant = await post('reset-password/verify', otp);
+  assert.ok(grant.token);
+  assert.equal((await post('reset-password/verify', otp)).status, 400);
+  const update = { token: grant.token, password: 'changed-password', confirmPassword: 'changed-password' };
+  assert.equal((await post('reset-password', { ...update, confirmPassword: 'wrong' })).status, 400);
+  const race = await Promise.all([post('reset-password', update), post('reset-password', update)]);
+  assert.deepEqual(race.map(r => r.status).sort(), [200, 400]);
+  assert.equal((await api('GET', '/api/auth/me', { token: session.token })).status, 401);
+  assert.equal((await post('login', { password: 'original-password' })).status, 401);
+  assert.equal((await post('login', { password: update.password })).status, 200);
+  await post('forgot-password');
+  await q('UPDATE users SET verifyExpires = ? WHERE email = ?').run(new Date(0).toISOString(), email);
+  assert.equal((await post('reset-password/verify', { code: codes.get(email) })).status, 400);
 });
 
 test('catalogue lists seeded courses', async () => {

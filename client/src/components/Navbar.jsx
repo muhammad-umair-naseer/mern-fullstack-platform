@@ -41,6 +41,8 @@ const Navbar = () => {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const coursesRef = useRef(null);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
@@ -64,6 +66,7 @@ const Navbar = () => {
 
   // Close menus on route change
   useEffect(() => {
+    setCoursesOpen(false);
     setOpen(false);
     setSolutionsOpen(false);
   }, [pathname]);
@@ -73,17 +76,19 @@ const Navbar = () => {
     document.documentElement.classList.toggle('lx-lock', open);
     const onKey = (e) => {
       if (e.key === 'Escape') {
+        setCoursesOpen(false);
         setOpen(false);
         setSolutionsOpen(false);
       }
     };
-    if (open || solutionsOpen) window.addEventListener('keydown', onKey);
+    if (open || solutionsOpen || coursesOpen) window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, solutionsOpen]);
+  }, [open, solutionsOpen, coursesOpen]);
 
   // Click outside to close desktop dropdown
   useEffect(() => {
     const handleClickOutside = (e) => {
+      if (!coursesRef.current?.contains(e.target)) setCoursesOpen(false);
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setSolutionsOpen(false);
       }
@@ -104,6 +109,7 @@ const Navbar = () => {
   };
 
   const close = () => {
+    setCoursesOpen(false);
     setOpen(false);
     setSolutionsOpen(false);
   };
@@ -236,10 +242,19 @@ const Navbar = () => {
             </li>
 
             {/* 5. Courses */}
-            <li style={{ '--i': 4 }}>
-              <NavLink to="/courses" className="nav-link" onClick={close} data-intro>
-                Courses
-              </NavLink>
+            <li style={{ '--i': 4 }} className="nav-courses" ref={coursesRef}
+              onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setCoursesOpen(false); }}
+              onMouseLeave={() => { if (!open && !coursesRef.current?.contains(document.activeElement)) setCoursesOpen(false); }}>
+              <div className="nav-courses-row" data-intro>
+                <NavLink to="/courses" className="nav-link" onClick={close}
+                  onPointerEnter={e => { if (!open && e.pointerType === 'mouse') setCoursesOpen(true); }}>Courses</NavLink>
+                <button type="button" aria-expanded={coursesOpen} aria-label="Courses menu"
+                  onClick={() => setCoursesOpen(v => !v)}><ChevronDown size={16} aria-hidden="true" /></button>
+              </div>
+              <div className="nav-course-links" hidden={!coursesOpen}>
+                <Link to="/courses" onClick={close}>Browse courses</Link>
+                <Link to="/verify" onClick={close}>Verify Certificate</Link>
+              </div>
             </li>
 
             {/* 6. Apply Now (Internships Form) */}

@@ -152,8 +152,8 @@ const CertificateView = () => {
         <p className="cxc-missing-lede">
           Codes look like <span className="font-mono">CTX-XXXX-XXXXXX</span>.
         </p>
-        <Link to="/courses" className="lx-link">
-          Browse courses <ArrowRight size={16} aria-hidden="true" />
+        <Link to="/verify" className="lx-link">
+          Check another ID <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </main>
     );
