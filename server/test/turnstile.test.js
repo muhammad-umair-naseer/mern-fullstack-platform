@@ -43,8 +43,9 @@ test('turnstile client report: logs only a known action, a short code and the br
   };
   try {
     assert.equal(send({ action: 'signup', code: '600010' }), 204);
+    assert.equal(send({ action: 'password_reset', code: '300030' }, 'Mozilla/5.0 Firefox/140.0'), 204);
     assert.equal(send({ action: 'signup', code: 'x\ninjected' }), 204);
     assert.equal(send({ action: 'nope', code: '1' }), 204);
   } finally { console.warn = warn; }
-  assert.deepEqual(lines, ['[turnstile-client] action=signup code=600010 browser=edge']);
+  assert.deepEqual(lines, ['[turnstile-client] action=signup code=600010 browser=edge', '[turnstile-client] action=password_reset code=300030 browser=firefox']);
 });

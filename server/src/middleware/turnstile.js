@@ -47,7 +47,7 @@ export const requireTurnstile = action => async (req, res, next) => {
 // Browser-side failures (client/src/components/Turnstile.jsx) never reach
 // siteverify, so the widget beacons its error code here. Only the action, the
 // code and the browser family are logged: no IP, no full user agent.
-const ACTIONS = new Set(['signup', 'login', 'resend', 'contact', 'internship']);
+const ACTIONS = new Set(['signup', 'login', 'resend', 'password_reset', 'contact', 'internship']);
 const browser = ua => (/Edg\//.test(ua) ? 'edge' : /OPR\//.test(ua) ? 'opera' : /Firefox\//.test(ua) ? 'firefox'
   : /Chrome\//.test(ua) ? 'chrome' : /Safari\//.test(ua) ? 'safari' : 'other');
 export const turnstileReport = (req, res) => {
