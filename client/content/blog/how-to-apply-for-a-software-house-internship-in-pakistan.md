@@ -27,6 +27,8 @@ Apply between March and May for a summer place, send a one page CV with a link s
 ![Architectural Blueprint and Learning Stages for How to apply for a software house internship in Pakistan — Cortexis Roadmap Diagram](/blog/diagrams/how-to-apply-for-a-software-house-internship-in-pakistan-architecture.webp)
 *Figure 1: Complete step-by-step architectural workflow and technical execution stages for How to apply for a software house internship in Pakistan.*
 
+If you are also applying for permanent graduate roles, our [guide to software engineering jobs in Pakistan for freshers](/blog/software-engineering-jobs-pakistan-freshers) covers job titles, portfolio examples, interview preparation and salary context.
+
 ## The summer window closes earlier than you think
 
 Students apply when their exams finish. Companies decide who they are taking weeks before that. Those two facts are the whole problem.
