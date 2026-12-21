@@ -18,9 +18,13 @@ takeaway2: "Write at least one test the agent did not suggest."
 takeaway3: "Practise explaining a change from memory before you put it in your portfolio."
 ---
 
-Your first assignment is to give shoppers free delivery on orders of **Rs 2,000 or more**. An AI coding agent writes the rule and tests it with a Rs 1,500 basket and a Rs 2,500 basket. Both tests pass. You open the app, add exactly Rs 2,000 worth of items and still get charged for delivery.
+If an AI coding agent can build a feature and test it in minutes, **what should you spend your time learning as a junior developer?**
 
-The agent used `>` where the shop needed `>=`. One missing character matters to every customer at the threshold. Spotting it starts with a skill you can practise on your very first project.
+Start with code review. When an agent tells you “all tests passed,” can you tell which parts of the task it actually tested? Can you think of a case it missed?
+
+Imagine you're reviewing an online shop's checkout. The shop promises free delivery on orders of **Rs 2,000 or more**. The agent tested Rs 1,500 and Rs 2,500. Both worked. You try exactly Rs 2,000 and the shop still charges you for delivery.
+
+The agent wrote “more than Rs 2,000” and left out “or equal to.” You caught the mistake by reading the requirement and choosing your own test. That's one of seven skills you can practise while learning to work with AI coding agents.
 
 ## What is an AI coding agent and how does it work?
 
@@ -75,7 +79,7 @@ Suppose the shop confirms that the **subtotal after discounts** determines eligi
 | Rs 2,001 | Rs 0 | Rs 2,001 | Free |
 | Rs 2,100 | Rs 200 | Rs 1,900 | Standard fee |
 
-The second row catches the wrong comparison. The last catches a different mistake, checking the original basket value before applying the voucher.
+The second row catches the bug from the opening example. In code, `total > 2000` excludes exactly Rs 2,000, while `total >= 2000` includes it. The last row catches a different mistake, checking the original basket value before applying the voucher.
 
 **Try this prompt in a practice repository.**
 
