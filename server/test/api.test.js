@@ -277,12 +277,19 @@ test('play the whole course through to a certificate', async () => {
     const chapterQuiz = await api('GET', `/api/learn/quiz/chapter/${chapter.id}`, { token });
     if (chapterQuiz.status === 404) continue;
     assert.equal(chapterQuiz.status, 200, JSON.stringify(chapterQuiz));
+    // First chapter only: the learn API allows 300 requests a minute and this test is near it.
+    const lastTopic = chapter === chapters[0] && `/api/learn/lessons/${lessons.at(-1).id}`;
+    if (lastTopic) {
+      const owed = await api('GET', lastTopic, { token });
+      assert.equal(owed.data.chapterQuizOwed?.chapterId, chapter.id, "the chapter's last topic leads to its owed quiz");
+    }
     const pass = await api('POST', `/api/learn/quiz/chapter/${chapter.id}`, {
       token,
       body: { answers: await answersFor(chapterQuiz.data.questions) },
     });
     assert.equal(pass.status, 200, JSON.stringify(pass));
     assert.equal(pass.data.passed, true);
+    if (lastTopic) assert.equal((await api('GET', lastTopic, { token })).data.chapterQuizOwed, null, 'a passed chapter quiz is no longer owed');
   }
 
   const userId = (await q('SELECT id FROM users WHERE email = ?').get(learner.email)).id;

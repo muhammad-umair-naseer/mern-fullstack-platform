@@ -213,7 +213,9 @@ const LessonView = () => {
   }, [markRead]);
 
   const goNext = useCallback(() => {
-    if (lesson?.next) navigate(`/learn/${slug}/lesson/${lesson.next.id}`);
+    // The chapter's last topic goes to its quiz first; the next chapter is locked until it is passed.
+    if (lesson?.chapterQuizOwed) navigate(`/learn/${slug}/quiz/${lesson.chapterQuizOwed.chapterId}`);
+    else if (lesson?.next) navigate(`/learn/${slug}/lesson/${lesson.next.id}`);
     else navigate(`/learn/${slug}`);
   }, [lesson, navigate, slug]);
 
@@ -243,7 +245,11 @@ const LessonView = () => {
 
   const pad = (n) => String(n).padStart(2, '0');
   const clock = (s) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
-  const nextLabel = lesson.next ? 'Next topic' : 'Finish chapter';
+  const nextLabel = lesson.chapterQuizOwed
+    ? `Take the Chapter ${lesson.chapterQuizOwed.position} quiz`
+    : lesson.next
+    ? 'Next topic'
+    : 'Finish chapter';
 
   return (
     <main className="cx-lv">

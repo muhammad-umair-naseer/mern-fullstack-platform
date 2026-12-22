@@ -61,6 +61,21 @@ export const getLesson = async (req, res) => {
       .get(req.user.id, lesson.id)
   );
 
+  // A chapter's last topic leads to that chapter's quiz while it is unpassed;
+  // the next chapter's first topic stays locked until then.
+  let chapterQuizOwed = null;
+  if (ordered[index + 1]?.cp !== lesson.chapterPosition) {
+    const { n } = await db
+      .prepare('SELECT COUNT(*) AS n FROM quiz_questions WHERE chapterId = ? AND lessonId IS NULL')
+      .get(lesson.chapterId);
+    const passed =
+      n > 0 &&
+      (await db
+        .prepare('SELECT 1 AS ok FROM quiz_attempts WHERE userId = ? AND chapterId = ? AND passed = 1 LIMIT 1')
+        .get(req.user.id, lesson.chapterId));
+    if (n > 0 && !passed) chapterQuizOwed = { chapterId: lesson.chapterId, position: lesson.chapterPosition };
+  }
+
   res.json({
     data: {
       ...lesson,
@@ -74,6 +89,7 @@ export const getLesson = async (req, res) => {
       totalLessons: ordered.length,
       prev: index > 0 ? ordered[index - 1] : null,
       next: index < ordered.length - 1 ? ordered[index + 1] : null,
+      chapterQuizOwed,
     },
   });
 };

@@ -289,11 +289,22 @@ const CourseOutline = () => {
       : `One attempt, ${examRules.minutes} minutes. If you don't pass, you can retake once after ${examRules.retakeAfterDays} days.`;
 
   // Resume at the first lesson that is both unfinished AND unlocked, so the
-  // button never points at something the server will refuse.
+  // button never points at something the server will refuse. A chapter whose
+  // topics are all done but whose quiz is not passed resumes at that quiz;
+  // otherwise Continue fell back to topic 1 and learners looped.
   const allLessons = course.chapters.flatMap((c) => c.lessons);
-  const resumeLesson =
-    allLessons.find((l) => !done.has(l.id) && lessonGate(l.id)?.unlocked !== false) ||
-    allLessons[0];
+  let resumeLesson = null;
+  let owedQuizChapter = null;
+  for (const ch of course.chapters) {
+    resumeLesson = ch.lessons.find((l) => !done.has(l.id) && lessonGate(l.id)?.unlocked !== false) || null;
+    if (resumeLesson) break;
+    const qg = quizGate(ch.id);
+    if (enrolled && ch.quizCount > 0 && qg?.unlocked && !qg.passed) {
+      owedQuizChapter = ch;
+      break;
+    }
+  }
+  if (!resumeLesson && !owedQuizChapter) resumeLesson = allLessons[0];
 
   // The hero card's route: each chapter cleared or not, how far into it the
   // learner is, and which row they are on (a chapter, then the final, then
@@ -322,6 +333,7 @@ const CourseOutline = () => {
   // One chapter starts open: the one holding the learner's next topic, or
   // the first. The rest are a scannable list of twelve titles.
   const startId =
+    (enrolled && owedQuizChapter?.id) ||
     (enrolled && course.chapters.find((c) => c.lessons.some((l) => l.id === resumeLesson?.id))?.id) ||
     course.chapters[0]?.id;
   const isOpen = (id) => opened[id] ?? id === startId;
@@ -386,8 +398,13 @@ const CourseOutline = () => {
                 <ProgressBar percent={progress.percent} />
               </div>
               <div className="lx-ph-actions">
-                <Link to={`/learn/${slug}/lesson/${resumeLesson.id}`} className="btn lx-btn">
-                  {progress.completed === 0
+                <Link
+                  to={owedQuizChapter ? `/learn/${slug}/quiz/${owedQuizChapter.id}` : `/learn/${slug}/lesson/${resumeLesson.id}`}
+                  className="btn lx-btn"
+                >
+                  {owedQuizChapter
+                    ? `Take the Chapter ${owedQuizChapter.position} quiz`
+                    : progress.completed === 0
                     ? 'Start learning'
                     : progress.completed >= progress.total
                     ? 'Review the course'
