@@ -8,6 +8,7 @@ const cfg = require('./config');
 const { randomId, sanitizeText, sanitizeCountry, sanitizeSkin } = require('./util');
 const Player = require('./Player');
 const RoomManager = require('./RoomManager');
+const { createAssets, keepBeside } = require('./assets');
 const Store = require('./store');
 const { Accounts } = require('./accounts');
 const { Leaderboards } = require('./leaderboards');
@@ -46,6 +47,7 @@ const MIME = {
 };
 
 const store = new Store(path.resolve(__dirname, '..', cfg.DATA_FILE));
+const assets = createAssets({ js: path.join(PUBLIC_DIR, 'js'), css: path.join(PUBLIC_DIR, 'css') }, { keepDir: keepBeside(path.resolve(__dirname, '..', cfg.DATA_FILE)) });
 const accounts = new Accounts(store);
 const boards = new Leaderboards(accounts);
 const manager = new RoomManager({ accounts, boards });
@@ -177,7 +179,7 @@ function profileView(acc) {
 
 function sendHtml(res, status, html, cacheControl = 'no-cache') {
   res.writeHead(status, { 'Content-Type': MIME['.html'], 'Cache-Control': cacheControl });
-  res.end(html);
+  res.end(assets.tag(html));
 }
 
 /** A social card: PNG when the rasteriser is installed (cached), else the SVG itself. */
@@ -495,7 +497,7 @@ function serveStatic(req, res) {
     }
     const html = cachedPage(`embed:${origin}:${q.get('passage') || ''}`, 60000, () => pages.embedPage({ origin, passage: passages.byId(q.get('passage')) }));
     res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'Content-Security-Policy': 'frame-ancestors *' });
-    return res.end(html);
+    return res.end(assets.tag(html));
   }
   if (urlPath === '/embed.js') {
     res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*' });
@@ -601,6 +603,12 @@ function serveStatic(req, res) {
     res.writeHead(301, { Location: m[1] === 'rankings' ? '/leaderboard' : '/how' });
     return res.end();
   }
+  if (assets.serve(req, res, urlPath)) return;
+  if (urlPath === '/sw.js') {   // one worker per release: its cache holds that release's code and no other
+    const sw = fs.readFileSync(path.join(PUBLIC_DIR, 'sw.js'), 'utf8').replace('__VERSION__', assets.version).replace("['__CODE__']", JSON.stringify(assets.urls));
+    res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-store' });
+    return res.end(sw);
+  }
   const filePath = path.normalize(path.join(PUBLIC_DIR, urlPath));
   if (!filePath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403);
@@ -614,6 +622,7 @@ function serveStatic(req, res) {
       return sendHtml(res, 404, indexHtml(origin));
     }
     const ext = path.extname(filePath).toLowerCase();
+    if (ext === '.html') return sendHtml(res, 200, fs.readFileSync(filePath, 'utf8'));
     // Code (css/js/manifest) must never be served stale: the browser revalidates
     // every time and gets a cheap 304 while nothing has changed. Only art that
     // rarely changes is allowed to sit in the cache.

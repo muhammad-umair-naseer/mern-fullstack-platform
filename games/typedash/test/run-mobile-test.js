@@ -50,7 +50,7 @@ const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const icon = await fetch(`${base}/icons/icon-192.png`);
   assert.ok(/immutable/.test(icon.headers.get('cache-control')), 'icons may stay cached');
   const swBody = await (await fetch(`${base}/sw.js`)).text();
-  assert.ok(/network first|fetch\(req\)/.test(swBody) && /\(css\|js\)/.test(swBody), 'the worker fetches the app code from the network first');
+  assert.ok(/const CACHE = 'typedash-[0-9a-f]{12}'/.test(swBody) && /"\/v\/[0-9a-f]{12}\/js\/main\.js"/.test(swBody), 'the worker and its cache belong to one release (server/assets.js)');
   console.log('✓ caching: css/js revalidate (304), icons immutable, worker takes code from the network first');
   const home = await (await fetch(`${base}/app`)).text();
   assert.ok(home.includes('rel="manifest"') && home.includes('apple-touch-icon'), 'manifest + apple icon linked');

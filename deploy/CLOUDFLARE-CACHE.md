@@ -32,14 +32,25 @@ normally purge ki zaroorat nahi. Local edit save karna production deployment nah
 
 Recheck current rules when changing this policy; dashboard settings can drift.
 
+## Game code has versioned addresses (since 28 December 2026)
+
+Pages of the four games load css and js only from `/v/<version>/...`, where the
+version is a hash of that game's code (`games/*/server/assets.js`). A changed file
+gets a new address, so it needs no purge, and `/v/` is outside the 2-hour rule: the
+server's own `immutable` header applies. The last 6 releases stay available from
+the game's data volume (`/data/releases`) for players with a page already open.
+The old addresses (`/js/...`, `/css/...`) still answer for pages opened before
+this change and are still purged. After every release
+`deploy/server/check-games.sh` compares the live code in a real browser.
+
 ## Before and after a release
 
 1. Identify changed/deleted cached public URLs. Include exact query-string variants
    used by pages (for example favicon URLs with `?v=2`). Do not ignore query strings
    in cache keys merely to simplify invalidation.
 2. If a changed asset gets a new content hash and pages reference the new URL,
-   normally no purge is needed for that new asset. Do not assume game filenames
-   are versioned: `/js/main.js` and `/css/style.css` currently keep their names.
+   normally no purge is needed for that new asset. Game pictures and the
+   TypeDash embed loader (`/embed.js`) keep their names.
 3. Deploy first, confirm readiness, and confirm the origin serves the new content.
 4. Purge changed/deleted same-URL assets through the domain's Cloudflare cache
    purge controls, using Custom Purge / URL-based purge. Supply full HTTPS URLs;

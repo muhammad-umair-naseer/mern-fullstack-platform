@@ -8,6 +8,7 @@ const { WebSocketServer } = require('ws');
 
 const cfg = require('./config');
 const Store = require('./store');
+const { createAssets, keepBeside } = require('./assets');
 const { Accounts, cleanName, cleanCountry, CATALOGUE, AVATARS, AVATAR_UNLOCKS } = require('./accounts');
 const { Boards, META } = require('./boards');
 const Ratings = require('./ratings');
@@ -28,11 +29,12 @@ const manager = new RoomManager({ bank, ratings, accounts });
 /* ---------------- static files, served from memory ---------------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const files = new Map();
+const assets = createAssets({ js: path.join(ROOT, 'public', 'js'), css: path.join(ROOT, 'public', 'css'), 'shared/scoring.js': path.join(ROOT, 'shared', 'scoring.js') }, { keepDir: keepBeside(cfg.DATA_FILE) });
 
 function loadStatic() {
   files.clear();
   const add = (urlPath, abs) => {
-    const body = fs.readFileSync(abs);
+    const body = path.extname(abs) === '.html' ? Buffer.from(assets.tag(fs.readFileSync(abs, 'utf8'))) : fs.readFileSync(abs);
     const type = TYPES[path.extname(abs)] || 'application/octet-stream';
     files.set(urlPath, { body, gz: zlib.gzipSync(body, { level: 9 }), type, etag: '"' + crypto.createHash('sha1').update(body).digest('hex').slice(0, 16) + '"' });
   };
@@ -307,6 +309,7 @@ async function route(req, res) {
   if (solo && req.method === 'POST') return soloStep(req, res, solo[1]);
   if (url.pathname === '/healthz') return json(res, 200, { ok: true, ...manager.stats(), bank: bank.version });
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Method not allowed.' });
+  if (assets.serve(req, res, (req.url || '/').split('?')[0])) return;
   if (cfg.DEV) loadStatic();
   const f = files.get(url.pathname);
   if (!f) return json(res, 404, { error: 'Not found.' });

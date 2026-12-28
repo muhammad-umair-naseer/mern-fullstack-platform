@@ -62,7 +62,7 @@ function fakeSite(gameOrigin) {
 }
 
 const creds = (key = 'td_account_v1') => new Function(`try { return JSON.parse(localStorage.getItem('${key}')); } catch (_) { return null; }`);
-const cxCall = (fn, ...args) => new Function('args', `return import('/js/cx-auth.js').then(({ cxAuth }) => (${fn})(cxAuth, ...args));`);
+const cxCall = (fn, ...args) => new Function('args', `return import(document.querySelector('script[src*="/js/cx-connect.js"]').src.replace('cx-connect', 'cx-auth')).then(({ cxAuth }) => (${fn})(cxAuth, ...args));`);
 
 (async () => {
   await new Promise((r) => (server.listening ? r() : server.once('listening', r)));
@@ -134,7 +134,7 @@ const cxCall = (fn, ...args) => new Function('args', `return import('/js/cx-auth
     assert.strictEqual(ok.id, 'cx_901');
     assert.strictEqual(ok.cortexisName, 'Direct Player Naseer');
     assert.strictEqual(ok.ranked, true);
-    await page.evaluate(() => import('/js/cx-auth.js').then(({ cxAuth }) => { window.events = []; cxAuth.onChange((s, reason) => window.events.push({ reason })); }));
+    await page.evaluate(() => import(document.querySelector('script[src*="/js/cx-connect.js"]').src.replace('cx-connect', 'cx-auth')).then(({ cxAuth }) => { window.events = []; cxAuth.onChange((s, reason) => window.events.push({ reason })); }));
     const stored = await page.evaluate(creds());
     assert.strictEqual(stored.id, 'cx_901', 'the game session is stored where the game reads it');
     const acc = accounts.accounts.cx_901;

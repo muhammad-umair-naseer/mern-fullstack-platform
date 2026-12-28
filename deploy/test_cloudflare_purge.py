@@ -30,6 +30,21 @@ class CacheTests(unittest.TestCase):
             self.assertFalse(purger.eligible(url), url)
         self.assertTrue(purger.eligible(BASE + "/vendor/standard_fonts/LiberationSans-Regular.ttf"))
 
+    def test_purge_covers_the_copies_with_an_origin_header(self):
+        url = "https://typedash.cortexissolutionhub.com/js/main.js"
+        self.assertEqual(purger.purge_entries([url]), [
+            url,
+            {"url": url, "headers": {"Origin": BASE}},
+            {"url": url, "headers": {"Origin": "https://typedash.cortexissolutionhub.com"}}])
+        self.assertEqual(len(purger.purge_entries([BASE + "/favicon.ico"])), 2)
+
+    def test_verify_fails_when_only_the_origin_copy_is_old(self):
+        url = "https://typedash.cortexissolutionhub.com/js/main.js"
+        fetch = lambda u, host=None, origin=None: (b"200", "old" if origin else "new")
+        with patch.object(purger, "fetch_content", fetch), patch.object(purger.time, "sleep"):
+            with self.assertRaisesRegex(RuntimeError, "Origin: https"):
+                purger.verify([url], {url: "new"})
+
     def test_changed_deleted_new_and_rollback_urls(self):
         old = {"unchanged": "a", "changed": "b", "deleted": "c"}
         new = {"unchanged": "a", "changed": "d", "new": "e"}
@@ -81,7 +96,7 @@ class CacheTests(unittest.TestCase):
 
         with patch.object(purger, "build_opener", return_value=FakeOpener()), patch.object(purger.time, "sleep"):
             purger.purge(urls, "a" * 32, "dummy-test-token")
-        self.assertEqual([len(r["files"]) for r in requests], [100, 100, 1])
+        self.assertEqual([len(r["files"]) for r in requests], [100, 100, 100, 2])   # a 429 retry, then 101 URLs x 2 copies
         self.assertTrue(all(set(r) == {"files"} for r in requests))
 
     def test_api_failure_is_not_reported_as_success(self):
@@ -99,7 +114,7 @@ class CacheTests(unittest.TestCase):
                 purger.verify([BASE + "/favicon.ico"], {BASE + "/favicon.ico": "new-hash"})
 
     def test_deleted_asset_checks_origin_fallback(self):
-        with patch.object(purger, "fetch_content", side_effect=[(b"200", "html"), (b"200", "html")]) as fetch:
+        with patch.object(purger, "fetch_content", return_value=(b"200", "html")) as fetch:
             purger.verify([BASE + "/assets/deleted.js"], {})
         self.assertIn("127.0.0.1:5000", fetch.call_args_list[0].args[0])
 

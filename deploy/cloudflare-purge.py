@@ -5,6 +5,7 @@ Python standard library only. Never sends purge_everything. Credentials are read
 from a protected file, never command-line arguments. See CLOUDFLARE-AUTOPURGE.md.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import grp
@@ -137,12 +138,28 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def origins(url):
+    """Origin headers our pages send for this file; None is a request without one.
+
+    Cloudflare keeps a separate copy per Origin. Browsers send it for module
+    scripts and fonts, not for plain scripts, styles and images. A purge by URL
+    alone clears only the copy without it.
+    """
+    return [None] + sorted({"https://" + urlsplit(url).netloc, "https://" + DOMAIN})
+
+
+def purge_entries(urls):
+    return [url if origin is None else {"url": url, "headers": {"Origin": origin}}
+            for url in urls for origin in origins(url)]
+
+
 def purge(urls, zone, token):
     if not all(eligible(u) for u in urls):
         raise RuntimeError("Refusing purge outside the recorded static URL allowlist.")
     opener = build_opener(NoRedirect())
-    for offset in range(0, len(urls), 100):
-        batch = urls[offset:offset + 100]
+    entries = purge_entries(urls)
+    for offset in range(0, len(entries), 100):
+        batch = entries[offset:offset + 100]
         req = Request("https://api.cloudflare.com/client/v4/zones/" + zone + "/purge_cache",
                       data=json.dumps({"files": batch}).encode(), method="POST",
                       headers={"Authorization": "Bearer " + token,
@@ -164,16 +181,18 @@ def purge(urls, zone, token):
                     time.sleep(5 * (attempt + 1))
                     continue
                 raise RuntimeError("Cloudflare connection failed; state was not advanced.") from None
-        print("Purge API accepted %d URLs." % len(batch), flush=True)
-        if offset + 100 < len(urls):
+        print("Purge API accepted %d cached copies." % len(batch), flush=True)
+        if offset + 100 < len(entries):
             time.sleep(1)
 
 
-def fetch_content(url, host=None):
+def fetch_content(url, host=None, origin=None):
     command = ["curl", "--silent", "--show-error", "--max-time", "25",
                "--header", "Accept-Encoding: identity", "--write-out", "\n%{http_code}"]
     if host:
         command.extend(["--header", "Host: " + host, "--header", "X-Forwarded-Proto: https"])
+    if origin:
+        command.extend(["--header", "Origin: " + origin])
     result = subprocess.run(command + [url], capture_output=True, timeout=30)
     body, _, status = result.stdout.rpartition(b"\n")
     if result.returncode or not re.fullmatch(rb"[1-5][0-9]{2}", status):
@@ -181,36 +200,39 @@ def fetch_content(url, host=None):
     return status, hashlib.sha256(body).hexdigest()
 
 
-def verify(urls, expected):
-    # Verify all changed/deleted URLs, not just whether CF reports HIT.
-    for index, url in enumerate(urls, 1):
-        if url in expected:
-            target = (b"200", expected[url])
-        else:
-            # A removed URL may correctly return an SPA fallback with status 200.
-            # Match the actual current origin rather than accepting any 200 page.
-            parsed = urlsplit(url)
-            port = next(s[2] for s in SERVICES.values() if s[1] == parsed.netloc)
-            local = "http://127.0.0.1:%d%s" % (port, parsed.path)
-            if parsed.query:
-                local += "?" + parsed.query
-            target = fetch_content(local, parsed.netloc)
-            if target[0].startswith(b"5"):
-                raise RuntimeError("Origin error for removed asset: " + url)
-        good = False
+def verify_one(url, expected):
+    """Every copy of a changed/deleted URL, not just whether CF reports HIT."""
+    if url in expected:
+        target = (b"200", expected[url])
+    else:
+        # A removed URL may correctly return an SPA fallback with status 200.
+        # Match the actual current origin rather than accepting any 200 page.
+        parsed = urlsplit(url)
+        port = next(s[2] for s in SERVICES.values() if s[1] == parsed.netloc)
+        local = "http://127.0.0.1:%d%s" % (port, parsed.path)
+        if parsed.query:
+            local += "?" + parsed.query
+        target = fetch_content(local, parsed.netloc)
+        if target[0].startswith(b"5"):
+            raise RuntimeError("Origin error for removed asset: " + url)
+    for origin in origins(url):
         for attempt in range(3):
             try:
-                good = fetch_content(url) == target
+                if fetch_content(url, origin=origin) == target:
+                    break
             except RuntimeError:
-                good = False
-            if good:
-                break
+                pass
             if attempt < 2:
                 time.sleep(2)
-        if not good:
-            raise RuntimeError("Public content verification failed: " + url)
-        if index % 25 == 0 or index == len(urls):
-            print("Verified public content: %d/%d URLs." % (index, len(urls)), flush=True)
+        else:
+            raise RuntimeError("Public content verification failed: %s (Origin: %s)" % (url, origin))
+
+
+def verify(urls, expected):
+    with ThreadPoolExecutor(8) as pool:
+        for _ in pool.map(lambda url: verify_one(url, expected), urls):
+            pass
+    print("Verified public content: %d URLs, with and without an Origin header." % len(urls), flush=True)
 
 
 def main():

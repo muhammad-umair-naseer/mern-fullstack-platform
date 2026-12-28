@@ -18,7 +18,7 @@ const params = new URLSearchParams(location.search);
 (function dress() {
   const add = (attrs) => { const l = document.createElement('link'); Object.assign(l, attrs); document.head.appendChild(l); };
   add({ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap' });
-  add({ rel: 'stylesheet', href: '/css/embed.css' });
+  add({ rel: 'stylesheet', href: new URL('../css/embed.css', import.meta.url).href });
   const brand = document.querySelector('.brand');
   if (brand) brand.innerHTML = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span>Type<em>Dash</em></span>';
   // a small car rides the front of each progress bar

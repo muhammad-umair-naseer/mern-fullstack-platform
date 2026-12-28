@@ -60,6 +60,8 @@ for i in $(seq 1 45); do
     fi
     echo "Website is ready."
     docker compose ps
+    # The games sign in through the website: make sure they still can.
+    bash "$APP_DIR/deploy/server/check-games.sh"
     exit 0
   fi
   sleep 2

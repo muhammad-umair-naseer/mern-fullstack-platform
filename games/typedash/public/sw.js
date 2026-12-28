@@ -1,11 +1,14 @@
 /* TypeDash service worker: makes the game installable and fast to reopen.
  * - navigations: network first, falling back to the cached shell when offline
- * - the app's code (css/js): network first, so a reload can never boot stale code
+ * - the app's code (/v/<version>/...): cache first; an address never changes its content
  * - icons, fonts and photographs: stale-while-revalidate, for speed and offline use
  * - never caches /api, /og, /r or the socket
  * Push notifications (streak reminders) are handled at the bottom. */
-const CACHE = 'typedash-v5';
-const SHELL = ['/', '/app', '/manifest.webmanifest', '/icons/icon-192.png'];
+// The server fills in both (server/index.js), so every release is a new worker
+// with its own cache, and activating it deletes the caches of the others.
+const CACHE = 'typedash-__VERSION__';
+const CODE = ['__CODE__'];
+const SHELL = ['/', '/app', '/manifest.webmanifest', '/icons/icon-192.png', ...CODE];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
@@ -15,7 +18,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-const isAsset = (url) => /^\/(css|js|icons|fonts|img)\//.test(url.pathname) || url.pathname === '/manifest.webmanifest';
+const isAsset = (url) => /^\/(v|icons|fonts|img)\//.test(url.pathname) || url.pathname === '/manifest.webmanifest';
 /** The game and its own pages (/app/garage, ...) share one document: one cached shell. */
 const shellOf = (path) => (/^\/app(\/|$)/.test(path) ? '/app' : '/');
 const never = (url) => /^\/(api|og|r)\//.test(url.pathname) || url.pathname === '/sw.js';
@@ -27,22 +30,13 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin || never(url)) return;
 
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then((res) => {
-      if (res.ok && (url.pathname === '/' || url.pathname === '/app')) caches.open(CACHE).then((c) => c.put(url.pathname, res.clone()));
-      return res;
-    }).catch(() => caches.match(shellOf(url.pathname))));
+    // the shell saved at install matches this worker's code, so it is not replaced here
+    e.respondWith(fetch(req).catch(() => caches.match(shellOf(url.pathname))));
     return;
   }
   if (isAsset(url)) {
-    // The app's own code goes to the network first: a stale-while-revalidate hit
-    // here means a reload can still be running last week's CSS and JS. Icons and
-    // fonts barely change, so those stay cache-first for speed and offline use.
-    const isCode = /^\/(css|js)\//.test(url.pathname);
-    if (isCode) {
-      e.respondWith(fetch(req).then((res) => {
-        if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
-        return res;
-      }).catch(() => caches.match(req).then((cached) => cached || Response.error())));
+    if (url.pathname.startsWith('/v/')) {
+      e.respondWith(caches.match(req, { ignoreVary: true }).then((cached) => cached || fetch(req)));
       return;
     }
     e.respondWith(caches.open(CACHE).then(async (c) => {

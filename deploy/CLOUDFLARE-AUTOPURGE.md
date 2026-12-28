@@ -27,7 +27,11 @@ script rejects those; the second dry-run and successful live run used 602 URLs.
   runtime-generated query strings and custom Cloudflare cache keys are not covered;
   inspect those before adding new asset URL schemes. Do not change query-string
   cache behavior to compensate without reviewing the app.
-- Sends at most 100 URLs per API request, retries transient failures, and never
+- Purges and verifies every copy of a URL: without an Origin header, and with the
+  Origin of its own host and of the main site. Cloudflare keeps these apart, and
+  browsers send Origin for module scripts and fonts (28 December 2026: old module
+  scripts survived a purge that cleared only the plain copy).
+- Sends at most 100 copies per API request, retries transient failures, and never
   uses `purge_everything`. Rejects redirects from the credentialed API request.
 - Checks public response bytes against deployed file hashes after API success.
   Removed URLs are compared with the current origin response (including a possible
@@ -38,9 +42,9 @@ script rejects those; the second dry-run and successful live run used 602 URLs.
 - Stores only public URL/hash state in `/var/lib/cortexis-cache/assets.json` and
   uses a Linux file lock to serialize hook runs. Continue to serialize DEPLOYS as
   well; this hook alone does not lock the full deployment process.
-- Defaults to all five currently deployed services. For a separate game release,
-  run the helper after that release with e.g. `--services gotcha`. The website
-  deployment script does not deploy game images for you.
+- Defaults to all five currently deployed services. The website
+  deployment does not release the games: `bash deploy/deploy.sh games` does, with
+  its own purge and a browser check of all four live games.
 
 ## One-time setup reference (steps 1-6 completed per user output)
 

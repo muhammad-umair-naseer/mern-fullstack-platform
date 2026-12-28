@@ -1864,7 +1864,7 @@ requestAnimationFrame(frame);
 /* ------------------------------------------------------------ install (PWA) */
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {}); });
 }
 let installPrompt = null;
 const installBtn = $('#install-btn');

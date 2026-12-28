@@ -11,6 +11,7 @@ const { randomId, sanitizeText, sanitizeCountry } = require('./util');
 const Player = require('./Player');
 const Room = require('./Room');
 const RoomManager = require('./RoomManager');
+const { createAssets, keepBeside } = require('./assets');
 const Store = require('./store');
 const { Accounts } = require('./accounts');
 const { Leaderboards } = require('./leaderboards');
@@ -40,6 +41,7 @@ const stale = bank.checkStale();
 if (stale) console.warn(`[bank] ${stale} puzzle source(s) changed since bank.json was generated — run \`npm run verify\``);
 
 const store = new Store(path.resolve(__dirname, '..', cfg.DATA_FILE));
+const assets = createAssets({ js: path.join(PUBLIC_DIR, 'js'), css: path.join(PUBLIC_DIR, 'css'), 'shared/scoring.js': path.join(SHARED_DIR, 'scoring.js') }, { keepDir: keepBeside(path.resolve(__dirname, '..', cfg.DATA_FILE)) });
 const accounts = new Accounts(store);
 const boards = new Leaderboards(accounts);
 const manager = new RoomManager({ bank, accounts, boards });
@@ -361,6 +363,7 @@ function serveStatic(req, res) {
   }
   if (urlPath.startsWith('/api/') || urlPath === '/healthz') return handleApi(req, res, urlPath).catch((err) => json(res, 500, { error: err.message }));
 
+  if (assets.serve(req, res, urlPath)) return;
   if (urlPath === '/') urlPath = '/index.html';
   const root = urlPath.startsWith('/shared/') ? SHARED_DIR : PUBLIC_DIR;
   const rel = urlPath.startsWith('/shared/') ? urlPath.slice('/shared/'.length) : urlPath;
@@ -368,7 +371,7 @@ function serveStatic(req, res) {
   if (!filePath.startsWith(root)) { res.writeHead(403); return res.end('Forbidden'); }
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) filePath = path.join(PUBLIC_DIR, 'index.html'); // SPA fallback
   const ext = path.extname(filePath).toLowerCase();
-  const asset = cachedAsset(`file:${filePath}`, () => { try { return fs.readFileSync(filePath); } catch (_) { return null; } }, MIME[ext] || 'application/octet-stream');
+  const asset = cachedAsset(`file:${filePath}`, () => { try { return ext === '.html' ? assets.tag(fs.readFileSync(filePath, 'utf8')) : fs.readFileSync(filePath); } catch (_) { return null; } }, MIME[ext] || 'application/octet-stream');
   if (!asset) { res.writeHead(404); return res.end('Not found'); }
   sendAsset(req, res, asset, { maxAge: CODE_EXT.has(ext) ? 0 : cfg.STATIC_MAX_AGE });
 }

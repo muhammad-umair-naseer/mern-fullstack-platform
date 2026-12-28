@@ -141,6 +141,9 @@ export class Router {
       const r = await fetch(key, { headers: { Accept: 'text/html' }, credentials: 'same-origin' });
       const html = await r.text();
       if (!/<main[^>]+id="main"/.test(html)) throw new Error('not a page');
+      // a page from a newer release needs its own code: load it whole (server/assets.js)
+      const [ours] = import.meta.url.match(/\/v\/[0-9a-f]+\//) || [];
+      if (ours && !html.includes(ours)) throw new Error('new release');
       this.cache.set(key, { at: Date.now(), html });
       if (this.cache.size > 24) this.cache.delete(this.cache.keys().next().value);
       return html;

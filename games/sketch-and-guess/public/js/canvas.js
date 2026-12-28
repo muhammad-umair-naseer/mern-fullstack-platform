@@ -9,6 +9,7 @@
   const W = Shared.CANVAS_W;
   const H = Shared.CANVAS_H;
   const BG = '#ffffff';
+  const GIF_WORKER = new URL('../vendor/gif/gif.worker.js', document.currentScript.src).href;   // same release as this file
   const FILL_TOLERANCE = 40; // max per-channel difference still counted as "same color"
 
   const clone = (op) => (op.type === 'stroke' ? { ...op, points: op.points.slice() } : { ...op });
@@ -305,7 +306,7 @@
         width: GIF_W,
         height: GIF_H,
         background: BG,
-        workerScript: '/vendor/gif/gif.worker.js'
+        workerScript: GIF_WORKER
       });
 
       for (let f = 1; f <= GIF_FRAMES; f++) {

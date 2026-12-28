@@ -3,11 +3,13 @@
  * HTTP + Socket.IO entry point. The server only relays and validates;
  * all rendering happens in the browser.
  */
+const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const express = require('express');
 const { Server } = require('socket.io');
+const { createAssets, keepBeside } = require('./assets');
 const { openDb, createStore } = require('./db');
 const { createRanking } = require('./ranking');
 const { Room } = require('./game');
@@ -25,6 +27,12 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
   const ranking = createRanking(db);
   const store = createStore(db);
   const rooms = new Map(); // code -> Room
+  const modules = path.join(__dirname, '..', 'node_modules');
+  const assets = createAssets({
+    js: path.join(PUBLIC, 'js'), css: path.join(PUBLIC, 'css'),
+    'vendor/gif': path.join(modules, 'gif.js', 'dist'),
+    'socket.io/socket.io.js': path.join(modules, 'socket.io', 'client-dist', 'socket.io.js'),
+  }, { keepDir: keepBeside(dbPath) });
 
   // ---------- HTTP ----------
   const app = express();
@@ -53,10 +61,13 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
     console.log('[sketch-server]', req.method, req.url, 'from:', req.headers.origin || req.ip);
     next();
   });
+  app.use((req, res, next) => { if (!assets.serve(req, res, req.path)) next(); });
+  const page = (file) => (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(assets.tag(fs.readFileSync(path.join(PUBLIC, file), 'utf8')));
+  app.get(['/', '/index.html', '/room/:code'], page('index.html'));
+  app.get(['/gallery', '/leaderboard', '/gallery.html'], page('gallery.html'));
+  app.get('/cx-return.html', page('cx-return.html'));
   app.use(express.static(PUBLIC));
   app.use('/vendor/gif', express.static(path.join(__dirname, '..', 'node_modules', 'gif.js', 'dist')));
-  app.get('/room/:code', (req, res) => res.sendFile(path.join(PUBLIC, 'index.html')));
-  app.get(['/gallery', '/leaderboard'], (req, res) => res.sendFile(path.join(PUBLIC, 'gallery.html')));
 
   const playerFromHeader = (req) => {
     const token = req.get('x-session-token');
