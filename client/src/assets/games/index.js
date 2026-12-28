@@ -42,7 +42,7 @@ export const gamesPhotos = {
   },
   'arena-duel': {
     src: arenaDuel,
-    alt: 'A crowned sword fighter with a lion shield in a torch-lit stone arena',
+    alt: 'A crowned fighter with a sword and a wooden shield in a torch-lit stone arena',
     credit: 'Arena Duel',
   },
 };
