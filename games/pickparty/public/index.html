@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/cx-connect.js" data-game="pickparty" data-session="pp.cx"></script>
   <script src="/shared/scoring.js"></script>
   <script type="module" src="/js/main.js"></script>
 </head>
@@ -205,6 +206,20 @@
       <h1 id="profile-title">Your player card</h1>
       <p class="muted">This is how the table sees you. No account needed; your card lives in this browser.</p>
     </header>
+    <section class="panel cx-account" aria-label="Cortexis account">
+      <div class="cx-guest" id="cx-guest">
+        <p>Playing as a guest. Sign in to keep your points on every device.</p>
+        <div class="cx-actions">
+          <button class="btn btn-go" id="cx-signin" type="button">Sign in with Cortexis</button>
+          <a class="btn btn-quiet" id="cx-play" href="#/">Play as guest</a>
+          <a id="cx-signup" href="https://cortexissolutionhub.com/signup" target="_blank" rel="noopener">Create a Cortexis account</a>
+        </div>
+      </div>
+      <div class="cx-guest" id="cx-user" hidden>
+        <p>Signed in with Cortexis as <b id="cx-name"></b>.</p>
+        <div class="cx-actions"><button class="btn btn-quiet" id="cx-signout" type="button">Sign out</button></div>
+      </div>
+    </section>
     <div class="side-by-side">
       <section class="panel" aria-label="Edit your card">
         <form id="profile-form" class="form">

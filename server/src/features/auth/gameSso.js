@@ -1,15 +1,17 @@
+import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 
 /**
- * Single sign-on for the Cortexis games (Gotcha Rush, TypeDash).
+ * Single sign-on for the Cortexis games.
  *
- * A signed-in learner trades their 30-day site session for a 10-minute game
- * token. The games verify it with the shared GAME_SSO_SECRET and bind the
- * player to the account id `cx_<sub>`. The site's own JWT_SECRET never leaves
- * this server.
+ * A signed-in learner trades their 30-day site session for a 2-minute game
+ * token. It names one game (`game`) and carries its own id (`jti`): that game
+ * accepts it once (games/<id>/server/cx.js) and the others never do. The games
+ * verify it with the shared GAME_SSO_SECRET and bind the player to the account
+ * id `cx_<sub>`. The site's own JWT_SECRET never leaves this server.
  */
 
-export const GAME_TOKEN_TTL_SEC = 10 * 60;
+export const GAME_TOKEN_TTL_SEC = 2 * 60;
 export const GAME_TOKEN_ISSUER = 'cortexis';
 export const GAME_TOKEN_AUDIENCE = 'cortexis-games';
 
@@ -37,9 +39,10 @@ export const gameSsoSecret = () => {
   return DEV_GAME_SSO_SECRET;
 };
 
-/** Sign a short-lived game token for a verified site user. */
-export const signGameToken = (user, secret = gameSsoSecret()) =>
-  jwt.sign({ name: user.name || '' }, secret, {
+/** Sign a short-lived, one-use token for a verified site user and one game. */
+export const signGameToken = (user, game, secret = gameSsoSecret()) =>
+  jwt.sign({ name: user.name || '', game }, secret, {
+    jwtid: crypto.randomUUID(),
     algorithm: 'HS256',
     subject: String(user.id),
     issuer: GAME_TOKEN_ISSUER,

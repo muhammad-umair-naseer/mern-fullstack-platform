@@ -124,7 +124,7 @@ const firstCountry = (req, guess) => cx.headerCountry(req) || cx.guessCountry(gu
 function signInWithCortexis(body, req) {
   let claims;
   try {
-    claims = cx.verifyGameToken(body && body.gameToken);
+    claims = cx.takeGameToken(body && body.gameToken, 'gotcha-rush');
   } catch (err) {
     return { status: err.code === 'config' ? 503 : 401, body: { error: err.message, code: err.code || 'invalid' } };
   }
@@ -517,6 +517,9 @@ function route(player, msg) {
       if (!r.ok) player.send({ type: 'error', message: r.error });
       return;
     }
+    case 'hold':   // off to sign in on the website: an empty private lobby waits for them
+      if (player.room) player.room.holdUntil = Date.now() + 10 * 60 * 1000;
+      return;
     case 'leave':
       manager.leave(player);
       return player.send({ type: 'left' });

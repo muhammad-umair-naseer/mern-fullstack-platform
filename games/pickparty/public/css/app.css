@@ -649,3 +649,11 @@ dialog fieldset { border: 0; padding: 0; margin: 0; }
   .flip { transition: none !important; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Cortexis account, on the player card page */
+.cx-account { margin-bottom: 20px; }
+.cx-guest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.cx-guest[hidden] { display: none; }
+.cx-guest p { margin: 0; }
+.cx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.cx-actions a { color: var(--copper); }

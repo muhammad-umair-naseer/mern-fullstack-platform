@@ -634,3 +634,9 @@ body[data-screen="game"] .corner-controls { display: none; }
 .js-theme { display: none !important; }
 /* the room code and big numbers read in the house mono */
 .room-code { font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; color: var(--purple); }
+
+/* Cortexis account, on the home card */
+.cx-account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cx-account[hidden] { display: none; }
+.cx-account p { margin: 0; font-size: .9rem; }
+.cx-account a { color: inherit; font-weight: 700; }

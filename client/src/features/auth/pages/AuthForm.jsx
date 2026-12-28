@@ -17,8 +17,11 @@ const RESEND_COOLDOWN = 60;
  * Both steps share the hero and its visual; only the headline and the card's
  * contents change. The hero is keyed on the step, so moving to the code
  * screen (or back) replays the entrance instead of swapping text in place.
+ *
+ * /games/connect shows the same sign-in with its own `lede`, an `extra` line
+ * under the form, and `from`: where to go once signed in.
  */
-const AuthForm = ({ mode }) => {
+const AuthForm = ({ mode, from, lede, extra }) => {
   const isSignup = mode === 'signup';
   const { login, register, verify, resend } = useAuth();
   const navigate = useNavigate();
@@ -42,7 +45,7 @@ const AuthForm = ({ mode }) => {
   const resendTurnstileRef = useRef(null);
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-  const destination = location.state?.from || '/dashboard';
+  const destination = from || location.state?.from || '/dashboard';
 
   useEffect(() => {
     if (!cooldown) return undefined;
@@ -224,7 +227,7 @@ const AuthForm = ({ mode }) => {
         lede={
           isSignup
             ? 'Every course and certificate is free. We email a code to confirm.'
-            : 'Sign in to pick up where you left off.'
+            : lede || 'Sign in to pick up where you left off.'
         }
         visual={
           <AuthFormVisual mode={mode}>
@@ -295,10 +298,11 @@ const AuthForm = ({ mode }) => {
 
               <p className="lx-auth-switch">
                 {isSignup ? 'Already have an account? ' : 'New here? '}
-                <Link to={isSignup ? '/login' : '/signup'} className="lx-link">
+                <Link to={isSignup ? '/login' : '/signup'} state={{ from: from || location.state?.from }} className="lx-link">
                   {isSignup ? 'Sign in' : 'Create a free account'}
                 </Link>
               </p>
+              {extra}
             </form>
           </AuthFormVisual>
         }
@@ -307,6 +311,6 @@ const AuthForm = ({ mode }) => {
   );
 };
 
-export const Login = () => <AuthForm mode="login" />;
+export const Login = (props) => <AuthForm mode="login" {...props} />;
 export const Signup = () => <AuthForm mode="signup" />;
 export default AuthForm;

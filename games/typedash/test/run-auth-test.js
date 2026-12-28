@@ -64,21 +64,21 @@ async function main() {
   wsUrl = `ws://127.0.0.1:${server.address().port}`;
 
   // ---------------- token verification ----------------
-  const good = cx.signGameToken({ sub: '4242', name: 'Muhammad Umair Naseer' });
+  const good = cx.signGameToken({ game: 'typedash', sub: '4242', name: 'Muhammad Umair Naseer' });
   assert.strictEqual(cx.verifyGameToken(good).sub, '4242');
   const [h, p, s] = good.split('.');
   const flip = (x) => x.slice(0, 5) + (x[5] === 'A' ? 'B' : 'A') + x.slice(6);
   const reject = (tok, code, why) => assert.throws(() => cx.verifyGameToken(tok), (e) => e.code === code, why);
   reject(`${h}.${p}.${flip(s)}`, 'invalid', 'tampered signature');
-  reject(cx.signGameToken({ sub: '1', key: 'some-other-secret-entirely' }), 'invalid', 'wrong secret');
-  reject(cx.signGameToken({ sub: '1', iss: 'someone-else' }), 'invalid', 'wrong issuer');
-  reject(cx.signGameToken({ sub: '1', aud: 'cortexis-site' }), 'invalid', 'wrong audience');
-  reject(cx.signGameToken({ sub: '1', now: Date.now() - 20 * 60000 }), 'expired', 'expired');
+  reject(cx.signGameToken({ game: 'typedash', sub: '1', key: 'some-other-secret-entirely' }), 'invalid', 'wrong secret');
+  reject(cx.signGameToken({ game: 'typedash', sub: '1', iss: 'someone-else' }), 'invalid', 'wrong issuer');
+  reject(cx.signGameToken({ game: 'typedash', sub: '1', aud: 'cortexis-site' }), 'invalid', 'wrong audience');
+  reject(cx.signGameToken({ game: 'typedash', sub: '1', now: Date.now() - 20 * 60000 }), 'expired', 'expired');
   reject(`${Buffer.from('{"alg":"none"}').toString('base64url')}.${p}.`, 'invalid', 'alg none');
   console.log('✓ game tokens: signature, issuer, audience, expiry, alg all checked');
 
   // the development secret is public: never for admin tokens, never in production
-  const devAdmin = cx.signGameToken({ sub: 'admin', aud: cx.ADMIN_AUDIENCE, key: cx.DEV_SECRET });
+  const devAdmin = cx.signGameToken({ game: 'typedash', sub: 'admin', aud: cx.ADMIN_AUDIENCE, key: cx.DEV_SECRET });
   assert.throws(() => cx.verifyGameToken(devAdmin, { audience: cx.ADMIN_AUDIENCE }), (e) => e.code === 'config', 'admin audience refuses the dev secret');
   const devAdminRes = await fetch(`${base}/api/admin/players`, { headers: { authorization: `Bearer ${devAdmin}` } });
   assert.strictEqual(devAdminRes.status, 401, 'admin API refuses a token signed with the dev secret');
@@ -155,7 +155,8 @@ async function main() {
   assert.ok(ghosts.consider(accounts.accounts.cx_4242, run(other, 95)).wr, 'a signed-in player sets the world record');
   console.log('✓ bind: cx_4242 created; stats, daily entry, ghost and team merged; ranked everywhere');
 
-  const again = await post('/api/auth/cortexis', { gameToken: good, accountId: gAcc.id, token: gAcc.token });
+  assert.strictEqual((await post('/api/auth/cortexis', { gameToken: good })).status, 401, 'a token works once');
+  const again = await post('/api/auth/cortexis', { gameToken: cx.signGameToken({ game: 'typedash', sub: '4242', name: 'Muhammad Umair Naseer' }), accountId: gAcc.id, token: gAcc.token });
   assert.deepStrictEqual([again.body.created, again.body.merged, again.body.profile.points], [false, false, pts], 'merged once only');
   const page = await get('/u/cx_4242');
   assert.ok(page.status === 200 && page.body.includes('Muhammad Umair'), 'profile page for a cx_ id');
@@ -180,17 +181,17 @@ async function main() {
 
   // ---------------- admin portal: edit and delete a player ----------------
   process.env.GAME_SSO_SECRET = 'auth-test-only-secret-0123456789abcdef';   // admin needs a real secret
-  const adminTok = cx.signGameToken({ sub: 'admin', aud: cx.ADMIN_AUDIENCE, ttlSec: 60 });
+  const adminTok = cx.signGameToken({ game: 'typedash', sub: 'admin', aud: cx.ADMIN_AUDIENCE, ttlSec: 60 });
   const admin = async (method, id, body, tok = adminTok) => {
     const res = await fetch(`${base}/api/admin/players/${encodeURIComponent(id)}`, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${tok}` }, body: body && JSON.stringify(body) });
     return { status: res.status, body: await res.json() };
   };
-  const sara = (await post('/api/auth/cortexis', { gameToken: cx.signGameToken({ sub: '77', name: 'Sara' }) })).body;
+  const sara = (await post('/api/auth/cortexis', { gameToken: cx.signGameToken({ game: 'typedash', sub: '77', name: 'Sara' }) })).body;
   teams.join(accounts.accounts.cx_77, team.invite);
   accounts.recordHeadToHead(accounts.accounts.cx_77, accounts.accounts.cx_4242);
   seasons.data['2026-01'] = { key: '2026-01', number: 1, players: 2, top: [{ id: 'cx_4242', name: 'Muhammad Umair', country: 'NZ', points: 9, rank: 1 }, { id: 'cx_77', name: 'Sara', country: 'PK', points: 5, rank: 2 }] };
   shares.data.testshare = { accountId: 'cx_4242', name: 'Muhammad Umair', wpm: 80 };
-  assert.strictEqual((await admin('PATCH', 'cx_4242', { points: 5 }, cx.signGameToken({ sub: '4242' }))).status, 401, "a player's token is refused");
+  assert.strictEqual((await admin('PATCH', 'cx_4242', { points: 5 }, cx.signGameToken({ game: 'typedash', sub: '4242' }))).status, 401, "a player's token is refused");
   assert.strictEqual((await admin('PATCH', 'cx_4242', { points: -5 })).status, 400);
   assert.strictEqual((await admin('PATCH', 'nobody', { points: 5 })).status, 404);
   const ed = await admin('PATCH', 'cx_4242', { name: 'Umi', country: 'gb', points: 1000 });

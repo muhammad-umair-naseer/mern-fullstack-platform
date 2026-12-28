@@ -123,8 +123,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /* ------------------------------------------------------------- home setup */
 
 const si = {
-  form: $('#signin-form'), email: $('#si-email'), password: $('#si-password'), country: $('#si-country'), error: $('#si-error'),
-  submit: $('#si-submit'), label: $('#si-submit .si-label'), guest: $('#si-guest'), pwToggle: $('#si-pw-toggle'), title: $('#h-signin'),
+  country: $('#si-country'), error: $('#si-error'), submit: $('#si-submit'), guest: $('#si-guest'), title: $('#h-signin'),
   countryTouched: false,
 };
 const countrySelects = [el.country, si.country];
@@ -383,52 +382,25 @@ cxAuth.ready.then((conf) => {
   for (const a of document.querySelectorAll('[data-site]')) a.href = conf.siteUrl || a.href;
 });
 
-function signInError(message, field) {
-  si.error.textContent = message;
-  si.error.hidden = false;
-  si.error.classList.remove('shake-x');
-  void si.error.offsetWidth;
-  si.error.classList.add('shake-x');
-  if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
-}
-for (const f of [si.email, si.password]) f.addEventListener('input', () => { f.removeAttribute('aria-invalid'); si.error.hidden = true; });
-si.pwToggle.addEventListener('click', () => {
-  const show = si.password.type === 'password';
-  si.password.type = show ? 'text' : 'password';
-  si.pwToggle.textContent = show ? 'Hide' : 'Show';
-  si.pwToggle.setAttribute('aria-pressed', String(show));
-  si.password.focus();
-});
-si.form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (si.form.classList.contains('busy')) return;
+// The website signs you in and sends you back: to the room you are in, to the
+// invite code you came with, or to the page you came from.
+si.submit.addEventListener('click', async () => {
   si.error.hidden = true;
-  const email = si.email.value.trim();
-  const password = si.password.value;
-  if (!email) return signInError('Enter the email you use for Cortexis.', si.email);
-  if (!password) return signInError('Enter your password.', si.password);
-  const picked = si.countryTouched ? si.country.value : null;
-  si.form.classList.add('busy');
   si.submit.disabled = true;
-  si.submit.setAttribute('aria-busy', 'true');
-  si.label.textContent = 'Signing in…';
-  const r = await cxAuth.signIn(email, password);
-  si.form.classList.remove('busy');
+  const room = S.room && S.room.mode !== 'rush' ? S.room.code : null;
+  const invite = el.code.value.length >= 4 ? el.code.value : null;
+  if (room) net.send({ type: 'hold' });   // an empty lobby would close behind us
+  const page = backTo === '/sign-in' ? '/' : backTo;
+  const opened = await cxAuth.signIn({ back: !room && invite ? `/play-with-friends#${invite}` : page, rejoin: room, country: si.countryTouched ? si.country.value : null });
+  if (opened && !cxAuth.state.embedded) return;
   si.submit.disabled = false;
-  si.submit.removeAttribute('aria-busy');
-  si.label.textContent = 'Sign in with Cortexis';
-  if (!r.ok) return signInError(r.message, r.reason === 'invalid' ? si.password : null);
-  si.password.value = '';
-  si.countryTouched = false;
-  if (picked && picked !== el.country.value) {   // keep the country chosen on this page
-    setCountry(picked);
-    localStorage.setItem('gr_country', picked);
-    boards.setCountry(picked);
-    if (net.connected) identify();
-  }
-  toast(r.merged ? 'Signed in. Your guest progress is now on your account.' : `Signed in as ${cxAuth.state.name}`, 'success', 3600);
-  router.go(backTo === '/sign-in' ? '/' : backTo);
+  if (opened) return;
+  si.error.textContent = 'Could not open Cortexis sign-in. Check your connection and try again.';
+  si.error.hidden = false;
 });
+window.addEventListener('pageshow', () => { si.submit.disabled = false; });   // Back from the website
+const rejoin = window.cxConnect && window.cxConnect.takeRejoin();
+if (rejoin) S.pending = () => { identify(); net.send({ type: 'join', code: rejoin }); };
 si.guest.addEventListener('click', () => {
   cxAuth.playAsGuest();
   router.go(backTo === '/sign-in' ? '/' : backTo);

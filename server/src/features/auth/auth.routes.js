@@ -3,7 +3,7 @@ import { requestReset, checkReset, completeReset } from './passwordReset.js';
 import { requireAuth } from '../../middleware/auth.js';
 import { createLimiter } from '../../middleware/rateLimiter.js';
 import { requireTurnstile } from '../../middleware/turnstile.js';
-import { register, verify, resend, login, me, logout, gameToken } from './auth.controller.js';
+import { register, verify, resend, login, me, logout, gameToken, gameAddress } from './auth.controller.js';
 
 /** Authentication routing. Handlers live in ../controllers/auth.controller.js. */
 const router = Router();
@@ -51,5 +51,6 @@ const gameTokenLimiter = createLimiter({
   message: 'Too many game sign-ins — please wait a few minutes',
 });
 router.post('/game-token', gameTokenLimiter, requireAuth, gameToken);
+router.get('/games/:id', gameAddress);
 
 export default router;

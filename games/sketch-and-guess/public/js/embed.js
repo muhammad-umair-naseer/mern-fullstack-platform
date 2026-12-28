@@ -33,35 +33,21 @@
   setInterval(reportSize, 1000);
 
   // 2. SSO bridge with Cortexis website
-  try {
-    window.parent.postMessage({ type: 'cortexis:need-token' }, '*');
-  } catch (_) {}
-
-  window.addEventListener('message', async (e) => {
-    const d = e.data;
-    if (!d || typeof d !== 'object') return;
-    if (d.type === 'cortexis:game-token' && typeof d.token === 'string') {
-      try {
-        const curToken = localStorage.getItem('sg_token');
-        const res = await fetch('/api/auth/cortexis', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ gameToken: d.token, token: curToken }),
-        });
-        if (res.ok) {
-          const authData = await res.json();
-          if (authData.token && authData.token !== curToken) {
-            localStorage.setItem('sg_token', authData.token);
-          }
-          if (authData.name) {
-            const nameInput = document.getElementById('nameInput');
-            if (nameInput) {
-              nameInput.value = authData.name;
-              nameInput.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-          }
+  // Only with the configured website: any site can frame the game.
+  fetch('/api/auth/config').then((r) => r.json()).then(({ parentOrigins = [] }) => {
+    window.addEventListener('message', async (e) => {
+      const d = e.data;
+      if (!d || typeof d !== 'object' || e.source !== window.parent || !parentOrigins.includes(e.origin)) return;
+      if (d.type === 'cortexis:game-token' && typeof d.token === 'string') {
+        const r = await window.cxSession.exchange(d.token);
+        if (r && r.changed) location.reload();   // the open socket still belongs to the player from before
+        else if (r && r.name) {
+          const nameInput = document.getElementById('nameInput');
+          nameInput.value = r.name;
+          nameInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
-      } catch (_) {}
-    }
-  });
+      }
+    });
+    for (const origin of parentOrigins) window.parent.postMessage({ type: 'cortexis:need-token' }, origin);
+  }).catch(() => {});
 })();

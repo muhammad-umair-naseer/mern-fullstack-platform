@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, startTransition } from 'react';
 import { api, setToken, getToken } from '../lib/api';
+import { answerTabs } from '../lib/gameConnect.js';
 
 const AuthContext = createContext(null);
 
@@ -39,6 +40,11 @@ export const AuthProvider = ({ children }) => {
       cancelled = true;
     };
   }, []);
+
+  // A session lives in one tab (lib/api.js). While signed in, this tab answers
+  // a /games/connect opened in another one with a one-use game token.
+  const signedIn = Boolean(user);
+  useEffect(() => (signedIn ? answerTabs() : undefined), [signedIn]);
 
   const applySession = useCallback(({ token, user }) => {
     setToken(token);

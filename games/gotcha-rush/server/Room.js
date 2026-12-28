@@ -83,6 +83,11 @@ class Room {
     }
     this.broadcast({ type: 'player_left', id: player.id, name: player.name });
     if (!this.humans.length) {
+      // Off to sign in (index.js 'hold'): keep the lobby and its code for a while
+      if (this.isPrivate && this.state === 'waiting' && this.holdUntil > Date.now()) {
+        setTimeout(() => { if (!this.humans.length) this.manager.retire(this); }, this.holdUntil - Date.now()).unref();
+        return;
+      }
       this.manager.retire(this);
       return;
     }

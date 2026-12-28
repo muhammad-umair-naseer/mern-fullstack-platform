@@ -101,9 +101,14 @@ const SCHEMA = [
 
 // Every card opens its game in a new tab: the four room games on their own
 // origin (as the old "New tab" link did, so the game's own sign-in carries
-// over), Arena Duel on its fixed URL. The in-page /games/<id> routes stay for
+// over), Arena Duel on its fixed URL. ?signin=auto makes a room game check once
+// with /games/connect whether the visitor is signed in here. The in-page /games/<id> routes stay for
 // old links but are no longer linked from the cards.
-const playUrl = (game) => game.url || gameUrlFor(game.port) || '/contact?interest=games';
+const playUrl = (game) => {
+  if (game.url) return game.url;
+  const origin = gameUrlFor(game.port);
+  return origin ? `${origin}/?signin=auto` : '/contact?interest=games';
+};
 
 export default function Games() {
   const gamesRef = useRevealOnScroll();

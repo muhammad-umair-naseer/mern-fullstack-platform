@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/cx-connect.js" data-game="gotcha-rush" data-session="gr_account_v1"></script>
   <script>
     if (window.self !== window.top) document.documentElement.classList.add('in-frame');
     try { document.documentElement.dataset.auth = /^cx_/.test((JSON.parse(localStorage.getItem('gr_account_v1')) || {}).id) ? 'signed-in' : 'guest'; } catch (_) { document.documentElement.dataset.auth = 'guest'; }
@@ -398,22 +399,14 @@
 
           <div class="signin-guest" data-when="guest">
             <p class="page-sub">Your Cortexis account keeps your rank, level and streak.</p>
-            <form class="signin-form" id="signin-form" novalidate>
-              <label class="field">
-                <span class="field-label">Email</span>
-                <input id="si-email" type="email" autocomplete="username" inputmode="email" spellcheck="false" required>
-              </label>
-              <label class="field">
-                <span class="field-label">Password</span>
-                <span class="pw-wrap"><input id="si-password" type="password" autocomplete="current-password" required><button class="pw-toggle" type="button" id="si-pw-toggle" aria-pressed="false">Show</button></span>
-              </label>
+            <div class="signin-form" id="signin-form">
               <label class="field">
                 <span class="field-label">Country on the rankings</span>
                 <span class="select-wrap"><select id="si-country"></select></span>
               </label>
               <p class="form-error" id="si-error" role="alert" hidden></p>
-              <button class="btn primary big signin-submit" id="si-submit" type="submit"><span class="si-label">Sign in with Cortexis</span></button>
-            </form>
+              <button class="btn primary big signin-submit" id="si-submit" type="button"><span class="si-label">Sign in with Cortexis</span></button>
+            </div>
             <p class="signin-new">New to Cortexis? <a class="text-link" href="http://localhost:3000/signup" data-signup target="_blank" rel="noopener">Create a Cortexis account</a></p>
 
             <div class="guest-choice">

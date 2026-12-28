@@ -116,6 +116,11 @@ class Room {
       this.hostId = h ? h.id : null;
     }
     if (this.humanCount === 0) {
+      // Off to sign in (index.js 'hold'): keep the lobby and its code for a while
+      if (this.isPrivate && this.state === 'waiting' && this.holdUntil > Date.now()) {
+        setTimeout(() => { if (!this.humanCount) this.manager.destroyRoom(this); }, this.holdUntil - Date.now()).unref();
+        return;
+      }
       this.manager.destroyRoom(this);
       return;
     }

@@ -1,8 +1,8 @@
 'use strict';
 /**
  * Cortexis sign-in in the browser (public/js/cx-auth.js) against a stand-in
- * website: email + password sign-in and its error cases, the guest merged on
- * sign-in, sign-out, the country guessed from the time zone, and the embed
+ * website: the round trip through /games/connect (and a forged answer), the guest
+ * merged on sign-in, sign-out, the country guessed from the time zone, and the embed
  * handshake with the website's frame (tokens only from the configured origin,
  * the site's sign-out passed on, a sign-out inside the game respected).
  * Gotcha Rush ships the same module (see its test/auth-test.js parity check).
@@ -23,17 +23,17 @@ const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromi
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const listen = (srv) => new Promise((r) => srv.listen(0, '127.0.0.1', () => r(srv.address().port)));
 
-/** A stand-in for the Cortexis website: its login + game-token API, and a page that frames the game. */
+const asked = [];      // what /games/connect was opened with
+let forged = null;     // a state the stand-in website answers with instead of the game's
+
+/** A stand-in for the Cortexis website: its connect page, and a page that frames the game. */
 function fakeSite(gameOrigin) {
-  const SESSION = 'site-session-901';
-  const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type, authorization', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
-  const send = (res, status, obj) => { res.writeHead(status, { 'Content-Type': 'application/json', ...cors }); res.end(JSON.stringify(obj)); };
   return http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
     if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
     if (url.pathname === '/mint') {
       res.writeHead(200, { 'Content-Type': 'text/plain' });
-      return res.end(cx.signGameToken({ sub: url.searchParams.get('sub') || '902', name: 'Framed Player' }));
+      return res.end(cx.signGameToken({ game: 'typedash', sub: url.searchParams.get('sub') || '902', name: 'Framed Player' }));
     }
     if (url.pathname === '/parent') {
       // answers the game's need-token; ?push=1 also pushes a token unasked on load
@@ -48,22 +48,16 @@ function fakeSite(gameOrigin) {
         window.signOutGame = () => frame.contentWindow.postMessage({ type: 'cortexis:signed-out' }, GAME);
       </script>`);
     }
-    let raw = '';
-    req.on('data', (d) => { raw += d; });
-    req.on('end', () => {
-      const body = raw ? JSON.parse(raw) : {};
-      if (url.pathname === '/api/auth/login') {
-        if (body.email === 'pending@example.com') return send(res, 403, { needsVerification: true, email: body.email, message: 'Confirm your email first' });
-        if (body.email === 'busy@example.com') return send(res, 429, { message: 'Too many sign-in attempts' });
-        if (body.email === 'learner@example.com' && body.password === 'right-password') return send(res, 200, { token: SESSION, user: { id: 901, name: 'Direct Player Naseer' } });
-        return send(res, 401, { message: 'Invalid email or password' });
-      }
-      if (url.pathname === '/api/auth/game-token') {
-        if (req.headers.authorization !== `Bearer ${SESSION}`) return send(res, 401, { message: 'Not signed in' });
-        return send(res, 200, { token: cx.signGameToken({ sub: '901', name: 'Direct Player Naseer' }), user: { id: 901, name: 'Direct Player Naseer' }, expiresIn: 600 });
-      }
-      return send(res, 404, { message: 'not found' });
-    });
+    if (url.pathname === '/games/connect') {
+      // signed in on the website as 901, except when it is asked quietly (mode=auto)
+      asked.push(Object.fromEntries(url.searchParams));
+      const token = cx.signGameToken({ game: 'typedash', sub: '901', name: 'Direct Player Naseer' });
+      const state = forged || url.searchParams.get('state');
+      res.writeHead(302, { Location: `${gameOrigin}/cx-return.html#${url.searchParams.get('mode') === 'auto' ? 'cx_guest=1' : `cx_token=${token}`}&state=${state}` });
+      return res.end();
+    }
+    res.writeHead(404);
+    return res.end();
   });
 }
 
@@ -101,7 +95,7 @@ const cxCall = (fn, ...args) => new Function('args', `return import('/js/cx-auth
     }
     console.log('✓ country: time zone -> PK, BR, IN (legacy name), DE');
 
-    /* ---------------- direct sign-in, email + password ---------------- */
+    /* ---------------- sign-in through the website ---------------- */
     const page = await fresh('Asia/Karachi');
     // a guest who has already raced on this browser
     const g = accounts.login(null, null);
@@ -117,41 +111,37 @@ const cxCall = (fn, ...args) => new Function('args', `return import('/js/cx-auth
     assert.strictEqual(conf.state.embedded, false);
     assert.strictEqual(conf.choice, true, 'a visitor who has not chosen is asked');
 
-    const [empty, first, overlap] = await run(page, (a) => Promise.all([
-      a.signIn('', ''),
-      a.signIn('learner@example.com', 'nope'),
-      a.signIn('learner@example.com', 'nope'),
-    ]));
-    assert.strictEqual(empty.reason, 'invalid', 'empty form');
-    assert.strictEqual(first.reason, 'invalid');
-    assert.strictEqual(overlap.reason, 'busy', 'a second attempt while one is running is refused');
-    const wrong = await run(page, (a) => a.signIn('learner@example.com', 'nope'));
-    assert.strictEqual(wrong.reason, 'invalid', JSON.stringify(wrong));
-    const pending = await run(page, (a) => a.signIn('pending@example.com', 'whatever'));
-    assert.strictEqual(pending.reason, 'unverified');
-    assert.strictEqual(pending.email, 'pending@example.com', 'the address to confirm is handed back');
-    const busy = await run(page, (a) => a.signIn('busy@example.com', 'whatever'));
-    assert.strictEqual(busy.reason, 'rate-limited');
-    assert.strictEqual((await page.evaluate(creds())).id, g.account.id, 'failed attempts leave the guest alone');
+    // an answer with a state this tab did not make: nobody is signed in
+    const signIn = async () => {
+      const nav = page.waitForFunction(() => location.pathname === '/how' && performance.getEntriesByType('navigation')[0].type === 'navigate' && !window.leaving, { timeout: 15000 });
+      await page.evaluate(() => { window.leaving = true; });
+      await run(page, (a) => a.signIn({ back: '/how' })).catch(() => { /* the page left */ });
+      await nav;
+    };
+    forged = 'f'.repeat(48);
+    await run(page, (a) => a.signIn({ back: '/how' })).catch(() => {});
+    await page.waitForFunction(() => location.pathname === '/', { timeout: 15000 });
+    forged = null;
+    assert.strictEqual((await page.evaluate(creds())).id, g.account.id, 'a wrong state leaves the guest alone');
+    assert.ok(!accounts.accounts.cx_901, 'the token was never sent');
+    assert.ok(!/cx_token/.test(await page.evaluate(() => location.href)));
 
-    await page.evaluate(() => import('/js/cx-auth.js').then(({ cxAuth }) => { window.events = []; cxAuth.onChange((s, reason, d) => window.events.push({ reason, via: d && d.via, merged: d && d.merged })); }));
-    const ok = await run(page, (a) => a.signIn('  learner@example.com ', 'right-password'));
-    assert.ok(ok.ok, JSON.stringify(ok));
-    assert.strictEqual(ok.state.status, 'signed-in');
-    assert.strictEqual(ok.state.id, 'cx_901');
-    assert.strictEqual(ok.state.cortexisName, 'Direct Player Naseer');
-    assert.strictEqual(ok.state.ranked, true);
-    assert.strictEqual(ok.merged, true, 'the guest this browser played as is merged');
-    assert.strictEqual(ok.created, true);
-    const events = await page.evaluate(() => window.events);
-    assert.ok(events.some((e) => e.reason === 'signed-in' && e.via === 'direct' && e.merged), JSON.stringify(events));
+    await page.goto(`${game}/how`, { waitUntil: 'domcontentloaded' });
+    await signIn();
+    assert.deepStrictEqual(asked.map((q) => [q.game, q.mode]), [['typedash', 'ask'], ['typedash', 'ask']]);
+    const ok = await run(page, (a) => a.ready.then(() => a.state));
+    assert.strictEqual(ok.status, 'signed-in');
+    assert.strictEqual(ok.id, 'cx_901');
+    assert.strictEqual(ok.cortexisName, 'Direct Player Naseer');
+    assert.strictEqual(ok.ranked, true);
+    await page.evaluate(() => import('/js/cx-auth.js').then(({ cxAuth }) => { window.events = []; cxAuth.onChange((s, reason) => window.events.push({ reason })); }));
     const stored = await page.evaluate(creds());
     assert.strictEqual(stored.id, 'cx_901', 'the game session is stored where the game reads it');
     const acc = accounts.accounts.cx_901;
     assert.ok(acc && acc.points === 640 && acc.races === 4, 'guest progress on the account');
     assert.strictEqual(accounts.accounts[g.account.id].mergedInto, 'cx_901');
     assert.ok(accounts.tokenMatches(acc, stored.token), 'the stored token is a live session');
-    console.log('✓ direct sign-in: errors mapped (invalid, unverified, rate-limited); guest merged into cx_901');
+    console.log('✓ sign-in through /games/connect: a wrong state is ignored; guest merged into cx_901');
 
     const out = await run(page, (a) => a.signOut());
     assert.strictEqual(out.status, 'guest');
@@ -219,15 +209,14 @@ const cxCall = (fn, ...args) => new Function('args', `return import('/js/cx-auth
     await evil.browserContext().close();
     console.log('✓ frame: tokens from an unconfigured origin are ignored');
 
-    /* ---------------- the website unreachable ---------------- */
-    process.env.CORTEXIS_API_URL = 'http://127.0.0.1:9';   // nothing listens on the discard port
+    /* ---------------- sign-in cannot be opened ---------------- */
     const offline = await fresh();
     await offline.goto(`${game}/how`, { waitUntil: 'domcontentloaded' });
-    const net = await run(offline, (a) => a.signIn('learner@example.com', 'right-password'));
-    assert.strictEqual(net.reason, 'network', JSON.stringify(net));
-    delete process.env.CORTEXIS_API_URL;
+    const opened = await run(offline, (a) => { window.fetch = () => Promise.reject(new TypeError('offline')); return a.signIn(); });
+    assert.strictEqual(opened, false, 'the page is told, so it can say so');
+    assert.strictEqual(new URL(offline.url()).pathname, '/how');
     await offline.browserContext().close();
-    console.log('✓ website unreachable: a network error, never a crash');
+    console.log('✓ offline: the button reports it, never a crash');
 
     const relevant = errors.filter((e) => /cx-auth/.test(e));
     assert.deepStrictEqual(relevant, [], 'no cx-auth page errors');

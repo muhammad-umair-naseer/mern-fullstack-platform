@@ -381,7 +381,30 @@
       .then(renderMe)
       .catch(() => {});
   }
+  // Cortexis account: js/cx-connect.js signs in through the website and comes back
+  // to this address, so an invite link (/room/CODE) is still there afterwards.
+  function renderAccount(name) {
+    $('cxGuest').hidden = window.cxSession.on;
+    $('cxUser').hidden = !window.cxSession.on;
+    $('cxName').textContent = name || storage.get('sg_name') || '';
+  }
+  $('cxSignIn').addEventListener('click', async () => {
+    if (!(await window.cxConnect.signIn())) toast('Could not open Cortexis sign-in. Try again.', 'error');
+  });
+  $('cxSignOut').addEventListener('click', () => {
+    socket.disconnect();
+    try { localStorage.removeItem('sg_token'); localStorage.removeItem('sg_name'); } catch { /* storage blocked */ }
+    window.cxSession.set(false);
+    location.reload();
+  });
+  fetch('/api/auth/config').then((r) => r.json()).then((c) => {
+    $('cxSignUp').href = c.signupUrl;
+    if (window.cxConnect.embedded) $('cxSignUp').target = '_top';
+  }).catch(() => {});
+  renderAccount();
+
   function renderMe(me) {
+    if (me) { window.cxSession.set(me.cortexis); renderAccount(me.name); }
     const el = $('meStats');
     const st = me && me.stats;
     const stat = (icon, text) => h('span', { class: 'stat' }, h('span', { class: 'stat-icon' }, icon), text);

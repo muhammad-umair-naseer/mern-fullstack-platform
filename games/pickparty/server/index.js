@@ -179,7 +179,7 @@ function readBody(req, limit = 24000) {
 function signInWithCortexis(body, req) {
   let claims;
   try {
-    claims = cx.verifyGameToken(body && body.gameToken);
+    claims = cx.takeGameToken(body && body.gameToken, 'pickparty');
   } catch (err) {
     return { status: err.code === 'config' ? 503 : 401, body: { error: err.message, code: err.code || 'invalid' } };
   }
@@ -401,6 +401,9 @@ function handle(p, msg) {
       if (r.error) p.send({ type: 'error', msg: r.error });
       break;
     }
+    case 'hold':   // off to sign in on the website: an empty private lobby waits for them
+      if (room) room.holdUntil = Date.now() + 10 * 60 * 1000;
+      break;
     case 'leave':
       manager.leave(p);
       p.send({ type: 'room_closed', reason: 'left' });

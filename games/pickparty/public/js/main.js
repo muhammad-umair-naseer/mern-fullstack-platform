@@ -8,7 +8,8 @@ import { createTable, MODE_NAME, CULTURE_NAME } from './table.js';
 import { createSolo } from './solo.js';
 import { createRanks, regionName } from './ranks.js';
 import { go, onRoute, guard, parse } from './router.js';
-import { setupEmbed } from './embed.js';
+import { setupEmbed, signOut } from './embed.js';
+import { setCortexis } from './cx-session.js';
 
 const COUNTRIES = 'AE AF AL AM AO AR AT AU AZ BA BD BE BG BH BO BR BY CA CH CL CM CN CO CR CU CY CZ DE DK DO DZ EC EE EG ES ET FI FR GB GE GH GR GT HK HN HR HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KR KW KZ LB LK LT LU LV LY MA MD ME MK MM MN MT MU MX MY NG NI NL NO NP NZ OM PA PE PH PK PL PS PT PY QA RO RS RU RW SA SD SE SG SI SK SN SO SV SY TH TJ TN TR TT TW TZ UA UG US UY UZ VE VN YE ZA ZM ZW'.split(' ');
 const PLAY_MODES = ['crowd', 'mind', 'auction', 'solo'];
@@ -77,8 +78,33 @@ function setProfile(p) {
   $('#st-wins').textContent = fmt(p.wins || 0);
   $('#st-solo').textContent = fmt(p.soloBest);
   renderAchievements();
+  renderAccount(p);
   if (!$('#profile').hidden) renderProfileForm();
 }
+
+/* ---------- Cortexis account (js/cx-connect.js signs in through the website) ---------- */
+function renderAccount(p) {
+  setCortexis(p.isCortexis);
+  $('#cx-guest').hidden = p.isCortexis;
+  $('#cx-user').hidden = !p.isCortexis;
+  $('#cx-name').textContent = p.cortexisName || p.name;
+}
+$('#cx-signin').addEventListener('click', async () => {
+  const room = app.live === 'table' ? table.room : null;
+  if (room && room.state !== 'lobby') return toast('Finish this match first, then sign in.');
+  if (room) net.send({ type: 'hold' });   // an empty table would close behind us
+  if (!(await window.cxConnect.signIn({ back: room ? `/?join=${room.code}` : '/' }))) toast('Could not open Cortexis sign-in. Try again.', 'err');
+});
+$('#cx-signout').addEventListener('click', () => {
+  if (app.live) return toast('Leave the game first, then sign out.');
+  signOut(net);
+  toast('Signed out. You are playing as a guest.');
+});
+fetch('/api/auth/config').then((r) => r.json()).then((c) => {
+  const a = $('#cx-signup');
+  a.href = c.signupUrl;
+  if (window.cxConnect.embedded) a.target = '_top';
+}).catch(() => {});
 
 function announce(ids = []) {
   for (const id of ids) { const a = achievement(id); if (a) toast(`${a.icon} Achievement: ${a.name}`); }

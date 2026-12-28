@@ -6,6 +6,7 @@
   <title>Sketch &amp; Guess</title>
   <meta name="description" content="Draw, guess and laugh with friends. A free multiplayer drawing game.">
   <meta name="color-scheme" content="light dark">
+  <script src="/js/cx-connect.js" data-game="sketch-and-guess" data-session="sg_cx"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,6 +68,14 @@
           <button id="joinBtn" class="btn btn-accent" type="submit">Join</button>
         </form>
         <div id="meStats" class="me-stats"></div>
+        <div class="cx-account" id="cxGuest">
+          <button id="cxSignIn" class="btn btn-ghost" type="button">Sign in with Cortexis</button>
+          <p class="muted">Or just play as a guest. New here? <a id="cxSignUp" href="https://cortexissolutionhub.com/signup" target="_blank" rel="noopener">Create a Cortexis account</a></p>
+        </div>
+        <div class="cx-account" id="cxUser" hidden>
+          <p class="muted">Signed in with Cortexis as <strong id="cxName"></strong></p>
+          <button id="cxSignOut" class="btn btn-ghost" type="button">Sign out</button>
+        </div>
         <nav class="home-links">
           <a class="pill-link" href="/gallery">🖼️ Gallery</a>
           <a class="pill-link" href="/leaderboard">🏆 Leaderboard</a>
@@ -284,6 +293,7 @@
   <script src="/js/sound.js"></script>
   <script src="/js/canvas.js"></script>
   <script src="/js/confetti.js"></script>
+  <script src="/js/cx-session.js"></script>
   <script src="/js/app.js"></script>
   <script src="/js/embed.js"></script>
 </body>

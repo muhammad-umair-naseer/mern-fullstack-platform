@@ -89,6 +89,9 @@ function createStore(db) {
     insert: db.prepare('INSERT INTO players (token, created_at) VALUES (?, ?)'),
     update: db.prepare('UPDATE players SET name = ?, avatar = ? WHERE id = ?'),
     linkCx: db.prepare('UPDATE players SET cortexis_user_id = ? WHERE id = ?'),
+    // most points first: before one account meant one player, a second device made a second one
+    byCx: db.prepare(`SELECT p.* FROM players p LEFT JOIN rank_stats r ON r.player_id = CAST(p.id AS TEXT)
+                      WHERE p.cortexis_user_id = ? ORDER BY COALESCE(r.total_points, 0) DESC, p.id LIMIT 1`),
     deletePlayer: db.prepare('DELETE FROM players WHERE id = ?'),
     addArt: db.prepare(`INSERT INTO gallery (word, artist_id, artist_name, artist_avatar, ops, votes, likes, created_at)
                         VALUES (@word, @artistId, @artistName, @artistAvatar, @ops, @votes, @likes, @createdAt)`),
@@ -97,6 +100,7 @@ function createStore(db) {
   };
   return {
     findPlayer: (token) => q.byToken.get(token),
+    findCortexisPlayer: (cxUserId) => q.byCx.get(String(cxUserId)),
     getOrCreatePlayer(token) {
       return q.byToken.get(token) || { id: Number(q.insert.run(token, Date.now()).lastInsertRowid), token };
     },

@@ -17,10 +17,10 @@
  *                               'guest' | 'profile' | 'busy'
  *
  * Actions
- *   cxAuth.signIn(email, password)  website login -> game token -> this game's session.
- *       Resolves { ok: true, state, merged, created } or
- *       { ok: false, reason: 'invalid' | 'unverified' | 'rate-limited' | 'network' | 'unavailable' | 'server',
- *         message, email? }   (never rejects)
+ *   cxAuth.signIn({ back, rejoin, country })  the website's sign-in, then back here with a
+ *       one-use game token (js/cx-connect.js). Resolves false if it could not be opened.
+ *   cxAuth.acceptToken(token, { country })  cx-return.html only: this game's session for that token.
+ *       Resolves { ok: true, state, merged, created } or { ok: false, reason, message }.
  *   cxAuth.signOut()        back to a fresh guest; revokes this device's session. Inside the
  *                           website's frame it also stops auto sign-in until the next visit.
  *   cxAuth.playAsGuest()    remembers the choice, so the sign-in page is not forced again
@@ -184,31 +184,23 @@ async function exchange(gameToken, via) {
   return { ok: true, state: snapshot(), merged: detail.merged, created: detail.created };
 }
 
-async function signIn(email, password) {
-  if (busy) return fail('busy', 'Already signing in.');
-  email = String(email || '').trim();
-  if (!email || !password) return fail('invalid', 'Enter your email and password.');
-  setBusy(true);
-  try {
-    const conf = await ready;
-    const login = await send(`${conf.apiUrl}/api/auth/login`, { body: { email, password } });
-    if (login.status === 0) return fail('network', 'Could not reach Cortexis. Check your connection.');
-    if (login.status === 400) return fail('invalid', 'Enter a valid email and your password.');
-    if (login.status === 401) return fail('invalid', 'That email and password do not match.');
-    if (login.status === 403 && login.body.needsVerification) {
-      return fail('unverified', 'Confirm your email first. The code is in your inbox.', { email: login.body.email || email });
-    }
-    if (login.status === 429) return fail('rate-limited', login.body.message || 'Too many attempts. Wait a few minutes.');
-    if (login.status !== 200 || !login.body.token) return fail('server', login.body.message || 'Cortexis could not sign you in.');
+/** Sign in through the website (js/cx-connect.js): this tab leaves and comes back, or in its frame the website takes over. */
+function signIn(opts) {
+  try { sessionStorage.removeItem(OPT_OUT); } catch (_) { /* ignore */ }
+  return window.cxConnect ? window.cxConnect.signIn(opts) : Promise.resolve(false);
+}
 
-    const game = await send(`${conf.apiUrl}/api/auth/game-token`, { bearer: login.body.token });
-    if (game.status === 403 && game.body.needsVerification) return fail('unverified', 'Confirm your email first. The code is in your inbox.', { email });
-    if (game.status === 503) return fail('unavailable', 'Game sign-in is not switched on yet.');
-    if (game.status !== 200 || !game.body.token) return fail(game.status === 0 ? 'network' : 'server', game.body.message || 'Cortexis could not sign you in to the game.');
-    return await exchange(game.body.token, 'direct');
-  } finally {
-    setBusy(false);
+/** cx-return.html: the token the website sent this tab back with. The page is left right after, so the name and country go to storage. */
+async function acceptToken(token, { country } = {}) {
+  const r = await exchange(token, 'connect');
+  if (r.ok) {
+    try {
+      localStorage.setItem(`${P}_name`, r.state.name);
+      const cc = country || r.state.country;
+      if (cc && cc !== 'UN') localStorage.setItem(`${P}_country`, cc);
+    } catch (_) { /* private mode */ }
   }
+  return r;
 }
 
 async function signOut({ byParent = false } = {}) {
@@ -304,6 +296,7 @@ export const cxAuth = {
   get signupUrl() { return config ? config.signupUrl : `${devSite()}/signup`; },
   ready,
   signIn,
+  acceptToken,
   signOut,
   playAsGuest,
   syncProfile,

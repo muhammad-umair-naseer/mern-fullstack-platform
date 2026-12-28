@@ -427,25 +427,19 @@ async function typeLikeAPerson(pg, text, avgMs) {
 
   /* ---------------- sign-in page and the signed-in account menu ---------------- */
   {
-    process.env.CORTEXIS_API_URL = base;                     // the website API is played by this test (same origin)
+    process.env.CORTEXIS_SITE_URL = 'http://site.test';      // the website is played by this test
     const cx = require('../server/cx.js');
     const ctx = await browser.createBrowserContext();
     const si = await ctx.newPage();
     await si.setViewport({ width: 1280, height: 860 });
     await si.setRequestInterception(true);
-    const logins = [];
+    const asks = [];
     si.on('request', (req) => {
       const url = new URL(req.url());
-      if (url.pathname === '/api/auth/login' && req.method() === 'POST') {
-        const body = JSON.parse(req.postData() || '{}');
-        logins.push(body.email);
-        if (body.password !== 'right-password') return req.respond({ status: 401, contentType: 'application/json', body: JSON.stringify({ message: 'Invalid email or password' }) });
-        return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify({ token: 'site-session', user: { id: 777, name: 'Umair Naseer' } }) });
-      }
-      if (url.pathname === '/api/auth/game-token' && req.method() === 'POST') {
-        return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify({ token: cx.signGameToken({ sub: '777', name: 'Umair Naseer' }), user: { id: 777, name: 'Umair Naseer' }, expiresIn: 600 }) });
-      }
-      return req.continue();
+      if (url.host !== 'site.test') return req.continue();
+      asks.push(url.searchParams.get('mode'));
+      const token = cx.signGameToken({ game: 'typedash', sub: '777', name: 'Umair Naseer' });
+      return req.respond({ status: 200, contentType: 'text/html', body: `<script>location.replace('${base}/cx-return.html#cx_token=${token}&state=${url.searchParams.get('state')}')</script>` });
     });
     await si.goto(`${base}/app`, { waitUntil: 'networkidle0' });
     await si.click('#acct .acct-signin');
@@ -462,13 +456,7 @@ async function typeLikeAPerson(pg, text, avgMs) {
     assert.strictEqual(page1.guest, 'Play as guest');
     assert.ok(/^[A-Z]{2}$/.test(page1.country), 'country is prefilled');
     assert.strictEqual(page1.active, 'page', 'Sign in is marked while on the sign-in page');
-    await si.type('#si-email', 'umair@example.com');
-    await si.type('#si-password', 'wrong');
-    await si.click('#si-submit');
-    await si.waitForFunction(() => !document.getElementById('si-error').hidden, { timeout: 5000 });
-    assert.ok(/do not match/.test(await si.$eval('#si-error', (el) => el.textContent)), 'a wrong password says so, in place');
-    await si.click('#si-password', { clickCount: 3 });
-    await si.type('#si-password', 'right-password');
+    assert.strictEqual(await si.$('#screen-signin input[type=password]'), null, 'the game never asks for a password');
     await si.click('#si-submit');
     await si.waitForFunction(() => location.pathname === '/app' && document.getElementById('acct-btn'), { timeout: 8000 });
     await si.waitForFunction(() => /Umair/.test(document.getElementById('acct-btn').textContent));
@@ -484,13 +472,13 @@ async function typeLikeAPerson(pg, text, avgMs) {
     await si.click('#acct-btn');
     await si.click('#acct-menu [data-act="signout"]');
     await si.waitForFunction(() => document.querySelector('#acct .acct-signin'), { timeout: 5000 });
-    assert.deepStrictEqual(logins, ['umair@example.com', 'umair@example.com']);
+    assert.deepStrictEqual(asks, ['ask']);
     await si.goto(`${base}/app/signin`, { waitUntil: 'networkidle0' });
     await si.click('#si-guest');
     await si.waitForFunction(() => location.pathname === '/app' && localStorage.getItem('td_guest_ok') === '1', { timeout: 8000 });
     await ctx.close();
-    delete process.env.CORTEXIS_API_URL;
-    console.log('✓ sign-in page: wrong password said in place, Cortexis sign-in lands in the game, account menu, change country, sign out, play as guest');
+    delete process.env.CORTEXIS_SITE_URL;
+    console.log('✓ sign-in page: no password field, Cortexis sign-in lands in the game, account menu, change country, sign out, play as guest');
   }
 
   /* ---------------- an unknown address opens the game once, never a reload loop ---------------- */

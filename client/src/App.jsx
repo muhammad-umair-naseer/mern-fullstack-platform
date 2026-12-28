@@ -70,6 +70,7 @@ export async function prepareBlogRoute() {
 
 // Playground & multiplayer games
 const Games = lazy(() => import('./features/games/pages/Games.jsx'));
+const ConnectGame = lazy(() => import('./features/games/pages/ConnectGame.jsx'));
 const GameFrame = lazy(() => import('./features/games/pages/GameFrame.jsx'));
 
 export default function App() {
@@ -126,6 +127,7 @@ export default function App() {
             <Route path="/games" element={<Games />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/verify" element={<VerifyCertificate />} />
+            <Route path="/games/connect" element={<ConnectGame />} />
             <Route path="/games/:gameId" element={<GameFrame />} />
 
             {/* Learning platform */}

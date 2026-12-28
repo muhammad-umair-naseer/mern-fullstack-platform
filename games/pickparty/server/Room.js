@@ -147,7 +147,12 @@ class Room {
       seat.away = true;
     }
     if (this.activeHumans().length === 0) {
-      if (this.state === 'lobby') return this.mgr.closeRoom(this);
+      if (this.state === 'lobby') {
+        // off to sign in (index.js 'hold'): keep the table and its code for a while
+        if (!this.isPrivate || !(this.holdUntil > Date.now())) return this.mgr.closeRoom(this);
+        setTimeout(() => { if (!this.activeHumans().length) this.mgr.closeRoom(this); }, this.holdUntil - Date.now()).unref();
+        return;
+      }
       // keep a running match alive briefly so a reload can take the seat back
       clearTimeout(this.graceTimer);
       this.graceTimer = setTimeout(() => { if (!this.activeHumans().length) this.mgr.closeRoom(this); }, cfg.REJOIN_GRACE_MS);

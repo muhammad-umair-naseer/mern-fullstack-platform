@@ -241,6 +241,7 @@ function layout({ origin, path, title, description, image, imageAlt, body, jsonL
   <link rel="stylesheet" href="/css/site.css">
   ${preload ? `<link rel="preload" as="image" href="${esc(preload)}" type="image/webp">` : ''}
   ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
+  <script src="/js/cx-connect.js" data-game="typedash" data-session="td_account_v1"></script>
   <script>${HEAD_SCRIPT}</script>
 </head>
 <body class="page-body">

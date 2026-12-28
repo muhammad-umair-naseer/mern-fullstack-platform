@@ -25,6 +25,7 @@
   <meta name="twitter:title" content="TypeDash — a typing race against real people">
   <meta name="twitter:description" content="A short paragraph appears, you type it, and whoever finishes first wins. Free, no sign-up.">
   <meta name="twitter:image" content="__ORIGIN__/og/site.png">
+  <script src="/js/cx-connect.js" data-game="typedash" data-session="td_account_v1"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TypeDash","url":"__ORIGIN__/"},{"@type":"VideoGame","name":"TypeDash","url":"__ORIGIN__/app","description":"A real-time multiplayer typing race with combos, nitro, golden words, daily challenges, ghost replays and worldwide rankings.","applicationCategory":"Game","operatingSystem":"Any","gamePlatform":"Web browser","playMode":["MultiPlayer","SinglePlayer"],"genre":"Typing","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2316130F'/%3E%3Cpath d='M36 9 17 35h12l-3 20 21-27H35l4-19z' fill='%23D08A5A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,12 +268,10 @@
             <p class="pg-lead hero-late" style="--i:1" id="si-lead">Race under your Cortexis account and get ranked.</p>
 
             <div class="si-out hero-late" style="--i:2" id="si-out">
-              <form class="si-form" id="si-form" novalidate>
-                <label class="field"><span>Email</span><input id="si-email" type="email" autocomplete="username" inputmode="email" required></label>
-                <label class="field"><span>Password</span><input id="si-password" type="password" autocomplete="current-password" required></label>
+              <div class="si-form" id="si-form">
                 <p class="si-error" id="si-error" role="alert" hidden></p>
-                <button class="btn primary big" id="si-submit" type="submit">Sign in with Cortexis</button>
-              </form>
+                <button class="btn primary big" id="si-submit" type="button">Sign in with Cortexis</button>
+              </div>
               <p class="si-new">New to Cortexis? <a id="si-signup" href="http://localhost:3000/signup" target="_blank" rel="noopener">Create a Cortexis account</a></p>
               <div class="si-or" aria-hidden="true"><span>or</span></div>
               <div class="si-guest">

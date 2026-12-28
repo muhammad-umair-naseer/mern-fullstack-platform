@@ -1,6 +1,6 @@
 import { gameUrlFor } from '../../../config.js';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import Seo from '../../../seo/Seo.jsx';
 import { useAuth } from '../../../context/AuthContext.jsx';
 import { api } from '../../../lib/api.js';
@@ -190,12 +190,14 @@ export default function GameFrame() {
 
   /*
    * Sign-in bridge. A visitor signed in here is signed in to the game too:
-   * trade the site session for a 10-minute game token and post it to the
+   * trade the site session for a one-use game token and post it to the
    * frame, only ever to the game's exact origin. The game asks again with
    * cortexis:need-token whenever it wants one; a site sign-out is passed on.
+   * Its own sign-in button sends cortexis:sign-in: the site signs the visitor
+   * in on this page's tab and comes back here.
    */
   const { user } = useAuth();
-  const tokenRef = useRef(null);            // { token, until, userId }
+  const navigate = useNavigate();
   const minting = useRef(null);             // the request in flight: a load and the game's ask share it
   const wasSignedIn = useRef(false);
   const signedInAs = useRef(null);          // the current user id, for answers that arrive late
@@ -207,23 +209,20 @@ export default function GameFrame() {
   const sendToken = useCallback(async () => {
     if (!user) return;
     try {
-      let t = tokenRef.current;
-      if (!t || t.userId !== user.id || t.until - Date.now() < 60000) {
-        if (!minting.current) {
-          const userId = user.id;
-          minting.current = api('/auth/game-token', { method: 'POST' })
-            .then((res) => ({ token: res.token, until: Date.now() + res.expiresIn * 1000, userId }))
-            .finally(() => { minting.current = null; });
-        }
-        t = await minting.current;
-        if (t.userId !== signedInAs.current) return;   // signed out, or in as someone else, meanwhile
-        tokenRef.current = t;
+      // a game accepts a token once, so none is kept for later
+      if (!minting.current) {
+        const userId = user.id;
+        minting.current = api('/auth/game-token', { method: 'POST', body: { game: gameId } })
+          .then((res) => ({ token: res.token, userId }))
+          .finally(() => { minting.current = null; });
       }
+      const t = await minting.current;
+      if (t.userId !== signedInAs.current) return;   // signed out, or in as someone else, meanwhile
       postToGame({ type: 'cortexis:game-token', token: t.token });
     } catch {
       /* no token: the game still offers its own sign-in and guest play */
     }
-  }, [user, postToGame]);
+  }, [user, gameId, postToGame]);
   // Whether the game is taking typed input right now (it says so: cortexis:typing),
   // and how many forwarded keys it has not yet confirmed (cortexis:key-done).
   const gameTyping = useRef(false);
@@ -251,6 +250,9 @@ export default function GameFrame() {
       setIsLoaded(true);
       setHasError(false);
       if (e.data && e.data.type === 'cortexis:need-token') sendToken();
+      if (e.data && e.data.type === 'cortexis:sign-in') {
+        if (user) sendToken(); else navigate('/login', { state: { from: `/games/${gameId}` } });
+      }
       if (e.data && e.data.type === 'cortexis:size') {
         const h = Math.ceil(Number(e.data.height));
         if (h > 0 && h <= 1400) setGameHeight(h);
@@ -271,7 +273,7 @@ export default function GameFrame() {
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [gameOrigin, sendToken, reveal]);
+  }, [gameOrigin, sendToken, reveal, user, gameId, navigate]);
 
   /*
    * Keys pressed on this page belong to the game while it is taking typed
@@ -383,7 +385,6 @@ export default function GameFrame() {
       if (isLoaded) sendToken();
     } else if (wasSignedIn.current) {
       wasSignedIn.current = false;
-      tokenRef.current = null;
       postToGame({ type: 'cortexis:signed-out' });
     }
   }, [user, isLoaded, sendToken, postToGame]);

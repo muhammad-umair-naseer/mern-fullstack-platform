@@ -4,8 +4,10 @@ const crypto = require('crypto');
 /**
  * Cortexis sign-in for the game server.
  *
- *   verifyGameToken(token)  checks a 10-minute HS256 token minted by the
- *                           website's POST /api/auth/game-token
+ *   takeGameToken(token, game)  a player signs in: verifies a 2-minute HS256
+ *                           token minted by the website's POST
+ *                           /api/auth/game-token for this game, and uses it up
+ *   verifyGameToken(token)  the checks alone (signature, issuer, audience, time)
  *   siteConfig(req)         where the website and its API live, and which
  *                           origins may embed the game and post it a token
  *   headerCountry(req)      the visitor's country from a CDN header, if any
@@ -83,15 +85,34 @@ function verifyGameToken(token, { now = Date.now(), audience = AUDIENCE, key = s
   if (typeof claims.iat === 'number' && claims.iat - CLOCK_SKEW_SEC > t) throw new TokenError('Sign-in token was issued in the future.');
   const sub = String(claims.sub == null ? '' : claims.sub);
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(sub)) throw new TokenError('Sign-in token names no account.');
-  return { sub, name: typeof claims.name === 'string' ? claims.name : '', exp: claims.exp };
+  return { sub, name: typeof claims.name === 'string' ? claims.name : '', exp: claims.exp, iat: claims.iat, jti: claims.jti, game: claims.game };
+}
+
+/**
+ * A player's sign-in token works once, in the one game it was minted for.
+ * Used ids are kept until their token could no longer pass anyway. They are
+ * not saved: after a restart, tokens from before it are refused instead.
+ */
+const STARTED = Math.floor(Date.now() / 1000);
+const usedTokens = new Map();   // jti -> exp
+function takeGameToken(token, game) {
+  const claims = verifyGameToken(token);
+  if (claims.game !== game) throw new TokenError('Sign-in token is meant for another game.');
+  if (typeof claims.jti !== 'string' || !claims.jti || claims.jti.length > 100) throw new TokenError('Sign-in token has no id.');
+  if (typeof claims.iat !== 'number' || claims.iat < STARTED) throw new TokenError('Sign-in token is too old. Try again.', 'expired');
+  const now = Math.floor(Date.now() / 1000);
+  for (const [id, exp] of usedTokens) if (exp + CLOCK_SKEW_SEC < now) usedTokens.delete(id);
+  if (usedTokens.has(claims.jti)) throw new TokenError('Sign-in token was already used.', 'used');
+  usedTokens.set(claims.jti, claims.exp);
+  return claims;
 }
 
 /** Mint a token the way the website does. Tests and local tooling only. */
-function signGameToken({ sub, name = '', ttlSec = 600, now = Date.now(), iss = ISSUER, aud = AUDIENCE, key = secret(aud) } = {}) {
+function signGameToken({ sub, name = '', ttlSec = 120, now = Date.now(), iss = ISSUER, aud = AUDIENCE, key = secret(aud), game, jti = crypto.randomUUID() } = {}) {
   const enc = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const iat = Math.floor(now / 1000);
   const h = enc({ alg: 'HS256', typ: 'JWT' });
-  const p = enc({ name, sub: String(sub), iss, aud, iat, exp: iat + ttlSec });
+  const p = enc({ name, game, jti, sub: String(sub), iss, aud, iat, exp: iat + ttlSec });
   const s = crypto.createHmac('sha256', key).update(`${h}.${p}`).digest('base64url');
   return `${h}.${p}.${s}`;
 }
@@ -168,4 +189,4 @@ function nicknameFrom(fullName, maxLen = 16) {
   return out || (words[0] || '').slice(0, maxLen);
 }
 
-module.exports = { verifyGameToken, signGameToken, siteConfig, headerCountry, guessCountry, nicknameFrom, ssoReady, TokenError, DEV_SECRET, ISSUER, AUDIENCE, ADMIN_AUDIENCE };
+module.exports = { verifyGameToken, takeGameToken, signGameToken, siteConfig, headerCountry, guessCountry, nicknameFrom, ssoReady, TokenError, DEV_SECRET, ISSUER, AUDIENCE, ADMIN_AUDIENCE };

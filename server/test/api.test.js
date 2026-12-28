@@ -448,15 +448,30 @@ test('contact and internship forms persist', async () => {
   assert.equal(Number(applications.n), initialApplications + 1);
 });
 
+test('game addresses: the four known games, from the configuration only', async () => {
+  const { gameSite } = await import('../src/features/auth/gameSites.js');
+  const prod = { NODE_ENV: 'production', GAME_ORIGINS: 'https://gotcha.x.com, https://typedash.x.com/,http://pickparty.x.com,nonsense,https://arena.x.com' };
+  assert.equal(gameSite('gotcha-rush', { env: prod }).url, 'https://gotcha.x.com');
+  assert.equal(gameSite('typedash', { env: prod }).url, 'https://typedash.x.com');
+  assert.equal(gameSite('pickparty', { env: prod }), null, 'https only');
+  assert.equal(gameSite('sketch-and-guess', { env: prod }), null, 'not configured');
+  for (const id of ['arena-duel', 'arena', 'gotcha', 'https://evil.example', '__proto__', 'constructor', '', undefined]) {
+    assert.equal(gameSite(id, { env: prod }), null, `${id} is not a known game`);
+  }
+  assert.match((await api('GET', '/api/auth/games/sketch-and-guess')).url, /^http:\/\/[^/]+:7001$/);
+  assert.equal((await api('GET', '/api/auth/games/arena-duel')).status, 404);
+});
+
 test('game token: signed, short-lived, for verified learners only', async () => {
   const jwt = (await import('jsonwebtoken')).default;
   const { signToken } = await import('../src/middleware/auth.js');
   const { gameSsoSecret, GAME_TOKEN_TTL_SEC } = await import('../src/features/auth/gameSso.js');
 
-  const anon = await api('POST', '/api/auth/game-token');
+  const body = { game: 'typedash' };
+  const anon = await api('POST', '/api/auth/game-token', { body });
   assert.equal(anon.status, 401, 'no site session, no game token');
 
-  const res = await api('POST', '/api/auth/game-token', { token });
+  const res = await api('POST', '/api/auth/game-token', { token, body });
   assert.equal(res.status, 200, JSON.stringify(res));
   assert.equal(res.expiresIn, GAME_TOKEN_TTL_SEC);
   assert.equal(res.user.name, learner.name);
@@ -468,7 +483,13 @@ test('game token: signed, short-lived, for verified learners only', async () => 
   });
   assert.equal(claims.sub, String(res.user.id));
   assert.equal(claims.name, learner.name);
-  assert.equal(claims.exp - claims.iat, GAME_TOKEN_TTL_SEC, 'ten minutes');
+  assert.equal(claims.exp - claims.iat, GAME_TOKEN_TTL_SEC, 'two minutes');
+  assert.equal(GAME_TOKEN_TTL_SEC, 120);
+  assert.equal(claims.game, 'typedash');
+  assert.match(claims.jti, /^[0-9a-f-]{36}$/);
+  for (const game of [undefined, 'arena-duel', 'https://evil.example', '__proto__', ['typedash']]) {
+    assert.equal((await api('POST', '/api/auth/game-token', { token, body: { game } })).status, 400, `no token for ${game}`);
+  }
   assert.throws(() => jwt.verify(res.token, process.env.JWT_SECRET), 'not signed with the site secret');
 
   // Contract with the games: each game server's own verifier (node:crypto, no
@@ -476,11 +497,14 @@ test('game token: signed, short-lived, for verified learners only', async () => 
   const { createRequire } = await import('node:module');
   const { existsSync } = await import('node:fs');
   const requireCjs = createRequire(import.meta.url);
-  for (const game of ['gotcha-rush', 'typedash']) {
+  for (const game of ['gotcha-rush', 'typedash', 'pickparty', 'sketch-and-guess']) {
     const path = new URL(`../../games/${game}/server/cx.js`, import.meta.url).pathname;
     if (!existsSync(path)) continue;   // the API checked out on its own
     const cx = requireCjs(path);
-    const verified = cx.verifyGameToken(res.token);
+    const minted = (await api('POST', '/api/auth/game-token', { token, body: { game } })).token;
+    const verified = cx.takeGameToken(minted, game);
+    assert.throws(() => cx.takeGameToken(minted, game), /already used/, `${game} takes a token once`);
+    if (game !== 'typedash') assert.throws(() => cx.takeGameToken(res.token, game), /another game/);
     assert.equal(verified.sub, String(res.user.id), `${game} reads the learner id`);
     assert.equal(verified.name, learner.name, `${game} reads the learner name`);
     assert.throws(() => cx.verifyGameToken(token), `${game} refuses the 30-day site session itself`);
@@ -491,14 +515,14 @@ test('game token: signed, short-lived, for verified learners only', async () => 
   const saved = { secret: process.env.GAME_SSO_SECRET, env: process.env.NODE_ENV };
   try {
     process.env.GAME_SSO_SECRET = 'a-configured-game-secret-that-is-at-least-32-chars';
-    const configured = await api('POST', '/api/auth/game-token', { token });
+    const configured = await api('POST', '/api/auth/game-token', { token, body });
     assert.equal(configured.status, 200);
     assert.doesNotThrow(() => jwt.verify(configured.token, process.env.GAME_SSO_SECRET, { audience: 'cortexis-games' }));
     assert.throws(() => jwt.verify(configured.token, 'cortexis-dev-only-game-sso-secret--do-not-use-in-production'));
 
     delete process.env.GAME_SSO_SECRET;
     process.env.NODE_ENV = 'production';
-    const off = await api('POST', '/api/auth/game-token', { token });
+    const off = await api('POST', '/api/auth/game-token', { token, body });
     assert.equal(off.status, 503, 'no secret in production: game sign-in stays off');
   } finally {
     if (saved.secret === undefined) delete process.env.GAME_SSO_SECRET; else process.env.GAME_SSO_SECRET = saved.secret;
@@ -509,7 +533,7 @@ test('game token: signed, short-lived, for verified learners only', async () => 
   const pending = { name: 'Pending Player', email: `pending-${Date.now()}@example.com`, password: 'correct horse battery' };
   assert.equal((await api('POST', '/api/auth/register', { body: pending })).status, 201);
   const row = await q('SELECT id, email FROM users WHERE email = ?').get(pending.email);
-  const unverified = await api('POST', '/api/auth/game-token', { token: signToken(row) });
+  const unverified = await api('POST', '/api/auth/game-token', { token: signToken(row), body });
   assert.equal(unverified.status, 403);
   assert.equal(unverified.needsVerification, true);
   await q('DELETE FROM users WHERE id = ?').run(row.id);

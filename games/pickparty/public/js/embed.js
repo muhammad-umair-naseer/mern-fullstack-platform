@@ -1,3 +1,5 @@
+import { exchangeToken, setCortexis } from './cx-session.js';
+
 // Cortexis website embedding helper
 const embedded = (() => {
   try { return window.self !== window.top; } catch (_) { return true; }
@@ -26,35 +28,28 @@ export function setupEmbed(net) {
   }
   setTimeout(reportSize, 100);
 
-  // 2. SSO bridge with Cortexis website
-  try { window.parent.postMessage({ type: 'cortexis:need-token' }, '*'); } catch (_) {}
+  // 2. SSO bridge with the Cortexis website, and only with it: any site can
+  // frame the game, so messages count only from the configured origins
+  fetch('/api/auth/config').then((r) => r.json()).then(({ parentOrigins = [] }) => {
+    window.addEventListener('message', async (e) => {
+      const d = e.data;
+      if (!d || typeof d !== 'object' || e.source !== window.parent || !parentOrigins.includes(e.origin)) return;
+      if (d.type === 'cortexis:game-token' && typeof d.token === 'string') {
+        const session = await exchangeToken(d.token);
+        if (session) hello(net, session.token);
+      } else if (d.type === 'cortexis:signed-out') signOut(net);
+    });
+    for (const origin of parentOrigins) window.parent.postMessage({ type: 'cortexis:need-token' }, origin);
+  }).catch(() => {});
+}
 
-  window.addEventListener('message', async (e) => {
-    const d = e.data;
-    if (!d || typeof d !== 'object') return;
-    if (d.type === 'cortexis:game-token' && typeof d.token === 'string') {
-      try {
-        const curToken = localStorage.getItem('pp.token');
-        const res = await fetch('/api/auth/cortexis', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ gameToken: d.token, token: curToken }),
-        });
-        if (res.ok) {
-          const authData = await res.json();
-          if (authData.token && authData.token !== curToken) {
-            localStorage.setItem('pp.token', authData.token);
-            if (net && net.ws && net.ws.readyState === 1) {
-              net.send({ type: 'hello', token: authData.token, tz: new Date().getTimezoneOffset() });
-            }
-          }
-        }
-      } catch (_) {}
-    } else if (d.type === 'cortexis:signed-out') {
-      try { localStorage.removeItem('pp.token'); } catch (_) {}
-      if (net && net.ws && net.ws.readyState === 1) {
-        net.send({ type: 'hello', token: null, tz: new Date().getTimezoneOffset() });
-      }
-    }
-  });
+function hello(net, token) {
+  if (net && net.ws && net.ws.readyState === 1) net.send({ type: 'hello', token, tz: new Date().getTimezoneOffset() });
+}
+
+/** Back to a fresh guest in this browser. */
+export function signOut(net) {
+  try { localStorage.removeItem('pp.token'); } catch { /* private mode */ }
+  setCortexis(false);
+  hello(net, null);
 }

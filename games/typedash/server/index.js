@@ -121,7 +121,7 @@ function sendJson(res, status, obj) {
 function signInWithCortexis(body, req) {
   let claims;
   try {
-    claims = cx.verifyGameToken(body && body.gameToken);
+    claims = cx.takeGameToken(body && body.gameToken, 'typedash');
   } catch (err) {
     return { status: err.code === 'config' ? 503 : 401, body: { error: err.message, code: err.code || 'invalid' } };
   }
@@ -756,6 +756,9 @@ function handle(player, msg) {
       }
       return;
 
+    case 'hold':   // off to sign in on the website: an empty private lobby waits for them
+      if (player.room) player.room.holdUntil = Date.now() + 10 * 60 * 1000;
+      return;
     case 'leave':
       manager.leave(player);
       player.send({ type: 'left' });

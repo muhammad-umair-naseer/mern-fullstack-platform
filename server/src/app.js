@@ -132,6 +132,13 @@ if (process.env.NODE_ENV === 'production') {
   // tool page is what search engines then index instead of the page.
   // /assets/* names carry a content hash, so a file under one name never
   // changes: browsers may keep it for a year without asking again.
+  // Signing a player in to a game (client ConnectGame.jsx): never indexed, never
+  // stored, no referrer. no-transform also keeps Cloudflare from adding its
+  // analytics script to this page.
+  app.get('/games/connect', (_req, res) => {
+    res.set({ 'Cache-Control': 'no-store, no-transform', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow' });
+    res.sendFile(shell, { cacheControl: false });
+  });
   app.use(express.static(buildDir, { redirect: false, setHeaders: (res, file) => {
     if (file.startsWith(path.join(buildDir, 'assets') + path.sep)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
   } }));

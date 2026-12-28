@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { getDB } from '../../setup/db.js';
 import { signToken } from '../../middleware/auth.js';
 import { gameSsoSecret, signGameToken, GAME_TOKEN_TTL_SEC } from './gameSso.js';
+import { gameSite, isGame } from './gameSites.js';
 import {
   registerSchema,
   loginSchema,
@@ -243,19 +244,27 @@ export const logout = async (req, res, next) => {
 // ---------------------------------------------------------------- game token
 
 /**
- * Trade the site session for a 10-minute token the games accept (see
- * services/gameSso.js). requireAuth has already refused unknown accounts and
+ * Trade the site session for a 2-minute token that one game ({ game } in the
+ * body) accepts once (see gameSso.js). requireAuth has already refused unknown accounts and
  * unverified addresses, the same way login does.
  */
 export const gameToken = (req, res) => {
+  const game = req.body?.game;
+  if (!isGame(game)) return res.status(400).json({ message: 'Unknown game' });
   const secret = gameSsoSecret();
   if (!secret) {
     return res.status(503).json({ message: 'Game sign-in is not configured on this server' });
   }
   const user = { id: req.user.id, name: req.user.name };
   return res.json({
-    token: signGameToken(user, secret),
+    token: signGameToken(user, game, secret),
     user,
     expiresIn: GAME_TOKEN_TTL_SEC,
   });
+};
+
+/** Where a game lives, for /games/connect: from this server's config, known games only. */
+export const gameAddress = (req, res) => {
+  const site = gameSite(req.params.id, { hostname: req.hostname });
+  return site ? res.json(site) : res.status(404).json({ message: 'Unknown game' });
 };

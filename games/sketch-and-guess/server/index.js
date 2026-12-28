@@ -74,21 +74,28 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
   });
   app.get('/api/me', (req, res) => {
     const me = playerFromHeader(req);
-    res.json(me ? { playerId: me.id, name: me.name, stats: ranking.getPlayerStats(me.id) } : null);
+    res.json(me ? { playerId: me.id, name: me.name, cortexis: Boolean(me.cortexis_user_id), stats: ranking.getPlayerStats(me.id) } : null);
   });
   app.get(['/health', '/healthz'], (req, res) => res.json({ ok: true, rooms: rooms.size }));
 
   // ---------- Cortexis SSO Bridge ----------
+  app.get('/api/auth/config', (req, res) => res.set('Cache-Control', 'no-store').json(cx.siteConfig(req)));
   app.post('/api/auth/cortexis', (req, res) => {
     const { gameToken, token } = req.body || {};
     let claims;
     try {
-      claims = cx.verifyGameToken(gameToken);
+      claims = cx.takeGameToken(gameToken, 'sketch-and-guess');
     } catch (err) {
       return res.status(err.code === 'config' ? 503 : 401).json({ error: err.message, code: err.code || 'invalid' });
     }
     const nickname = cx.nicknameFrom(claims.name);
+    // One Cortexis account, one player. The player in this browser counts when it
+    // is a guest or already theirs; otherwise theirs is looked up, so signing in
+    // on another device (or over someone else's session) opens their own scores.
     let player = isToken(token) ? store.findPlayer(token) : null;
+    if (!player || player.cortexis_user_id !== claims.sub) {
+      player = store.findCortexisPlayer(claims.sub) || (player && !player.cortexis_user_id ? player : null);
+    }
     if (!player) {
       const newToken = crypto.randomBytes(16).toString('hex');
       player = store.getOrCreatePlayer(newToken);

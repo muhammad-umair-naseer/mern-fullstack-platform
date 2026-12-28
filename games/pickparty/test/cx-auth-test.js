@@ -13,7 +13,7 @@ const store = new Store(DATA);
 const accounts = new Accounts(store);
 
 // 1. Verify token signing and verification
-const token = cx.signGameToken({ sub: '1234', name: 'Muhammad Umair Naseer' });
+const token = cx.signGameToken({ game: 'pickparty', sub: '1234', name: 'Muhammad Umair Naseer' });
 const verified = cx.verifyGameToken(token);
 assert.strictEqual(verified.sub, '1234');
 assert.strictEqual(verified.name, 'Muhammad Umair Naseer');

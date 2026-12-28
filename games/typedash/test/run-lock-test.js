@@ -76,7 +76,7 @@ async function refusal(c, p) {
 async function signIn(sub, c) {
   const res = await fetch(`http://localhost:${server.address().port}/api/auth/cortexis`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ gameToken: cx.signGameToken({ sub, name: 'Lock Tester' }), accountId: c.account.id, token: c.account.token, country: 'PK' }),
+    body: JSON.stringify({ gameToken: cx.signGameToken({ game: 'typedash', sub, name: 'Lock Tester' }), accountId: c.account.id, token: c.account.token, country: 'PK' }),
   });
   assert.strictEqual(res.status, 200);
   return res.json();

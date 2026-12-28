@@ -833,36 +833,28 @@ siCountry.addEventListener('change', () => { pickedCountry = siCountry.value; ch
 /* ------------------------------------------------------------ the sign-in page */
 
 const siForm = $('#si-form');
-const siEmail = $('#si-email');
-const siPassword = $('#si-password');
 const siError = $('#si-error');
 const siSubmit = $('#si-submit');
 const siGuest = $('#si-guest');
 
-function showSignInError(r) {
-  const site = (cxAuth.config && cxAuth.config.siteUrl) || '';
-  siError.innerHTML = escapeHtml(r.message || 'Sign-in did not go through. Try again.')
-    + (r.reason === 'unverified' && site ? ` <a href="${escapeHtml(site)}/login"${cxAuth.state.embedded ? ' target="_top"' : ' target="_blank" rel="noopener"'}>Confirm it on Cortexis</a>` : '');
-  siError.hidden = false;
-  const field = r.reason === 'invalid' && !siEmail.value.trim() ? siEmail : r.reason === 'invalid' ? siPassword : null;
-  siForm.classList.toggle('bad', r.reason === 'invalid');
-  if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); if (field === siPassword) field.select(); }
-}
-for (const f of [siEmail, siPassword]) f.addEventListener('input', () => { f.removeAttribute('aria-invalid'); siForm.classList.remove('bad'); });
-
-siForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
+// The website signs you in and sends you back: to the room you are in, to the
+// invite code you came with, or to the game.
+siSubmit.addEventListener('click', async () => {
   siError.hidden = true;
-  if (!siEmail.value.trim() || !siPassword.value) {
-    showSignInError({ reason: 'invalid', message: 'Enter your email and password.' });
-    return;
-  }
-  const r = await cxAuth.signIn(siEmail.value, siPassword.value);
-  if (!r.ok) { showSignInError(r); return; }
-  siPassword.value = '';
-  // the welcome is said by the signed-in handler below; the game is where you were going
-  router.go('/app');
+  siSubmit.disabled = true;
+  const room = S.room && !S.room.solo ? S.room.code : null;
+  const invite = /^[A-Z0-9]{4,6}$/.test(el.code.value) ? el.code.value : null;
+  if (room) net.send({ type: 'hold' });   // an empty lobby would close behind us
+  const opened = await cxAuth.signIn({ back: !room && invite ? `/app#${invite}` : '/app', rejoin: room, country: pickedCountry });
+  if (opened && !cxAuth.state.embedded) return;
+  siSubmit.disabled = false;
+  if (opened) return;
+  siError.textContent = 'Could not open Cortexis sign-in. Check your connection and try again.';
+  siError.hidden = false;
 });
+window.addEventListener('pageshow', () => { siSubmit.disabled = false; });   // Back from the website
+const rejoin = window.cxConnect && window.cxConnect.takeRejoin();
+if (rejoin) S.pending = () => { identify(); net.send({ type: 'join', code: rejoin }); };
 siGuest.addEventListener('click', () => {
   cxAuth.playAsGuest();
   router.go('/app');
