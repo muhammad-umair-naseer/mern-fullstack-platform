@@ -10,6 +10,7 @@ import gotchaRush from './gotcha-rush.webp';
 import typedash from './typedash.webp';
 import pickparty from './pickparty.webp';
 import sketchAndGuess from './sketch-and-guess.webp';
+import arenaDuel from './arena-duel.webp';
 
 export const gamesPhotos = {
   // The hero, framed at 4 / 5 behind the game cards.
@@ -38,6 +39,11 @@ export const gamesPhotos = {
     src: sketchAndGuess,
     alt: 'Hands sketching colorful doodles and illustrations in a warm creative studio',
     credit: 'Cortexis Studio',
+  },
+  'arena-duel': {
+    src: arenaDuel,
+    alt: 'A crowned sword fighter with a lion shield in a torch-lit stone arena',
+    credit: 'Arena Duel',
   },
 };
 

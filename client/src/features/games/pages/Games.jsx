@@ -1,9 +1,9 @@
 import { gameUrlFor } from '../../../config.js';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Seo from '../../../seo/Seo.jsx';
 import { breadcrumbs, hostedArticle, itemList } from '../../../seo/schema.js';
+import { absolute } from '../../../seo/site.js';
 import PageHero from '../../../components/PageHero.jsx';
 import GamesVisual from '../../../components/heroes/GamesVisual.jsx';
 import PostCard from '../../../components/PostCard.jsx';
@@ -49,6 +49,15 @@ const GAMES = [
     tags: ['Live rooms', 'Smart bots', 'Best Drawing vote'],
     port: 7001,
   },
+  {
+    id: 'arena-duel',
+    kind: 'Sword fighting',
+    title: 'Arena Duel',
+    line: 'Block, dodge and strike back in a 3D arena, alone or against a friend.',
+    tags: ['Online duels', '8 fighters', 'Survival mode'],
+    // Hosted on its own subdomain, outside the compose stack and the site sign-in.
+    url: 'https://arena.cortexissolutionhub.com/?full',
+  },
 ];
 
 // The whole stack starts from the compose file at the repository root. It
@@ -72,13 +81,29 @@ const SCHEMA = [
     { name: 'Home', path: '/' },
     { name: 'Games', path: PATH },
   ]),
+  // The games themselves: the room games by their indexed /games/<id> pages,
+  // Arena Duel by its own site.
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Cortexis browser games',
+    numberOfItems: GAMES.length,
+    itemListElement: GAMES.map((g, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: g.title,
+      url: g.url ? g.url.replace(/\?.*$/, '') : absolute(`/games/${g.id}`),
+    })),
+  },
   ...(GUIDES.length ? [itemList(GUIDES, postPath)] : []),
   ...(ARTICLE ? hostedArticle(ARTICLE, PATH, parseBlogContent(ARTICLE.body).faqs) : []),
 ];
 
-// The games run as their own servers, so a new tab opens them on their port
-// of whatever host this page is on.
-const directUrl = port => gameUrlFor(port) || '/contact?interest=games';
+// Every card opens its game in a new tab: the four room games on their own
+// origin (as the old "New tab" link did, so the game's own sign-in carries
+// over), Arena Duel on its fixed URL. The in-page /games/<id> routes stay for
+// old links but are no longer linked from the cards.
+const playUrl = (game) => game.url || gameUrlFor(game.port) || '/contact?interest=games';
 
 export default function Games() {
   const gamesRef = useRevealOnScroll();
@@ -89,8 +114,8 @@ export default function Games() {
   return (
     <main className="gp">
       <Seo
-        title="Free Browser Games: Code Quiz, Typing Race, Party Draft, and Drawing Battle"
-        description="Free multiplayer browser games: guess code outputs in Gotcha Rush, race live in TypeDash, draft in PickParty, or sketch and guess in Sketch & Guess. No sign-up required."
+        title="Free Browser Games: Code Quiz, Typing Race, Party Draft, Drawing and Sword Fighting"
+        description="Five free browser games: guess code outputs in Gotcha Rush, race live in TypeDash, draft in PickParty, sketch and guess in Sketch & Guess, or duel with swords in Arena Duel. No sign-up required."
         path={PATH}
         image={ARTICLE?.image}
         schema={SCHEMA}
@@ -99,7 +124,7 @@ export default function Games() {
       <PageHero
         label="Playground"
         lines={['Play fast,', <em key="em">think faster.</em>]}
-        lede="Four multiplayer games: a code quiz, a typing race, a drafting party game, and a live drawing arena."
+        lede="Five multiplayer games: a code quiz, a typing race, a drafting party game, a live drawing arena, and a 3D sword fighting duel."
         actions={[
           { href: '#game-cards', label: 'Choose a game', primary: true },
           { href: '#run-locally', label: 'Run it locally' },
@@ -115,7 +140,7 @@ export default function Games() {
       >
         <header className="gp-head">
           <span className="lx-label" data-reveal>
-            <span className="lx-label-num">01</span>Four games
+            <span className="lx-label-num">01</span>Five games
           </span>
           <h2 id="gp-games-title" className="lx-h2 gp-title" data-reveal>
             Pick your <em>arena.</em>
@@ -130,8 +155,10 @@ export default function Games() {
               // so GSAP and the CSS transition never drive the same transform.
               <div key={game.id} className="gp-cell" data-reveal>
                 <article className="gp-card lx-glass">
-                  <Link
-                    to={`/games/${game.id}`}
+                  <a
+                    href={playUrl(game)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="gp-media lx-frame"
                     data-reveal-media
                     tabIndex={-1}
@@ -143,7 +170,7 @@ export default function Games() {
                       </span>
                     </span>
                     <span className="gp-num">{String(i + 1).padStart(2, '0')}</span>
-                  </Link>
+                  </a>
 
                   <div className="gp-body">
                     <span className="gp-kind">{game.kind}</span>
@@ -155,20 +182,12 @@ export default function Games() {
                       ))}
                     </ul>
                     <div className="gp-actions">
-                      <Link to={`/games/${game.id}`} className="btn lx-btn">
+                      <a href={playUrl(game)} target="_blank" rel="noopener noreferrer" className="btn lx-btn">
                         Play {game.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
                         <span className="lx-btn-disc" aria-hidden="true">
                           <ArrowUpRight size={15} />
                         </span>
-                      </Link>
-                      <a
-                        href={directUrl(game.port)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="lx-link gp-newtab"
-                      >
-                        New tab <ArrowUpRight size={15} aria-hidden="true" />
-                        <span className="sr-only"> (opens {game.title} on its own)</span>
                       </a>
                     </div>
                   </div>
@@ -221,10 +240,10 @@ export default function Games() {
               One <em>compose</em> file.
             </h2>
             <p className="gp-local-lede" data-reveal>
-              Docker runs all three games beside the site.
+              Docker runs the four room games beside the site.
             </p>
             <ul className="gp-ports" data-reveal>
-              {GAMES.map((g) => (
+              {GAMES.filter((g) => g.port).map((g) => (
                 <li key={g.id}>
                   <span>{g.title}</span>
                   <code>:{g.port}</code>
