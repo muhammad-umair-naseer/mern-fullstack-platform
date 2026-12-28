@@ -51,7 +51,7 @@ const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   assert.ok(/immutable/.test(icon.headers.get('cache-control')), 'icons may stay cached');
   const swBody = await (await fetch(`${base}/sw.js`)).text();
   assert.ok(/const CACHE = 'typedash-[0-9a-f]{12}'/.test(swBody) && /"\/v\/[0-9a-f]{12}\/js\/main\.js"/.test(swBody), 'the worker and its cache belong to one release (server/assets.js)');
-  console.log('✓ caching: icons immutable, the worker's cache belongs to one release');
+  console.log('✓ caching: icons immutable, the worker cache belongs to one release');
   const home = await (await fetch(`${base}/app`)).text();
   assert.ok(home.includes('rel="manifest"') && home.includes('apple-touch-icon'), 'manifest + apple icon linked');
   console.log('✓ PWA: manifest, 4 icons (PNG, right sizes), service worker, links in the page');
