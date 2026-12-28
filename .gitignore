@@ -99,3 +99,4 @@ playwright-report/
 
 # vite-imagetools encode cache (client/vite.config.mjs); kept between builds, never committed
 client/.imagetools-cache/
+__pycache__/
