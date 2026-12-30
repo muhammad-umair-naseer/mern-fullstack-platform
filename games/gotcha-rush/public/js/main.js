@@ -39,6 +39,7 @@ const S = {
   langs: {},
   lang: localStorage.getItem('gr_lang') || 'mix',
   pending: null,
+  whenKnown: null,
   hadSession: false,
   unreadChat: 0,
   emotesRendered: false,
@@ -475,7 +476,7 @@ el.btnResultsStay.addEventListener('click', () => {
 async function startRush(lang, mode = 'rush') {
   sound.ensure();
   if (mode === 'daily' && account.stats.daily && account.stats.daily.day === today()) { showDaily(account.stats.daily); return; }
-  if (!account.id) { whenConnected(() => startRush(lang, mode)); return; }   // need an account to save the run to
+  if (!account.id) { S.whenKnown = () => startRush(lang, mode); toast('Connecting to the game server…', 'info', 1500); return; }   // need an account to save the run to
   identify();
   try { await bank.load(S.config.bankVersion); } catch (_) { toast('Could not load the puzzle bank. Check your connection.', 'error'); return; }
   if (S.rush) S.rush.stop();
@@ -606,6 +607,7 @@ net.on('puzzle', (m) => { // fallback delivery for a puzzle missing from the cac
 });
 net.on('account', (m) => {
   account.onAccount(m);
+  if (S.whenKnown) { const go = S.whenKnown; S.whenKnown = null; setTimeout(go); }   // a solo run tapped before we knew who is playing
   // a new player's country comes from the server (CDN header, else our guess)
   if (m.created && m.profile && m.profile.country) { setCountry(m.profile.country); boards.setCountry(el.country.value); localStorage.setItem('gr_country', el.country.value); }
   cxAuth.syncProfile(m.profile);
