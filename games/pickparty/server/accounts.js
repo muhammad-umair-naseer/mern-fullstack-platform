@@ -141,16 +141,21 @@ class Accounts {
   }
 
   // perDay: ranked points solo runs may add per UTC day, so a run cannot be farmed
-  settleSolo(acc, { total, perfect }, perDay = Infinity, now = Date.now()) {
+  // daily: {day, rows} when this was the Daily read; it is kept for the day and leaves the endless-run record alone
+  settleSolo(acc, { total, perfect }, perDay = Infinity, now = Date.now(), daily = null) {
     const unlocked = [];
     const day = dayKey(now, 0);
     if (!acc.soloDay || acc.soloDay.k !== day) acc.soloDay = { k: day, p: 0 };
     const earned = require('../shared/scoring').soloRankedPoints(total);
     const points = Math.min(earned, Math.max(0, perDay - acc.soloDay.p));
     acc.soloDay.p += points;
-    const best = total > acc.soloBest;
+    const best = !daily && total > acc.soloBest;
     this.addPoints(acc, points, now);
-    acc.soloRuns += 1;
+    if (daily) {
+      acc.daily = { day: daily.day, total, rows: daily.rows };
+      this.unlock(acc, 'daily_1', unlocked);
+      if (daily.rows.flatMap((r) => r.h).filter(Boolean).length >= 15) this.unlock(acc, 'daily_15', unlocked);
+    } else acc.soloRuns += 1;
     if (best) acc.soloBest = total;
     if (perfect > 0) this.unlock(acc, 'perfect_read', unlocked);
     if (total >= 1000) this.unlock(acc, 'solo_1k', unlocked);
@@ -207,6 +212,7 @@ class Accounts {
     into.soloBest = Math.max(into.soloBest || 0, guest.soloBest || 0);
     into.streak.cur = Math.max(into.streak.cur || 0, (guest.streak && guest.streak.cur) || 0);
     into.streak.best = Math.max(into.streak.best || 0, (guest.streak && guest.streak.best) || 0);
+    if (guest.daily && (!into.daily || into.daily.day < guest.daily.day)) into.daily = guest.daily;
     for (const a of (guest.ach || [])) {
       if (!into.ach.includes(a)) into.ach.push(a);
     }
@@ -220,6 +226,7 @@ class Accounts {
       points: acc.points, weekPoints: acc.week.k === wk ? acc.week.p : 0,
       matches: acc.matches, wins: acc.wins, votes: acc.votes, loves: acc.loves,
       soloBest: acc.soloBest, soloRuns: acc.soloRuns,
+      daily: acc.daily || null,
       streak: { cur: acc.streak.cur, best: acc.streak.best },
       ach: acc.ach.slice(),
       isCortexis: acc.id.startsWith('cx_'),

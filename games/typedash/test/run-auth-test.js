@@ -124,6 +124,7 @@ async function main() {
   assert.ok(guest.points > 0);
   for (const cat of ['points', 'wpm', 'streak']) assert.strictEqual(rows(cat).length, 0, `no guest on ${cat}`);
   assert.strictEqual(rows('daily', 'today').length, 0, 'no guest on the daily board');
+  assert.deepStrictEqual([daily.summary(guest.id).me.wpm, daily.summary(guest.id).me.rank, daily.summary(guest.id).players], [70, null, 1], 'but the guest sees their own run');
   assert.strictEqual(rows('teams', 'season').length, 0, "a guest's points do not count for a team");
   assert.strictEqual(rows('countries', 'week').length, 0, '...or a country');
   assert.strictEqual(ghosts.records().length, 0);

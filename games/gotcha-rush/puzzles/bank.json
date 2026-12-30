@@ -1,9 +1,10 @@
 {
- "generatedAt": "2026-10-03T10:49:26.155Z",
+ "generatedAt": "2026-12-30T22:05:42.840Z",
  "runner": "local",
  "runtimes": {
-  "js": "v22.19.0",
-  "py": "3.14.6"
+  "js": "v22.23.3",
+  "py": "3.14.6",
+  "sql": "3.37.0"
  },
  "puzzles": [
   {
@@ -30,7 +31,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 54
+   "ms": 70
   },
   {
    "id": "js-015-typeof-trio",
@@ -57,7 +58,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 74
   },
   {
    "id": "js-020-float-sum",
@@ -82,7 +83,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 73
   },
   {
    "id": "js-025-default-sort",
@@ -108,7 +109,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 55
+   "ms": 74
   },
   {
    "id": "js-030-array-holes",
@@ -135,7 +136,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 72
   },
   {
    "id": "js-035-var-hoisting",
@@ -161,7 +162,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 67
   },
   {
    "id": "js-040-loop-closures",
@@ -192,7 +193,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 57
+   "ms": 73
   },
   {
    "id": "js-045-microtasks",
@@ -220,7 +221,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 56
+   "ms": 71
   },
   {
    "id": "js-050-string-math",
@@ -247,7 +248,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 54
+   "ms": 72
   },
   {
    "id": "js-055-nan-identity",
@@ -277,7 +278,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 70
   },
   {
    "id": "js-060-parseint-map",
@@ -303,7 +304,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 69
   },
   {
    "id": "js-065-truthiness",
@@ -332,7 +333,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 69
   },
   {
    "id": "js-070-loose-equality",
@@ -361,7 +362,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 66
   },
   {
    "id": "js-075-detached-method",
@@ -386,7 +387,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 69
   },
   {
    "id": "js-080-string-immutable",
@@ -411,7 +412,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 78
   },
   {
    "id": "js-085-length-assignment",
@@ -437,7 +438,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 70
   },
   {
    "id": "js-090-key-order",
@@ -462,7 +463,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 67
   },
   {
    "id": "js-095-pre-post-increment",
@@ -486,7 +487,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 68
   },
   {
    "id": "js-100-switch-fallthrough",
@@ -512,7 +513,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 69
   },
   {
    "id": "js-105-const-object",
@@ -538,7 +539,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 55
+   "ms": 65
   },
   {
    "id": "js-110-default-params",
@@ -564,7 +565,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 69
   },
   {
    "id": "js-115-tostring-radix",
@@ -591,7 +592,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 73
   },
   {
    "id": "js-120-promise-chain",
@@ -621,7 +622,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 54
+   "ms": 72
   },
   {
    "id": "js-125-comma-and-arrays",
@@ -648,7 +649,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 74
   },
   {
    "id": "js-130-bigint",
@@ -675,7 +676,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 69
   },
   {
    "id": "js-135-math-max-min",
@@ -702,7 +703,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 68
   },
   {
    "id": "js-140-json-stringify",
@@ -729,7 +730,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 54
+   "ms": 67
   },
   {
    "id": "js-145-closure-counters",
@@ -753,7 +754,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 57
+   "ms": 69
   },
   {
    "id": "js-150-chained-comparison",
@@ -779,7 +780,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 68
+   "ms": 69
   },
   {
    "id": "js-155-delete-element",
@@ -805,7 +806,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 61
+   "ms": 76
   },
   {
    "id": "js-160-string-comparison",
@@ -834,7 +835,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 69
   },
   {
    "id": "js-165-async-order",
@@ -864,7 +865,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 56
+   "ms": 78
   },
   {
    "id": "js-170-float-limits",
@@ -891,7 +892,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 70
   },
   {
    "id": "js-175-array-coercion",
@@ -917,7 +918,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 54
+   "ms": 143
   },
   {
    "id": "js-180-reduce-empty",
@@ -944,7 +945,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 74
   },
   {
    "id": "js-185-function-hoisting",
@@ -969,7 +970,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 67
   },
   {
    "id": "js-190-set-dedupe",
@@ -995,7 +996,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 70
   },
   {
    "id": "js-195-spread-from",
@@ -1021,7 +1022,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 52
+   "ms": 67
   },
   {
    "id": "js-200-labelled-optional",
@@ -1048,7 +1049,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 68
   },
   {
    "id": "js-205-object-reference",
@@ -1073,7 +1074,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 67
   },
   {
    "id": "js-210-string-number-mix",
@@ -1098,7 +1099,1281 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 53
+   "ms": 69
+  },
+  {
+   "id": "js-215-banana",
+   "lang": "js",
+   "file": "js/215-banana.js",
+   "code": "console.log(\"b\" + \"a\" + +\"a\" + \"a\");\n",
+   "hash": "7721cc2cb766b72b",
+   "title": "Fruit from letters",
+   "difficulty": 1,
+   "tags": [
+    "coercion",
+    "strings"
+   ],
+   "distractors": [
+    "banana",
+    "ba+aa",
+    "baNaN"
+   ],
+   "explain": "The + before \"a\" is a unary plus: it tries to turn \"a\" into a number and gets NaN. Glued into the string that spells baNaNa.",
+   "output": [
+    "baNaNa"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 67
+  },
+  {
+   "id": "js-220-unary-plus",
+   "lang": "js",
+   "file": "js/220-unary-plus.js",
+   "code": "console.log(+[], +{}, +[5], +null);\n",
+   "hash": "b5abf83ed62832a1",
+   "title": "A plus in front",
+   "difficulty": 3,
+   "tags": [
+    "coercion",
+    "numbers"
+   ],
+   "distractors": [
+    "0 0 5 0",
+    "NaN NaN 5 0",
+    "0 NaN NaN NaN"
+   ],
+   "explain": "Unary plus converts to a number. An empty array becomes \"\" and then 0, an object becomes \"[object Object]\" and then NaN, [5] becomes \"5\" and then 5, and null is 0.",
+   "output": [
+    "0 NaN 5 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 64
+  },
+  {
+   "id": "js-225-null-compare",
+   "lang": "js",
+   "file": "js/225-null-compare.js",
+   "code": "console.log(null >= 0, null > 0, null == 0);\n",
+   "hash": "8a81d88b9d48c705",
+   "title": "Null meets zero",
+   "difficulty": 3,
+   "tags": [
+    "equality",
+    "coercion"
+   ],
+   "distractors": [
+    "false false false",
+    "true false true",
+    "false true false"
+   ],
+   "explain": "< and >= turn null into 0, so 0 >= 0 is true. == has its own rule: null equals only null and undefined, never 0.",
+   "output": [
+    "true false false"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 65
+  },
+  {
+   "id": "js-230-parse-vs-number",
+   "lang": "js",
+   "file": "js/230-parse-vs-number.js",
+   "code": "console.log(parseInt(\"8px\"), Number(\"8px\"), Number(\"\"));\n",
+   "hash": "1ec96b71b6000a60",
+   "title": "Two ways to read \"8px\"",
+   "difficulty": 2,
+   "tags": [
+    "numbers",
+    "parsing"
+   ],
+   "distractors": [
+    "8 8 0",
+    "NaN NaN 0",
+    "8 NaN NaN"
+   ],
+   "explain": "parseInt reads digits until something else appears, so \"8px\" gives 8. Number wants the whole string to be a number, so \"8px\" is NaN, but an empty string counts as 0.",
+   "output": [
+    "8 NaN 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-235-parseint-tiny",
+   "lang": "js",
+   "file": "js/235-parseint-tiny.js",
+   "code": "console.log(parseInt(0.0000005));\n",
+   "hash": "7db5a3c4eaca044c",
+   "title": "A very small integer",
+   "difficulty": 4,
+   "tags": [
+    "numbers",
+    "parsing"
+   ],
+   "distractors": [
+    "0",
+    "NaN",
+    "1"
+   ],
+   "explain": "parseInt works on strings. 0.0000005 turns into the string \"5e-7\", and parseInt stops at the \"e\", leaving 5.",
+   "output": [
+    "5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 64
+  },
+  {
+   "id": "js-240-round-half",
+   "lang": "js",
+   "file": "js/240-round-half.js",
+   "code": "console.log(Math.round(2.5), Math.round(-2.5), Math.round(-1.5));\n",
+   "hash": "e19b707aa523e38a",
+   "title": "Rounding the halves",
+   "difficulty": 3,
+   "tags": [
+    "numbers",
+    "math"
+   ],
+   "distractors": [
+    "3 -3 -1",
+    "2 -2 -2",
+    "3 -2 -2"
+   ],
+   "explain": "Math.round sends a half towards positive infinity, not away from zero. So 2.5 becomes 3, -2.5 becomes -2 and -1.5 becomes -1.",
+   "output": [
+    "3 -2 -1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 64
+  },
+  {
+   "id": "js-245-truncate-negative",
+   "lang": "js",
+   "file": "js/245-truncate-negative.js",
+   "code": "console.log(~~-3.7, Math.trunc(-3.7), Math.floor(-3.7));\n",
+   "hash": "a2873b4247283ee0",
+   "title": "Cutting off decimals",
+   "difficulty": 2,
+   "tags": [
+    "numbers",
+    "bitwise"
+   ],
+   "distractors": [
+    "-4 -4 -4",
+    "-3 -3 -3",
+    "-4 -3 -3"
+   ],
+   "explain": "Bitwise operators and Math.trunc drop the decimals, moving towards zero. Math.floor always goes down, to -4.",
+   "output": [
+    "-3 -3 -4"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 68
+  },
+  {
+   "id": "js-250-shift-wraps",
+   "lang": "js",
+   "file": "js/250-shift-wraps.js",
+   "code": "console.log(1 << 31, 1 << 32);\n",
+   "hash": "c7285ee3b58a0d6c",
+   "title": "Shifting off the edge",
+   "difficulty": 5,
+   "tags": [
+    "numbers",
+    "bitwise"
+   ],
+   "distractors": [
+    "2147483648 0",
+    "2147483648 4294967296",
+    "-2147483648 0"
+   ],
+   "explain": "Shifts work on signed 32-bit integers, so 1 << 31 lands on the sign bit. The shift amount is taken modulo 32, so shifting by 32 shifts by 0.",
+   "output": [
+    "-2147483648 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 71
+  },
+  {
+   "id": "js-255-minus-minus",
+   "lang": "js",
+   "file": "js/255-minus-minus.js",
+   "code": "console.log(\"5\" - - \"2\");\n",
+   "hash": "90f6a0f780aedf8b",
+   "title": "Minus a minus",
+   "difficulty": 2,
+   "tags": [
+    "coercion",
+    "operators"
+   ],
+   "distractors": [
+    "5--2",
+    "3",
+    "NaN"
+   ],
+   "explain": "The - operator has no string version, so both sides become numbers. 5 - (-2) is 7.",
+   "output": [
+    "7"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 62
+  },
+  {
+   "id": "js-260-replace-once",
+   "lang": "js",
+   "file": "js/260-replace-once.js",
+   "code": "console.log(\"a-b-c\".replace(\"-\", \"+\"));\n",
+   "hash": "b20c28dfa2156f6e",
+   "title": "One dash at a time",
+   "difficulty": 1,
+   "tags": [
+    "strings"
+   ],
+   "distractors": [
+    "a+b+c",
+    "a-b-c",
+    "a-b+c"
+   ],
+   "explain": "With a string as the first argument, replace changes only the first match. Use replaceAll or a /g regex for all of them.",
+   "output": [
+    "a+b-c"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 77
+  },
+  {
+   "id": "js-265-split-empty",
+   "lang": "js",
+   "file": "js/265-split-empty.js",
+   "code": "console.log(\"\".split(\",\").length, \"\".split(\"\").length);\n",
+   "hash": "14eab7b9f6128edb",
+   "title": "Splitting nothing",
+   "difficulty": 3,
+   "tags": [
+    "strings",
+    "arrays"
+   ],
+   "distractors": [
+    "0 0",
+    "1 1",
+    "0 1"
+   ],
+   "explain": "Splitting \"\" on a separator it does not contain gives [\"\"], one empty string. Splitting on \"\" gives one item per character, and there are none.",
+   "output": [
+    "1 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 71
+  },
+  {
+   "id": "js-270-emoji-length",
+   "lang": "js",
+   "file": "js/270-emoji-length.js",
+   "code": "const s = \"😀\";\nconsole.log(s.length, [...s].length);\n",
+   "hash": "5fb613ec345b84a2",
+   "title": "How long is a smile?",
+   "difficulty": 3,
+   "tags": [
+    "strings",
+    "unicode"
+   ],
+   "distractors": [
+    "1 1",
+    "2 2",
+    "4 1"
+   ],
+   "explain": ".length counts UTF-16 units and this emoji takes two. Spreading a string walks whole characters, so it counts one.",
+   "output": [
+    "2 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-275-string-raw",
+   "lang": "js",
+   "file": "js/275-string-raw.js",
+   "code": "console.log(`a\\nb`.length, String.raw`a\\nb`.length);\n",
+   "hash": "888936a4a001b142",
+   "title": "Raw letters",
+   "difficulty": 3,
+   "tags": [
+    "strings",
+    "templates"
+   ],
+   "distractors": [
+    "3 3",
+    "4 4",
+    "3 5"
+   ],
+   "explain": "In a normal template \\n is one newline character, so the length is 3. String.raw keeps the backslash and the n as two characters.",
+   "output": [
+    "3 4"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-280-for-in-array",
+   "lang": "js",
+   "file": "js/280-for-in-array.js",
+   "code": "for (const i in [7, 8]) {\n  console.log(i + 1);\n}\n",
+   "hash": "279f00f25d113575",
+   "title": "Counting with for…in",
+   "difficulty": 2,
+   "tags": [
+    "loops",
+    "arrays"
+   ],
+   "distractors": [
+    "1\n2",
+    "8\n9",
+    "0\n1"
+   ],
+   "explain": "for…in walks the keys, not the values, and keys are strings. So i + 1 glues: \"0\" + 1 is \"01\" and \"1\" + 1 is \"11\".",
+   "output": [
+    "01",
+    "11"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-285-fill-shared",
+   "lang": "js",
+   "file": "js/285-fill-shared.js",
+   "code": "const rows = Array(3).fill([]);\nrows[0].push(1);\nconsole.log(JSON.stringify(rows));\n",
+   "hash": "858aa9724b480586",
+   "title": "Three empty rows",
+   "difficulty": 2,
+   "tags": [
+    "arrays",
+    "references"
+   ],
+   "distractors": [
+    "[[1],[],[]]",
+    "[[],[],[]]",
+    "[[1,1,1],[],[]]"
+   ],
+   "explain": "fill puts the same array into every slot. Pushing through one slot shows up in all three.",
+   "output": [
+    "[[1],[1],[1]]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 65
+  },
+  {
+   "id": "js-290-freeze-shallow",
+   "lang": "js",
+   "file": "js/290-freeze-shallow.js",
+   "code": "const user = Object.freeze({ age: 1, pet: { age: 1 } });\nuser.age = 2;\nuser.pet.age = 2;\nconsole.log(user.age, user.pet.age);\n",
+   "hash": "fc9e36e87424a1c0",
+   "title": "Frozen solid?",
+   "difficulty": 2,
+   "tags": [
+    "objects",
+    "immutability"
+   ],
+   "distractors": [
+    "1 1",
+    "2 2",
+    "2 1"
+   ],
+   "explain": "Object.freeze only freezes the top level. Writing user.age is silently ignored here, but the nested object is still free to change.",
+   "output": [
+    "1 2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 74
+  },
+  {
+   "id": "js-295-return-newline",
+   "lang": "js",
+   "file": "js/295-return-newline.js",
+   "code": "function answer() {\n  return\n    42;\n}\nconsole.log(answer());\n",
+   "hash": "64040bc7121b7da4",
+   "title": "A lonely return",
+   "difficulty": 2,
+   "tags": [
+    "functions",
+    "syntax"
+   ],
+   "distractors": [
+    "42",
+    "null",
+    "SyntaxError"
+   ],
+   "explain": "JavaScript inserts a semicolon right after return when the line ends there. The function returns undefined and the 42 is never reached.",
+   "output": [
+    "undefined"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-300-finally-return",
+   "lang": "js",
+   "file": "js/300-finally-return.js",
+   "code": "function f() {\n  try {\n    return \"try\";\n  } finally {\n    return \"finally\";\n  }\n}\nconsole.log(f());\n",
+   "hash": "90c6ac4ebf2b3d89",
+   "title": "Who gets the last word?",
+   "difficulty": 3,
+   "tags": [
+    "exceptions",
+    "functions"
+   ],
+   "distractors": [
+    "try",
+    "try\nfinally",
+    "undefined"
+   ],
+   "explain": "A return inside finally replaces the return that was already on its way out of try.",
+   "output": [
+    "finally"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 73
+  },
+  {
+   "id": "js-305-default-null",
+   "lang": "js",
+   "file": "js/305-default-null.js",
+   "code": "const { a = 1, b = 1 } = { a: null };\nconsole.log(a, b);\n",
+   "hash": "7d9518b16255556e",
+   "title": "Unpacking with defaults",
+   "difficulty": 2,
+   "tags": [
+    "destructuring",
+    "defaults"
+   ],
+   "distractors": [
+    "1 1",
+    "null null",
+    "1 null"
+   ],
+   "explain": "Defaults only step in for undefined. a is null, which is a real value, so it stays. b is missing, so it gets 1.",
+   "output": [
+    "null 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-310-default-counter",
+   "lang": "js",
+   "file": "js/310-default-counter.js",
+   "code": "let n = 0;\nconst next = (x = n++) => x;\nconsole.log(next(), next(5), next());\n",
+   "hash": "15cd587c8a7b9ccd",
+   "title": "Defaults that count",
+   "difficulty": 3,
+   "tags": [
+    "functions",
+    "defaults"
+   ],
+   "distractors": [
+    "0 5 0",
+    "0 5 2",
+    "1 5 2"
+   ],
+   "explain": "A default value is evaluated only when it is needed, and again on every such call. The second call passes 5, so n does not move.",
+   "output": [
+    "0 5 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-315-function-length",
+   "lang": "js",
+   "file": "js/315-function-length.js",
+   "code": "const f = (a, b = 1, c) => {};\nconst g = (...all) => {};\nconsole.log(f.length, g.length);\n",
+   "hash": "1dd083cf6a5d30de",
+   "title": "How many arguments?",
+   "difficulty": 3,
+   "tags": [
+    "functions"
+   ],
+   "distractors": [
+    "3 1",
+    "2 0",
+    "3 0"
+   ],
+   "explain": "A function's length counts the parameters before the first default value, and never counts a rest parameter.",
+   "output": [
+    "1 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 72
+  },
+  {
+   "id": "js-320-push-returns",
+   "lang": "js",
+   "file": "js/320-push-returns.js",
+   "code": "const list = [1, 2].push(3);\nconsole.log(list);\n",
+   "hash": "fae7de2a08e49816",
+   "title": "What push gives back",
+   "difficulty": 2,
+   "tags": [
+    "arrays"
+   ],
+   "distractors": [
+    "1,2,3",
+    "[ 1, 2, 3 ]",
+    "undefined"
+   ],
+   "explain": "push changes the array and returns its new length, not the array.",
+   "output": [
+    "3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-325-sort-in-place",
+   "lang": "js",
+   "file": "js/325-sort-in-place.js",
+   "code": "const a = [3, 1, 2];\nconst b = a.sort();\nconsole.log(JSON.stringify(a), JSON.stringify(b));\n",
+   "hash": "6df21259aeea9d8c",
+   "title": "A sorted copy?",
+   "difficulty": 2,
+   "tags": [
+    "arrays",
+    "mutation"
+   ],
+   "distractors": [
+    "[3,1,2] [1,2,3]",
+    "[1,2,3] [3,1,2]",
+    "[3,1,2] [3,1,2]"
+   ],
+   "explain": "sort sorts the array itself and returns that same array. a and b are two names for one array.",
+   "output": [
+    "[1,2,3] [1,2,3]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 76
+  },
+  {
+   "id": "js-330-splice-slice",
+   "lang": "js",
+   "file": "js/330-splice-slice.js",
+   "code": "const a = [1, 2, 3, 4];\nconst part = a.slice(1, 3);\na.splice(1, 3);\nconsole.log(JSON.stringify(part), JSON.stringify(a));\n",
+   "hash": "3cdfd4d05d358d37",
+   "title": "splice or slice",
+   "difficulty": 2,
+   "tags": [
+    "arrays",
+    "mutation"
+   ],
+   "distractors": [
+    "[2,3] [1,2,3,4]",
+    "[2,3] [1,4]",
+    "[3] [1,2,3,4]"
+   ],
+   "explain": "slice(1, 3) copies from index 1 up to 3 and leaves the array alone. splice(1, 3) removes three items starting at index 1, so only 1 is left.",
+   "output": [
+    "[2,3] [1]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-335-flat-depth",
+   "lang": "js",
+   "file": "js/335-flat-depth.js",
+   "code": "console.log([1, [2, [3, [4]]]].flat().length);\n",
+   "hash": "482db26106ea647d",
+   "title": "How flat is flat?",
+   "difficulty": 2,
+   "tags": [
+    "arrays"
+   ],
+   "distractors": [
+    "4",
+    "2",
+    "1"
+   ],
+   "explain": "flat() removes one level by default. The result is [1, 2, [3, [4]]], which has three items.",
+   "output": [
+    "3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-340-concat-nested",
+   "lang": "js",
+   "file": "js/340-concat-nested.js",
+   "code": "const r = [1].concat([2], [[3, 4]]);\nconsole.log(r.length, JSON.stringify(r));\n",
+   "hash": "ac99063079f81fc6",
+   "title": "Joining lists",
+   "difficulty": 2,
+   "tags": [
+    "arrays"
+   ],
+   "distractors": [
+    "4 [1,2,3,4]",
+    "3 [1,[2],[3,4]]",
+    "4 [1,2,[3],[4]]"
+   ],
+   "explain": "concat opens up each array you pass, but only one level. [2] adds 2, and [[3, 4]] adds the inner [3, 4] as a single item.",
+   "output": [
+    "3 [1,2,[3,4]]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 68
+  },
+  {
+   "id": "js-345-every-some-empty",
+   "lang": "js",
+   "file": "js/345-every-some-empty.js",
+   "code": "console.log([].every((x) => x > 0), [].some((x) => x > 0));\n",
+   "hash": "448a07e04cc05db1",
+   "title": "Tests on an empty list",
+   "difficulty": 2,
+   "tags": [
+    "arrays",
+    "logic"
+   ],
+   "distractors": [
+    "false false",
+    "true true",
+    "false true"
+   ],
+   "explain": "With nothing to fail the test, every is true. With nothing to pass it, some is false.",
+   "output": [
+    "true false"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-350-negative-index",
+   "lang": "js",
+   "file": "js/350-negative-index.js",
+   "code": "const arr = [1, 2, 3];\narr[-1] = 9;\nconsole.log(arr.at(-1), arr.length);\n",
+   "hash": "48b0ca4303185fda",
+   "title": "Minus one",
+   "difficulty": 3,
+   "tags": [
+    "arrays",
+    "objects"
+   ],
+   "distractors": [
+    "9 3",
+    "undefined 3",
+    "9 4"
+   ],
+   "explain": "arr[-1] = 9 does not touch the last item. It adds a property called \"-1\", which does not count towards length. at(-1) really is the last item.",
+   "output": [
+    "3 3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-355-nested-join",
+   "lang": "js",
+   "file": "js/355-nested-join.js",
+   "code": "console.log(String([1, [2, [3]]]), String([null, undefined, 4]));\n",
+   "hash": "7cd95958d3a3d74d",
+   "title": "An array as text",
+   "difficulty": 3,
+   "tags": [
+    "arrays",
+    "strings"
+   ],
+   "distractors": [
+    "[1,[2,[3]]] [null,undefined,4]",
+    "1,2,3 null,undefined,4",
+    "1,[2,[3]] ,,4"
+   ],
+   "explain": "Turning an array into a string joins the items with commas at every depth, so the brackets vanish. null and undefined become empty text.",
+   "output": [
+    "1,2,3 ,,4"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-360-not-array",
+   "lang": "js",
+   "file": "js/360-not-array.js",
+   "code": "console.log([] == ![], [] == []);\n",
+   "hash": "8842e721a3a14ba5",
+   "title": "An array against itself",
+   "difficulty": 4,
+   "tags": [
+    "equality",
+    "coercion"
+   ],
+   "distractors": [
+    "false false",
+    "true true",
+    "false true"
+   ],
+   "explain": "![] is false, so the first check becomes \"\" == false and then 0 == 0, which is true. The second compares two different objects, which is false.",
+   "output": [
+    "true false"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-365-boxed-false",
+   "lang": "js",
+   "file": "js/365-boxed-false.js",
+   "code": "const b = new Boolean(false);\nconsole.log(b ? \"yes\" : \"no\");\nconsole.log(b == false ? \"false\" : \"true\");\n",
+   "hash": "67ad7222d2b52891",
+   "title": "The true False",
+   "difficulty": 3,
+   "tags": [
+    "objects",
+    "truthiness"
+   ],
+   "distractors": [
+    "no\nfalse",
+    "yes\ntrue",
+    "no\ntrue"
+   ],
+   "explain": "new Boolean(false) is an object, and every object is truthy. Comparing it with == unwraps it, so it does equal false.",
+   "output": [
+    "yes",
+    "false"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 74
+  },
+  {
+   "id": "js-370-switch-strict",
+   "lang": "js",
+   "file": "js/370-switch-strict.js",
+   "code": "switch (\"1\") {\n  case 1:\n    console.log(\"one\");\n    break;\n  default:\n    console.log(\"other\");\n}\n",
+   "hash": "85788269a32b86b0",
+   "title": "Switching on a string",
+   "difficulty": 2,
+   "tags": [
+    "control flow",
+    "equality"
+   ],
+   "distractors": [
+    "one",
+    "one\nother",
+    "undefined"
+   ],
+   "explain": "switch compares with ===, so the string \"1\" does not match the number 1 and default runs.",
+   "output": [
+    "other"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 84
+  },
+  {
+   "id": "js-375-var-shadow",
+   "lang": "js",
+   "file": "js/375-var-shadow.js",
+   "code": "var x = 1;\nfunction change() {\n  x = 2;\n  var x;\n}\nchange();\nconsole.log(x);\n",
+   "hash": "46f5a6336db38eac",
+   "title": "Two variables called x",
+   "difficulty": 3,
+   "tags": [
+    "scope",
+    "hoisting"
+   ],
+   "distractors": [
+    "2",
+    "undefined",
+    "ReferenceError"
+   ],
+   "explain": "var x inside the function is hoisted to its top, so x = 2 changes the local x. The outer x stays 1.",
+   "output": [
+    "1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-380-typeof-tdz",
+   "lang": "js",
+   "file": "js/380-typeof-tdz.js",
+   "code": "console.log(typeof nothing);\ntry {\n  console.log(typeof y);\n  let y = 1;\n} catch (e) {\n  console.log(e.name);\n}\n",
+   "hash": "71c59a0c84b74128",
+   "title": "Is typeof always safe?",
+   "difficulty": 4,
+   "tags": [
+    "scope",
+    "hoisting"
+   ],
+   "distractors": [
+    "undefined\nundefined",
+    "ReferenceError\nReferenceError",
+    "undefined\nnumber"
+   ],
+   "explain": "typeof is safe for a name that does not exist at all. But y does exist in this block: until its let line runs it cannot be touched, not even by typeof.",
+   "output": [
+    "undefined",
+    "ReferenceError"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 68
+  },
+  {
+   "id": "js-385-closure-live",
+   "lang": "js",
+   "file": "js/385-closure-live.js",
+   "code": "let x = 1;\nconst show = () => x;\nx = 2;\nconsole.log(show());\n",
+   "hash": "543927125af1e3b9",
+   "title": "A function remembers",
+   "difficulty": 1,
+   "tags": [
+    "closures"
+   ],
+   "distractors": [
+    "1",
+    "undefined",
+    "3"
+   ],
+   "explain": "The function keeps hold of the variable, not the value it had when the function was made. It reads x when it is called.",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-390-regex-lastindex",
+   "lang": "js",
+   "file": "js/390-regex-lastindex.js",
+   "code": "const re = /a/g;\nconsole.log(re.test(\"a\"), re.test(\"a\"));\n",
+   "hash": "245ec997e880033c",
+   "title": "The regex that forgets",
+   "difficulty": 4,
+   "tags": [
+    "regex",
+    "state"
+   ],
+   "distractors": [
+    "true true",
+    "false false",
+    "false true"
+   ],
+   "explain": "A regex with the g flag remembers where its last match ended. The second test starts from there, finds nothing and returns false.",
+   "output": [
+    "true false"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-395-map-vs-object",
+   "lang": "js",
+   "file": "js/395-map-vs-object.js",
+   "code": "const m = new Map([[1, \"a\"], [\"1\", \"b\"]]);\nconst o = { [1]: \"a\", [\"1\"]: \"b\" };\nconsole.log(m.size, Object.keys(o).length);\n",
+   "hash": "ba5c8edd323d69f3",
+   "title": "One and \"1\"",
+   "difficulty": 2,
+   "tags": [
+    "objects",
+    "maps"
+   ],
+   "distractors": [
+    "2 2",
+    "1 1",
+    "1 2"
+   ],
+   "explain": "A Map keeps the number 1 and the string \"1\" as two keys. An object turns every key into a string, so the second write replaces the first.",
+   "output": [
+    "2 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 74
+  },
+  {
+   "id": "js-400-object-key",
+   "lang": "js",
+   "file": "js/400-object-key.js",
+   "code": "const a = { id: 1 };\nconst b = { id: 2 };\nconst names = {};\nnames[a] = \"cat\";\nnames[b] = \"dog\";\nconsole.log(names[a]);\n",
+   "hash": "33e80f725a53b63c",
+   "title": "Objects as keys",
+   "difficulty": 4,
+   "tags": [
+    "objects",
+    "coercion"
+   ],
+   "distractors": [
+    "cat",
+    "undefined",
+    "cat dog"
+   ],
+   "explain": "Object keys are strings. Both objects turn into \"[object Object]\", so the second write overwrites the first.",
+   "output": [
+    "dog"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 67
+  },
+  {
+   "id": "js-405-optional-skip",
+   "lang": "js",
+   "file": "js/405-optional-skip.js",
+   "code": "let i = 0;\nconst list = null;\nconsole.log(list?.[i++], i);\n",
+   "hash": "fea9a44bb4fa6b09",
+   "title": "What never runs",
+   "difficulty": 3,
+   "tags": [
+    "operators",
+    "optional chaining"
+   ],
+   "distractors": [
+    "undefined 1",
+    "null 0",
+    "null 1"
+   ],
+   "explain": "When the part before ?. is null, everything after it is skipped, including the i++ in the brackets. The result is undefined.",
+   "output": [
+    "undefined 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-410-prototype-write",
+   "lang": "js",
+   "file": "js/410-prototype-write.js",
+   "code": "const base = { x: 1 };\nconst child = Object.create(base);\nchild.x++;\nconsole.log(base.x, child.x);\n",
+   "hash": "e23f75d328513573",
+   "title": "Borrowed, then owned",
+   "difficulty": 3,
+   "tags": [
+    "objects",
+    "prototypes"
+   ],
+   "distractors": [
+    "2 2",
+    "1 1",
+    "2 1"
+   ],
+   "explain": "child.x++ reads 1 from the prototype and writes 2 onto child itself. base is not touched.",
+   "output": [
+    "1 2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-415-prototype-array",
+   "lang": "js",
+   "file": "js/415-prototype-array.js",
+   "code": "const base = { items: [] };\nconst child = Object.create(base);\nchild.items.push(\"new\");\nconsole.log(base.items.length, child.items.length);\n",
+   "hash": "212045c3c380a849",
+   "title": "Borrowed, never owned",
+   "difficulty": 4,
+   "tags": [
+    "objects",
+    "prototypes"
+   ],
+   "distractors": [
+    "0 1",
+    "1 0",
+    "0 0"
+   ],
+   "explain": "push does not assign to child.items, it changes the array that both objects can see through the prototype.",
+   "output": [
+    "1 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 70
+  },
+  {
+   "id": "js-420-constructor-order",
+   "lang": "js",
+   "file": "js/420-constructor-order.js",
+   "code": "class Person {\n  constructor() { this.hello(); }\n  hello() { console.log(\"hi\"); }\n}\nclass Bea extends Person {\n  name = \"Bea\";\n  hello() { console.log(this.name); }\n}\nnew Bea();\n",
+   "hash": "798063da97ad1538",
+   "title": "Too early to ask",
+   "difficulty": 5,
+   "tags": [
+    "classes",
+    "inheritance"
+   ],
+   "distractors": [
+    "Bea",
+    "null",
+    "ReferenceError"
+   ],
+   "explain": "The parent constructor runs first and calls the child's hello. The child's own fields are only filled in after super() finishes, so name is still undefined.",
+   "output": [
+    "undefined"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 65
+  },
+  {
+   "id": "js-425-chained-assign",
+   "lang": "js",
+   "file": "js/425-chained-assign.js",
+   "code": "let a = { n: 1 };\nconst b = a;\na.x = a = { n: 2 };\nconsole.log(a.x, b.x.n);\n",
+   "hash": "6b5a722d4dbfb947",
+   "title": "Two equals signs",
+   "difficulty": 5,
+   "tags": [
+    "objects",
+    "evaluation order"
+   ],
+   "distractors": [
+    "2 2",
+    "undefined undefined",
+    "2 undefined"
+   ],
+   "explain": "a.x is worked out first and still points at the old object. Then a moves to the new object, and that new object is stored in the old one's x. So a.x is undefined and b.x.n is 2.",
+   "output": [
+    "undefined 2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 72
+  },
+  {
+   "id": "js-430-return-reject",
+   "lang": "js",
+   "file": "js/430-return-reject.js",
+   "code": "async function load() {\n  try {\n    return Promise.reject(new Error(\"x\"));\n  } catch {\n    return \"caught inside\";\n  }\n}\nload().then(console.log, () => console.log(\"caught outside\"));\n",
+   "hash": "3c16630252532615",
+   "title": "A promise slips out",
+   "difficulty": 5,
+   "tags": [
+    "async",
+    "exceptions"
+   ],
+   "distractors": [
+    "caught inside",
+    "caught inside\ncaught outside",
+    "undefined"
+   ],
+   "explain": "Without await, return hands the promise over before it fails, so the try block is already finished. Writing return await would catch it inside.",
+   "output": [
+    "caught outside"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-435-foreach-async",
+   "lang": "js",
+   "file": "js/435-foreach-async.js",
+   "code": "[1, 2].forEach(async (n) => {\n  await null;\n  console.log(n);\n});\nconsole.log(\"done\");\n",
+   "hash": "f5007d66be032843",
+   "title": "forEach does not wait",
+   "difficulty": 3,
+   "tags": [
+    "async",
+    "arrays"
+   ],
+   "distractors": [
+    "1\n2\ndone",
+    "done",
+    "1\ndone\n2"
+   ],
+   "explain": "forEach starts each async function and ignores the promises it gets back. \"done\" prints before any of them continues.",
+   "output": [
+    "done",
+    "1",
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 65
+  },
+  {
+   "id": "js-440-promise-interleave",
+   "lang": "js",
+   "file": "js/440-promise-interleave.js",
+   "code": "Promise.resolve()\n  .then(() => console.log(1))\n  .then(() => console.log(2));\nPromise.resolve()\n  .then(() => console.log(3))\n  .then(() => console.log(4));\n",
+   "hash": "0cf34612babecde1",
+   "title": "Two chains take turns",
+   "difficulty": 4,
+   "tags": [
+    "async",
+    "promises"
+   ],
+   "distractors": [
+    "1\n2\n3\n4",
+    "3\n4\n1\n2",
+    "1\n3\n4\n2"
+   ],
+   "explain": "Each .then waits its turn in the microtask queue. 1 and 3 are queued first, and each of them queues its follower behind the other.",
+   "output": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-445-finally-value",
+   "lang": "js",
+   "file": "js/445-finally-value.js",
+   "code": "Promise.resolve(1)\n  .finally(() => 2)\n  .then((v) => console.log(v));\n",
+   "hash": "283a028602151940",
+   "title": "finally has no say",
+   "difficulty": 4,
+   "tags": [
+    "async",
+    "promises"
+   ],
+   "distractors": [
+    "2",
+    "undefined",
+    "1\n2"
+   ],
+   "explain": "A promise's finally cannot change the value. Whatever it returns is thrown away, and 1 passes straight through.",
+   "output": [
+    "1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 67
+  },
+  {
+   "id": "js-450-generator-return",
+   "lang": "js",
+   "file": "js/450-generator-return.js",
+   "code": "function* g() {\n  yield 1;\n  yield 2;\n  return 3;\n}\nconsole.log([...g()].join());\n",
+   "hash": "580c8bd95dc77ac6",
+   "title": "The value that got away",
+   "difficulty": 4,
+   "tags": [
+    "generators"
+   ],
+   "distractors": [
+    "1,2,3",
+    "3",
+    "1,2,undefined"
+   ],
+   "explain": "Spreading a generator collects what it yields. The value it returns comes with done: true, and the spread ignores that one.",
+   "output": [
+    "1,2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 69
+  },
+  {
+   "id": "js-455-getter-count",
+   "lang": "js",
+   "file": "js/455-getter-count.js",
+   "code": "let n = 0;\nconst o = { get x() { return ++n; } };\nconsole.log(o.x + o.x);\n",
+   "hash": "2ec5e782899751ac",
+   "title": "A property with a memory",
+   "difficulty": 3,
+   "tags": [
+    "objects",
+    "getters"
+   ],
+   "distractors": [
+    "2",
+    "1",
+    "11"
+   ],
+   "explain": "The getter runs on every read. The first read gives 1 and the second gives 2, so the sum is 3.",
+   "output": [
+    "3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 71
+  },
+  {
+   "id": "js-460-date-months",
+   "lang": "js",
+   "file": "js/460-date-months.js",
+   "code": "const d = new Date(2024, 0, 31);\nd.setMonth(1);\nconsole.log(d.getMonth(), d.getDate());\n",
+   "hash": "9f9ae931cddc7e52",
+   "title": "The 31st of February",
+   "difficulty": 4,
+   "tags": [
+    "dates"
+   ],
+   "distractors": [
+    "1 31",
+    "1 29",
+    "1 28"
+   ],
+   "explain": "Months count from 0, so this is 31 January. Setting the month to February asks for 31 February, which rolls over to 2 March. March is month 2.",
+   "output": [
+    "2 2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
+  },
+  {
+   "id": "js-465-rename-destructure",
+   "lang": "js",
+   "file": "js/465-rename-destructure.js",
+   "code": "const { name: who } = { name: \"Ada\" };\nconsole.log(typeof who, typeof name);\n",
+   "hash": "6b1b471215e1a756",
+   "title": "Which name exists?",
+   "difficulty": 2,
+   "tags": [
+    "destructuring"
+   ],
+   "distractors": [
+    "undefined string",
+    "string string",
+    "undefined undefined"
+   ],
+   "explain": "The word after the colon is the new variable. who gets \"Ada\", and no variable called name is ever made.",
+   "output": [
+    "string undefined"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 66
   },
   {
    "id": "py-010-mutable-default",
@@ -1125,7 +2400,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 52
   },
   {
    "id": "py-015-is-vs-equals",
@@ -1151,7 +2426,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 50
   },
   {
    "id": "py-020-late-binding",
@@ -1177,7 +2452,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 48
+   "ms": 50
   },
   {
    "id": "py-025-floor-division",
@@ -1202,7 +2477,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 50
   },
   {
    "id": "py-030-round-half-even",
@@ -1227,7 +2502,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 51
   },
   {
    "id": "py-035-bool-is-int",
@@ -1252,7 +2527,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 48
+   "ms": 50
   },
   {
    "id": "py-040-sequence-multiply",
@@ -1278,7 +2553,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 50
   },
   {
    "id": "py-045-nested-list-alias",
@@ -1303,7 +2578,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 49
   },
   {
    "id": "py-050-tuple-augmented",
@@ -1330,7 +2605,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 48
+   "ms": 49
   },
   {
    "id": "py-055-finally-wins",
@@ -1357,7 +2632,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 59
+   "ms": 53
   },
   {
    "id": "py-060-chained-comparisons",
@@ -1382,7 +2657,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 51
   },
   {
    "id": "py-065-dict-order",
@@ -1407,7 +2682,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 49
   },
   {
    "id": "py-070-slicing",
@@ -1432,7 +2707,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 50
   },
   {
    "id": "py-075-class-attribute",
@@ -1457,7 +2732,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 51
   },
   {
    "id": "py-080-for-else",
@@ -1482,7 +2757,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 49
   },
   {
    "id": "py-085-exhausted-generator",
@@ -1507,7 +2782,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 48
+   "ms": 51
   },
   {
    "id": "py-090-star-unpacking",
@@ -1533,7 +2808,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 54
   },
   {
    "id": "py-095-float-vs-int",
@@ -1558,7 +2833,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 49
+   "ms": 52
   },
   {
    "id": "py-100-not-precedence",
@@ -1583,7 +2858,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 49
+   "ms": 52
   },
   {
    "id": "py-105-string-methods",
@@ -1608,7 +2883,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 52
   },
   {
    "id": "py-110-get-vs-setdefault",
@@ -1633,7 +2908,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 53
   },
   {
    "id": "py-115-sorted-stable",
@@ -1659,7 +2934,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 52
   },
   {
    "id": "py-120-dict-key-collision",
@@ -1685,7 +2960,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 55
   },
   {
    "id": "py-125-exception-hierarchy",
@@ -1711,7 +2986,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 56
   },
   {
    "id": "py-130-nonlocal-unbound",
@@ -1737,7 +3012,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 52
   },
   {
    "id": "py-135-format-spec",
@@ -1762,7 +3037,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 46
+   "ms": 51
   },
   {
    "id": "py-140-range-tricks",
@@ -1787,7 +3062,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 53
   },
   {
    "id": "py-145-all-any-empty",
@@ -1812,7 +3087,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 67
+   "ms": 53
   },
   {
    "id": "py-150-set-of-equals",
@@ -1837,7 +3112,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 58
+   "ms": 51
   },
   {
    "id": "py-155-zip-shortest",
@@ -1863,7 +3138,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 52
   },
   {
    "id": "py-160-remove-while-iterating",
@@ -1888,7 +3163,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 53
   },
   {
    "id": "py-165-join-needs-strings",
@@ -1915,7 +3190,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 49
   },
   {
    "id": "py-170-shallow-deep-copy",
@@ -1940,7 +3215,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 54
+   "ms": 52
   },
   {
    "id": "py-175-print-sep-end",
@@ -1964,7 +3239,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 52
   },
   {
    "id": "py-180-str-vs-repr",
@@ -1989,7 +3264,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 48
+   "ms": 53
   },
   {
    "id": "py-185-inplace-vs-new",
@@ -2016,7 +3291,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 59
+   "ms": 58
   },
   {
    "id": "py-190-truthy-strings",
@@ -2041,7 +3316,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 51
+   "ms": 62
   },
   {
    "id": "py-195-nested-comprehension",
@@ -2065,7 +3340,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 62
   },
   {
    "id": "py-200-power-precedence",
@@ -2090,7 +3365,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 49
+   "ms": 52
   },
   {
    "id": "py-205-global-shadow",
@@ -2116,7 +3391,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 51
   },
   {
    "id": "py-210-string-identity",
@@ -2141,7 +3416,7 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 49
+   "ms": 53
   },
   {
    "id": "py-215-walrus",
@@ -2167,7 +3442,1972 @@
    ],
    "verified": true,
    "problems": [],
-   "ms": 47
+   "ms": 49
+  },
+  {
+   "id": "py-220-print-print",
+   "lang": "py",
+   "file": "py/220-print-print.py",
+   "code": "print(print(\"a\"))\n",
+   "hash": "3bb6e5c5c03b62eb",
+   "title": "Printing a print",
+   "difficulty": 2,
+   "tags": [
+    "functions"
+   ],
+   "distractors": [
+    "a",
+    "None\na",
+    "a\na"
+   ],
+   "explain": "The inner print runs first and shows a. print itself returns None, and that is what the outer print shows.",
+   "output": [
+    "a",
+    "None"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 49
+  },
+  {
+   "id": "py-225-sort-returns",
+   "lang": "py",
+   "file": "py/225-sort-returns.py",
+   "code": "nums = [3, 1, 2].sort()\nprint(nums)\n",
+   "hash": "bf391020d4fc69b8",
+   "title": "Where did the list go?",
+   "difficulty": 2,
+   "tags": [
+    "lists",
+    "mutation"
+   ],
+   "distractors": [
+    "[1, 2, 3]",
+    "[3, 1, 2]",
+    "[]"
+   ],
+   "explain": "list.sort() sorts in place and returns None. Use sorted(nums) when you want a new list back.",
+   "output": [
+    "None"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 48
+  },
+  {
+   "id": "py-230-true-division",
+   "lang": "py",
+   "file": "py/230-true-division.py",
+   "code": "print(7 / 2, 8 / 2)\n",
+   "hash": "9cfb492a331f70f3",
+   "title": "Eight halves",
+   "difficulty": 1,
+   "tags": [
+    "numbers"
+   ],
+   "distractors": [
+    "3 4",
+    "3.5 4",
+    "4 4"
+   ],
+   "explain": "In Python 3 a single slash always gives a float, even when the answer is a whole number.",
+   "output": [
+    "3.5 4.0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-235-int-truncates",
+   "lang": "py",
+   "file": "py/235-int-truncates.py",
+   "code": "print(int(-7 / 2), -7 // 2)\n",
+   "hash": "277bd6ef718c9640",
+   "title": "Two ways to round down",
+   "difficulty": 3,
+   "tags": [
+    "numbers"
+   ],
+   "distractors": [
+    "-4 -4",
+    "-3 -3",
+    "-4 -3"
+   ],
+   "explain": "int() cuts off the decimals, moving towards zero. // always rounds down, to -4.",
+   "output": [
+    "-3 -4"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-240-divmod-negative",
+   "lang": "py",
+   "file": "py/240-divmod-negative.py",
+   "code": "print(divmod(-7, 2))\n",
+   "hash": "ce34566768669a8f",
+   "title": "The sign of a remainder",
+   "difficulty": 3,
+   "tags": [
+    "numbers"
+   ],
+   "distractors": [
+    "(-3, -1)",
+    "(-4, -1)",
+    "(-3, 1)"
+   ],
+   "explain": "// rounds down, so -7 // 2 is -4. The remainder makes up the difference: -4 * 2 + 1 is -7. In Python it takes the sign of the divisor.",
+   "output": [
+    "(-4, 1)"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 55
+  },
+  {
+   "id": "py-245-thousand-comma",
+   "lang": "py",
+   "file": "py/245-thousand-comma.py",
+   "code": "print(1,000)\nprint(1_000)\n",
+   "hash": "039000d063a273d2",
+   "title": "One thousand?",
+   "difficulty": 2,
+   "tags": [
+    "syntax",
+    "numbers"
+   ],
+   "distractors": [
+    "1,000\n1000",
+    "1000\n1000",
+    "1000\n1 0"
+   ],
+   "explain": "A comma separates arguments, so the first line prints 1 and then 000, which is 0. An underscore is the way to group digits.",
+   "output": [
+    "1 0",
+    "1000"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 54
+  },
+  {
+   "id": "py-250-missing-comma",
+   "lang": "py",
+   "file": "py/250-missing-comma.py",
+   "code": "colors = [\"red\" \"blue\", \"green\"]\nprint(len(colors))\n",
+   "hash": "c6e3180f7e1e0a5f",
+   "title": "A comma went missing",
+   "difficulty": 2,
+   "tags": [
+    "syntax",
+    "strings"
+   ],
+   "distractors": [
+    "3",
+    "1",
+    "SyntaxError"
+   ],
+   "explain": "Two strings side by side are glued together without a warning. The list is [\"redblue\", \"green\"].",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 53
+  },
+  {
+   "id": "py-255-one-tuple",
+   "lang": "py",
+   "file": "py/255-one-tuple.py",
+   "code": "print(type((1)).__name__, type((1,)).__name__)\n",
+   "hash": "d687a7ccba257e3f",
+   "title": "What makes a tuple?",
+   "difficulty": 1,
+   "tags": [
+    "tuples",
+    "syntax"
+   ],
+   "distractors": [
+    "tuple tuple",
+    "int int",
+    "tuple int"
+   ],
+   "explain": "Brackets alone only group. The comma is what makes a tuple.",
+   "output": [
+    "int tuple"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-260-empty-braces",
+   "lang": "py",
+   "file": "py/260-empty-braces.py",
+   "code": "print(type({}).__name__, type({1}).__name__)\n",
+   "hash": "696d7eb714b463f3",
+   "title": "Curly brackets",
+   "difficulty": 1,
+   "tags": [
+    "sets",
+    "dicts"
+   ],
+   "distractors": [
+    "set set",
+    "dict dict",
+    "set dict"
+   ],
+   "explain": "Empty curly brackets make a dict. An empty set has to be written set().",
+   "output": [
+    "dict set"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-265-split-spaces",
+   "lang": "py",
+   "file": "py/265-split-spaces.py",
+   "code": "s = \"a  b\"\nprint(len(s.split()), len(s.split(\" \")))\n",
+   "hash": "a8603c4c4cb33f58",
+   "title": "Two spaces",
+   "difficulty": 2,
+   "tags": [
+    "strings"
+   ],
+   "distractors": [
+    "2 2",
+    "3 3",
+    "3 2"
+   ],
+   "explain": "split() with nothing treats a run of spaces as one gap. split(\" \") cuts at every single space, so there is an empty string in the middle.",
+   "output": [
+    "2 3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-270-split-empty",
+   "lang": "py",
+   "file": "py/270-split-empty.py",
+   "code": "print(len(\"\".split()), len(\"\".split(\",\")))\n",
+   "hash": "d5975fa0c5e6edeb",
+   "title": "Splitting nothing",
+   "difficulty": 3,
+   "tags": [
+    "strings"
+   ],
+   "distractors": [
+    "0 0",
+    "1 1",
+    "1 0"
+   ],
+   "explain": "split() with no separator returns no words for an empty string. With a separator there is always at least one piece, even an empty one.",
+   "output": [
+    "0 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 49
+  },
+  {
+   "id": "py-275-strip-chars",
+   "lang": "py",
+   "file": "py/275-strip-chars.py",
+   "code": "print(\"mocha.com\".strip(\".com\"))\n",
+   "hash": "44846b16acc6fdce",
+   "title": "strip takes letters",
+   "difficulty": 4,
+   "tags": [
+    "strings"
+   ],
+   "distractors": [
+    "mocha",
+    "mocha.com",
+    "cha"
+   ],
+   "explain": "strip does not look for the text \".com\". It removes any of those four characters from both ends, so it eats m, o and c from the front too and stops at the h.",
+   "output": [
+    "ha"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 49
+  },
+  {
+   "id": "py-280-find-truthy",
+   "lang": "py",
+   "file": "py/280-find-truthy.py",
+   "code": "print(\"yes\" if \"abc\".find(\"a\") else \"no\")\nprint(\"yes\" if \"abc\".find(\"z\") else \"no\")\n",
+   "hash": "21c2b57fc5777e85",
+   "title": "Found at zero",
+   "difficulty": 3,
+   "tags": [
+    "strings",
+    "truthiness"
+   ],
+   "distractors": [
+    "yes\nyes",
+    "yes\nno",
+    "no\nno"
+   ],
+   "explain": "find returns a position. \"a\" is at position 0, which counts as false. A letter that is missing gives -1, which counts as true.",
+   "output": [
+    "no",
+    "yes"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-285-substring-in",
+   "lang": "py",
+   "file": "py/285-substring-in.py",
+   "code": "print(\"\" in \"abc\", \"bc\" in \"abc\", \"ac\" in \"abc\")\n",
+   "hash": "d50874f4e1d9dba7",
+   "title": "In or not in",
+   "difficulty": 1,
+   "tags": [
+    "strings"
+   ],
+   "distractors": [
+    "False True False",
+    "True True True",
+    "False False True"
+   ],
+   "explain": "in looks for one unbroken piece of text. \"ac\" is not together inside \"abc\". The empty string is inside every string.",
+   "output": [
+    "True True False"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-290-title-case",
+   "lang": "py",
+   "file": "py/290-title-case.py",
+   "code": "print(\"it's 3rd\".title())\n",
+   "hash": "89086bd05fe984ab",
+   "title": "Its or It's",
+   "difficulty": 3,
+   "tags": [
+    "strings"
+   ],
+   "distractors": [
+    "It's 3Rd",
+    "It's 3rd",
+    "It'S 3rd"
+   ],
+   "explain": "title() capitalises every letter that follows something that is not a letter. The apostrophe and the digit both count, so s and r go up.",
+   "output": [
+    "It'S 3Rd"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 55
+  },
+  {
+   "id": "py-295-max-strings",
+   "lang": "py",
+   "file": "py/295-max-strings.py",
+   "code": "print(max(\"apple\", \"Banana\", \"Cherry\"))\n",
+   "hash": "7dede5ec5a8578f8",
+   "title": "The biggest word",
+   "difficulty": 3,
+   "tags": [
+    "strings",
+    "comparison"
+   ],
+   "distractors": [
+    "Banana",
+    "cherry\nCherry",
+    "Cherry"
+   ],
+   "explain": "Strings compare by character code, and all capitals come before the small letters. So \"apple\" beats both of the others.",
+   "output": [
+    "apple"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 54
+  },
+  {
+   "id": "py-300-compare-lists",
+   "lang": "py",
+   "file": "py/300-compare-lists.py",
+   "code": "print([1, 2] > [1, 1, 5], (1, 2) < (1, 2, 0))\n",
+   "hash": "30581b3193f8e40b",
+   "title": "Longer is not bigger",
+   "difficulty": 2,
+   "tags": [
+    "lists",
+    "comparison"
+   ],
+   "distractors": [
+    "False True",
+    "False False",
+    "True False"
+   ],
+   "explain": "Lists and tuples compare item by item. 2 beats 1 in the second place, so the length does not matter. If one runs out first, it is the smaller one.",
+   "output": [
+    "True True"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-305-sort-bools",
+   "lang": "py",
+   "file": "py/305-sort-bools.py",
+   "code": "print(sorted([3, True, 2, False]))\n",
+   "hash": "10a20f8996437e5c",
+   "title": "Sorting a mixed list",
+   "difficulty": 3,
+   "tags": [
+    "lists",
+    "booleans"
+   ],
+   "distractors": [
+    "[2, 3, True, False]",
+    "TypeError",
+    "[0, 1, 2, 3]"
+   ],
+   "explain": "True counts as 1 and False as 0, so they sort in among the numbers. They still print as True and False.",
+   "output": [
+    "[False, True, 2, 3]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-310-slice-assign",
+   "lang": "py",
+   "file": "py/310-slice-assign.py",
+   "code": "a = [1, 2, 3, 4]\na[1:3] = [9]\nprint(a)\n",
+   "hash": "b9c1a369bafaabda",
+   "title": "Two out, one in",
+   "difficulty": 3,
+   "tags": [
+    "lists",
+    "slicing"
+   ],
+   "distractors": [
+    "[1, [9], 4]",
+    "[1, 9, 9, 4]",
+    "[1, 9, 3, 4]"
+   ],
+   "explain": "Assigning to a slice replaces that whole stretch with the new items. The two middle ones go, one comes in, and the list gets shorter.",
+   "output": [
+    "[1, 9, 4]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 53
+  },
+  {
+   "id": "py-315-negative-zero",
+   "lang": "py",
+   "file": "py/315-negative-zero.py",
+   "code": "a = [\"a\", \"b\", \"c\"]\nprint(a[-1], a[-0])\n",
+   "hash": "0f6d3dd5bf337652",
+   "title": "Counting from the back",
+   "difficulty": 2,
+   "tags": [
+    "lists",
+    "indexing"
+   ],
+   "distractors": [
+    "c c",
+    "c b",
+    "IndexError"
+   ],
+   "explain": "-1 is the last item, but -0 is just 0, which is the first.",
+   "output": [
+    "c a"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 57
+  },
+  {
+   "id": "py-320-insert-far",
+   "lang": "py",
+   "file": "py/320-insert-far.py",
+   "code": "a = [1, 2]\na.insert(99, 3)\nprint(a)\n",
+   "hash": "33a559130005642a",
+   "title": "Way past the end",
+   "difficulty": 2,
+   "tags": [
+    "lists"
+   ],
+   "distractors": [
+    "IndexError",
+    "[1, 2, None, None, 3]",
+    "[3, 1, 2]"
+   ],
+   "explain": "insert never complains about the position. Anything past the end means \"at the end\".",
+   "output": [
+    "[1, 2, 3]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 54
+  },
+  {
+   "id": "py-325-append-extend",
+   "lang": "py",
+   "file": "py/325-append-extend.py",
+   "code": "a = [1, 2]\nb = [1, 2]\na.append([3, 4])\nb.extend([3, 4])\nprint(len(a), len(b))\n",
+   "hash": "eeb6c090f3e2905d",
+   "title": "append or extend",
+   "difficulty": 1,
+   "tags": [
+    "lists"
+   ],
+   "distractors": [
+    "4 4",
+    "3 3",
+    "4 3"
+   ],
+   "explain": "append adds its argument as one single item. extend adds each item from it.",
+   "output": [
+    "3 4"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-330-sum-lists",
+   "lang": "py",
+   "file": "py/330-sum-lists.py",
+   "code": "print(sum([[1], [2, 3]], []))\n",
+   "hash": "47dd1c5543e51ffd",
+   "title": "Adding up lists",
+   "difficulty": 3,
+   "tags": [
+    "lists"
+   ],
+   "distractors": [
+    "TypeError",
+    "[[1], [2, 3]]",
+    "6"
+   ],
+   "explain": "sum starts from the second argument and uses +. Starting from an empty list, + joins the lists.",
+   "output": [
+    "[1, 2, 3]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-335-fromkeys-shared",
+   "lang": "py",
+   "file": "py/335-fromkeys-shared.py",
+   "code": "d = dict.fromkeys([\"a\", \"b\"], [])\nd[\"a\"].append(1)\nprint(d)\n",
+   "hash": "6f008b8acc1892bd",
+   "title": "One list for all",
+   "difficulty": 4,
+   "tags": [
+    "dicts",
+    "references"
+   ],
+   "distractors": [
+    "{'a': [1], 'b': []}",
+    "{'a': [], 'b': []}",
+    "{'a': [1]}"
+   ],
+   "explain": "fromkeys gives every key the very same list. Adding to one shows up under both.",
+   "output": [
+    "{'a': [1], 'b': [1]}"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-340-dict-merge",
+   "lang": "py",
+   "file": "py/340-dict-merge.py",
+   "code": "print({**{\"a\": 1}, **{\"a\": 2, \"b\": 3}})\n",
+   "hash": "ba8713f41c0b1ccb",
+   "title": "Who wins a merge?",
+   "difficulty": 2,
+   "tags": [
+    "dicts"
+   ],
+   "distractors": [
+    "{'a': 1, 'b': 3}",
+    "{'b': 3, 'a': 2}",
+    "{'a': 1, 'a': 2, 'b': 3}"
+   ],
+   "explain": "The later value wins, but the key keeps the place where it first appeared.",
+   "output": [
+    "{'a': 2, 'b': 3}"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-345-live-keys",
+   "lang": "py",
+   "file": "py/345-live-keys.py",
+   "code": "d = {\"a\": 1}\nk = d.keys()\nd[\"b\"] = 2\nprint(len(k))\n",
+   "hash": "1d461b3dca9e26ca",
+   "title": "A view, not a copy",
+   "difficulty": 3,
+   "tags": [
+    "dicts"
+   ],
+   "distractors": [
+    "1",
+    "0",
+    "RuntimeError"
+   ],
+   "explain": "keys() returns a live view of the dict. It sees the key that was added later.",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-350-dict-grow-loop",
+   "lang": "py",
+   "file": "py/350-dict-grow-loop.py",
+   "code": "d = {\"a\": 1}\ntry:\n    for k in d:\n        d[\"b\"] = 1\n    print(d)\nexcept Exception as e:\n    print(type(e).__name__)\n",
+   "hash": "0cd68a795a18d485",
+   "title": "Growing while you look",
+   "difficulty": 4,
+   "tags": [
+    "dicts",
+    "exceptions"
+   ],
+   "distractors": [
+    "{'a': 1, 'b': 1}",
+    "{'a': 1}",
+    "KeyError"
+   ],
+   "explain": "A dict may not change size while you loop over it. Python notices on the next step and raises RuntimeError.",
+   "output": [
+    "RuntimeError"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-355-and-or-values",
+   "lang": "py",
+   "file": "py/355-and-or-values.py",
+   "code": "print(0 or \"a\", 1 and [], None or 0)\n",
+   "hash": "052df65c87e87ba3",
+   "title": "Not just True or False",
+   "difficulty": 2,
+   "tags": [
+    "logic",
+    "truthiness"
+   ],
+   "distractors": [
+    "True False 0",
+    "a False None",
+    "0 1 None"
+   ],
+   "explain": "and and or return one of their two sides, not a True or False. or gives the first true one, or else the last. and gives the first false one, or else the last.",
+   "output": [
+    "a [] 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-360-chained-in",
+   "lang": "py",
+   "file": "py/360-chained-in.py",
+   "code": "print(1 in [1] == True, (1 in [1]) == True)\n",
+   "hash": "fd83728bbd146c55",
+   "title": "Two checks in a row",
+   "difficulty": 5,
+   "tags": [
+    "operators",
+    "comparison"
+   ],
+   "distractors": [
+    "True True",
+    "False False",
+    "True False"
+   ],
+   "explain": "in and == are both comparisons, so they chain like a < b < c. The first line means (1 in [1]) and ([1] == True), and a list is not True.",
+   "output": [
+    "False True"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-365-loop-leaks",
+   "lang": "py",
+   "file": "py/365-loop-leaks.py",
+   "code": "for i in range(3):\n    pass\nprint(i)\n",
+   "hash": "9073dc20afa5dd97",
+   "title": "After the loop",
+   "difficulty": 1,
+   "tags": [
+    "scope",
+    "loops"
+   ],
+   "distractors": [
+    "3",
+    "NameError",
+    "0"
+   ],
+   "explain": "A for loop does not make its own scope. i is still there afterwards, holding the last value it had.",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-370-comprehension-scope",
+   "lang": "py",
+   "file": "py/370-comprehension-scope.py",
+   "code": "x = 5\nsquares = [x * x for x in range(3)]\nprint(x)\n",
+   "hash": "a68994f0998db002",
+   "title": "x marks the spot",
+   "difficulty": 2,
+   "tags": [
+    "scope",
+    "comprehensions"
+   ],
+   "distractors": [
+    "2",
+    "3",
+    "NameError"
+   ],
+   "explain": "Unlike a for loop, a comprehension keeps its variable to itself. The outer x is not touched.",
+   "output": [
+    "5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-375-class-scope",
+   "lang": "py",
+   "file": "py/375-class-scope.py",
+   "code": "x = 1\n\nclass A:\n    x = 2\n    def show(self):\n        return x\n\nprint(A().show())\n",
+   "hash": "0309792f7851c76c",
+   "title": "Which x does it see?",
+   "difficulty": 5,
+   "tags": [
+    "scope",
+    "classes"
+   ],
+   "distractors": [
+    "2",
+    "NameError",
+    "1 2"
+   ],
+   "explain": "Names set in a class body are not visible inside its methods. show finds the global x. It would need self.x to get 2.",
+   "output": [
+    "1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-380-except-deletes",
+   "lang": "py",
+   "file": "py/380-except-deletes.py",
+   "code": "e = 1\ntry:\n    raise ValueError()\nexcept ValueError as e:\n    pass\ntry:\n    print(e)\nexcept NameError:\n    print(\"gone\")\n",
+   "hash": "fb39a0c71f7df410",
+   "title": "The error that vanishes",
+   "difficulty": 5,
+   "tags": [
+    "scope",
+    "exceptions"
+   ],
+   "distractors": [
+    "1",
+    "None",
+    "ValueError"
+   ],
+   "explain": "When an except block ends, Python deletes the name after \"as\". e is gone after that, even though it was set before.",
+   "output": [
+    "gone"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-385-rebind-argument",
+   "lang": "py",
+   "file": "py/385-rebind-argument.py",
+   "code": "def f(items):\n    items.append(2)\n    items = [9]\n\na = [1]\nf(a)\nprint(a)\n",
+   "hash": "56b06dc7c4cede24",
+   "title": "Change it or replace it",
+   "difficulty": 3,
+   "tags": [
+    "functions",
+    "references"
+   ],
+   "distractors": [
+    "[9]",
+    "[1]",
+    "[1, 2, 9]"
+   ],
+   "explain": "append changes the caller's list. The next line only points the local name at a new list, so the caller never sees the 9.",
+   "output": [
+    "[1, 2]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-390-star-args",
+   "lang": "py",
+   "file": "py/390-star-args.py",
+   "code": "def f(first, *rest, last=0):\n    print(first, rest, last)\n\nf(1, 2, 3)\n",
+   "hash": "c2efaf95589ae02e",
+   "title": "Collecting arguments",
+   "difficulty": 2,
+   "tags": [
+    "functions"
+   ],
+   "distractors": [
+    "1 [2, 3] 0",
+    "1 (2,) 3",
+    "TypeError"
+   ],
+   "explain": "*rest takes every extra positional argument as a tuple. last comes after it, so it can only be set by name and keeps its default.",
+   "output": [
+    "1 (2, 3) 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-395-try-else",
+   "lang": "py",
+   "file": "py/395-try-else.py",
+   "code": "try:\n    print(\"try\")\nexcept ValueError:\n    print(\"except\")\nelse:\n    print(\"else\")\nfinally:\n    print(\"finally\")\n",
+   "hash": "60cf3b2368aac4d9",
+   "title": "When does else run?",
+   "difficulty": 2,
+   "tags": [
+    "exceptions",
+    "control flow"
+   ],
+   "distractors": [
+    "try\nfinally",
+    "try\nfinally\nelse",
+    "else\nfinally"
+   ],
+   "explain": "else runs when the try block had no error, and finally runs in every case, at the very end.",
+   "output": [
+    "try",
+    "else",
+    "finally"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-400-zip-same-iterator",
+   "lang": "py",
+   "file": "py/400-zip-same-iterator.py",
+   "code": "it = iter([1, 2, 3, 4, 5])\nprint(list(zip(it, it)))\n",
+   "hash": "625f03069998ae18",
+   "title": "Zipped with itself",
+   "difficulty": 4,
+   "tags": [
+    "iterators"
+   ],
+   "distractors": [
+    "[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]",
+    "[(1, 2), (2, 3), (3, 4), (4, 5)]",
+    "[(1, 2), (3, 4), (5, None)]"
+   ],
+   "explain": "Both sides pull from the same iterator, so they take turns and make pairs. The 5 has no partner and is dropped.",
+   "output": [
+    "[(1, 2), (3, 4)]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-405-any-stops",
+   "lang": "py",
+   "file": "py/405-any-stops.py",
+   "code": "it = iter([0, 0, 1, 2, 3])\nany(it)\nprint(list(it))\n",
+   "hash": "88a88146ac2c3f41",
+   "title": "any stops early",
+   "difficulty": 4,
+   "tags": [
+    "iterators"
+   ],
+   "distractors": [
+    "[]",
+    "[1, 2, 3]",
+    "[0, 0, 1, 2, 3]"
+   ],
+   "explain": "any stops at the first true item, which is the 1. It has used up everything to that point, so 2 and 3 are left.",
+   "output": [
+    "[2, 3]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-410-generator-late",
+   "lang": "py",
+   "file": "py/410-generator-late.py",
+   "code": "a = [1, 2, 3]\ng = (n for n in a if n in a)\na = [3, 4]\nprint(list(g))\n",
+   "hash": "6ac329c5e7d38e6b",
+   "title": "Now and later",
+   "difficulty": 5,
+   "tags": [
+    "generators",
+    "evaluation order"
+   ],
+   "distractors": [
+    "[1, 2, 3]",
+    "[2, 3]",
+    "[]"
+   ],
+   "explain": "A generator expression fixes its first list at once, but checks the if only when it is used. It walks the old list and tests against the new one, and only 3 is in both.",
+   "output": [
+    "[3]"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-415-map-once",
+   "lang": "py",
+   "file": "py/415-map-once.py",
+   "code": "m = map(int, \"123\")\nprint(sum(m), sum(m))\n",
+   "hash": "a416f8de84a5fbc2",
+   "title": "Read it twice",
+   "difficulty": 3,
+   "tags": [
+    "iterators"
+   ],
+   "distractors": [
+    "6 6",
+    "6 None",
+    "0 0"
+   ],
+   "explain": "map gives an iterator, which can be walked only once. The first sum uses it up and the second one finds nothing.",
+   "output": [
+    "6 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-420-nan-in-list",
+   "lang": "py",
+   "file": "py/420-nan-in-list.py",
+   "code": "n = float(\"nan\")\nprint(n == n, n in [n])\n",
+   "hash": "3d15c81613f17645",
+   "title": "Not equal, but in there",
+   "difficulty": 5,
+   "tags": [
+    "floats",
+    "equality"
+   ],
+   "distractors": [
+    "False False",
+    "True True",
+    "True False"
+   ],
+   "explain": "nan is never equal to anything, itself included. But in checks \"is it the same object?\" before it checks for equality, so it finds it.",
+   "output": [
+    "False True"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-425-bytes-index",
+   "lang": "py",
+   "file": "py/425-bytes-index.py",
+   "code": "b = b\"abc\"\nprint(b[0], b[:1])\n",
+   "hash": "1ae055df4bef9762",
+   "title": "One byte",
+   "difficulty": 4,
+   "tags": [
+    "bytes"
+   ],
+   "distractors": [
+    "b'a' b'a'",
+    "a a",
+    "97 97"
+   ],
+   "explain": "Taking one item from bytes gives a number, the code of the letter a. Taking a slice gives bytes again.",
+   "output": [
+    "97 b'a'"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 50
+  },
+  {
+   "id": "py-430-f-string-debug",
+   "lang": "py",
+   "file": "py/430-f-string-debug.py",
+   "code": "a = 2\nb = 3\nprint(f\"{a + b=}\")\n",
+   "hash": "7b8faffe801166fb",
+   "title": "Equals in a string",
+   "difficulty": 3,
+   "tags": [
+    "strings",
+    "formatting"
+   ],
+   "distractors": [
+    "5",
+    "5=5",
+    "a + b=a + b"
+   ],
+   "explain": "An = at the end of an f-string expression prints the expression just as you typed it, then the equals sign, then the value.",
+   "output": [
+    "a + b=5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-435-private-names",
+   "lang": "py",
+   "file": "py/435-private-names.py",
+   "code": "class Card:\n    def __init__(self):\n        self.__pin = 1\n\nc = Card()\nprint(hasattr(c, \"__pin\"), hasattr(c, \"_Card__pin\"))\n",
+   "hash": "d6a48e4479e225d2",
+   "title": "Hidden in plain sight",
+   "difficulty": 4,
+   "tags": [
+    "classes"
+   ],
+   "distractors": [
+    "True True",
+    "False False",
+    "True False"
+   ],
+   "explain": "A name with two leading underscores is quietly renamed inside the class. __pin becomes _Card__pin.",
+   "output": [
+    "False True"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-440-len-truthy",
+   "lang": "py",
+   "file": "py/440-len-truthy.py",
+   "code": "class Cart:\n    def __len__(self):\n        return 0\n\nprint(bool(Cart()))\n",
+   "hash": "8d81c5de6f870c6f",
+   "title": "An empty cart",
+   "difficulty": 3,
+   "tags": [
+    "classes",
+    "truthiness"
+   ],
+   "distractors": [
+    "True",
+    "None",
+    "TypeError"
+   ],
+   "explain": "An object with a __len__ method counts as false when its length is 0, just like an empty list.",
+   "output": [
+    "False"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 52
+  },
+  {
+   "id": "py-445-type-vs-isinstance",
+   "lang": "py",
+   "file": "py/445-type-vs-isinstance.py",
+   "code": "print(isinstance(True, int), type(True) == int)\n",
+   "hash": "4ef028f96ed5a1b6",
+   "title": "Is True a number?",
+   "difficulty": 2,
+   "tags": [
+    "types",
+    "booleans"
+   ],
+   "distractors": [
+    "True True",
+    "False False",
+    "False True"
+   ],
+   "explain": "bool is a kind of int, so isinstance says yes. type() gives the exact type, which is bool.",
+   "output": [
+    "True False"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 53
+  },
+  {
+   "id": "py-450-eq-kills-hash",
+   "lang": "py",
+   "file": "py/450-eq-kills-hash.py",
+   "code": "class P:\n    def __eq__(self, other):\n        return True\n\ntry:\n    print(len({P(), P()}))\nexcept Exception as e:\n    print(type(e).__name__)\n",
+   "hash": "bc872986c7472177",
+   "title": "Equal, but not hashable",
+   "difficulty": 5,
+   "tags": [
+    "classes",
+    "hashing"
+   ],
+   "distractors": [
+    "1",
+    "2",
+    "AttributeError"
+   ],
+   "explain": "A class that defines __eq__ and no __hash__ loses its default hash. Its objects cannot go into a set or be a dict key.",
+   "output": [
+    "TypeError"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 53
+  },
+  {
+   "id": "py-455-super-diamond",
+   "lang": "py",
+   "file": "py/455-super-diamond.py",
+   "code": "class A:\n    def hi(self): print(\"A\")\nclass B(A):\n    def hi(self): print(\"B\"); super().hi()\nclass C(A):\n    def hi(self): print(\"C\"); super().hi()\nclass D(B, C):\n    def hi(self): print(\"D\"); super().hi()\n\nD().hi()\n",
+   "hash": "5bf9fdd06118df1d",
+   "title": "The long way up",
+   "difficulty": 5,
+   "tags": [
+    "classes",
+    "inheritance"
+   ],
+   "distractors": [
+    "D\nB\nA\nC\nA",
+    "D\nB\nA",
+    "D\nB\nC\nA\nA"
+   ],
+   "explain": "super() means \"next in line\", not \"my parent\". For a D the line is D, B, C, A, so B hands over to C and A runs only once.",
+   "output": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 51
+  },
+  {
+   "id": "py-460-swap-together",
+   "lang": "py",
+   "file": "py/460-swap-together.py",
+   "code": "a, b = 1, 2\na, b = b, a + b\nprint(a, b)\n",
+   "hash": "a142f6ad3edab26b",
+   "title": "Both at once",
+   "difficulty": 2,
+   "tags": [
+    "assignment"
+   ],
+   "distractors": [
+    "2 4",
+    "3 3",
+    "2 2"
+   ],
+   "explain": "The whole right side is worked out first, with the old values. a gets 2 and b gets 1 + 2.",
+   "output": [
+    "2 3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 53
+  },
+  {
+   "id": "sql-010-count-nulls",
+   "lang": "sql",
+   "file": "sql/010-count-nulls.sql",
+   "code": "CREATE TABLE people (name TEXT, phone TEXT);\nINSERT INTO people VALUES\n  ('Ann', '555'), ('Bob', NULL), ('Cy', '777');\n\nSELECT COUNT(*), COUNT(phone) FROM people;\n",
+   "hash": "0ded264e279fc3fb",
+   "title": "Counting blanks",
+   "difficulty": 1,
+   "tags": [
+    "nulls",
+    "aggregates"
+   ],
+   "distractors": [
+    "3 3",
+    "2 2",
+    "2 3"
+   ],
+   "explain": "COUNT(*) counts rows. COUNT(phone) counts only the rows where phone is not NULL.",
+   "output": [
+    "3 2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 13
+  },
+  {
+   "id": "sql-015-null-equals",
+   "lang": "sql",
+   "file": "sql/015-null-equals.sql",
+   "code": "CREATE TABLE people (name TEXT, phone TEXT);\nINSERT INTO people VALUES\n  ('Ann', '555'), ('Bob', NULL), ('Cy', NULL);\n\nSELECT COUNT(*) FROM people WHERE phone = NULL;\n",
+   "hash": "03e92a3e74479d12",
+   "title": "Looking for NULL",
+   "difficulty": 2,
+   "tags": [
+    "nulls",
+    "filters"
+   ],
+   "distractors": [
+    "2",
+    "3",
+    "NULL"
+   ],
+   "explain": "NULL means \"unknown\", so phone = NULL is never true, not even for a NULL. Use IS NULL instead.",
+   "output": [
+    "0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 13
+  },
+  {
+   "id": "sql-020-null-not-equal",
+   "lang": "sql",
+   "file": "sql/020-null-not-equal.sql",
+   "code": "CREATE TABLE cars (id INT, color TEXT);\nINSERT INTO cars VALUES\n  (1, 'red'), (2, 'blue'), (3, NULL);\n\nSELECT COUNT(*) FROM cars WHERE color <> 'red';\n",
+   "hash": "c6bfe1b62191b72a",
+   "title": "Everyone but red",
+   "difficulty": 3,
+   "tags": [
+    "nulls",
+    "filters"
+   ],
+   "distractors": [
+    "2",
+    "3",
+    "0"
+   ],
+   "explain": "color <> 'red' is unknown when color is NULL, and WHERE keeps only rows that are true. The NULL row drops out.",
+   "output": [
+    "1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-025-not-in-null",
+   "lang": "sql",
+   "file": "sql/025-not-in-null.sql",
+   "code": "CREATE TABLE users (id INT);\nCREATE TABLE banned (user_id INT);\nINSERT INTO users VALUES (1), (2), (3);\nINSERT INTO banned VALUES (1), (NULL);\n\nSELECT COUNT(*) FROM users\nWHERE id NOT IN (SELECT user_id FROM banned);\n",
+   "hash": "fe51aaa858c0f643",
+   "title": "Nobody is left",
+   "difficulty": 4,
+   "tags": [
+    "nulls",
+    "subqueries"
+   ],
+   "distractors": [
+    "2",
+    "1",
+    "NULL"
+   ],
+   "explain": "The list holds a NULL, so for 2 and 3 the database cannot be sure they are not in it. NOT IN gives unknown for those rows and nothing is kept.",
+   "output": [
+    "0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-030-avg-nulls",
+   "lang": "sql",
+   "file": "sql/030-avg-nulls.sql",
+   "code": "CREATE TABLE tests (grade INT);\nINSERT INTO tests VALUES (10), (5), (NULL);\n\nSELECT AVG(grade) FROM tests;\n",
+   "hash": "fc5a56fce8b115c2",
+   "title": "The average grade",
+   "difficulty": 2,
+   "tags": [
+    "nulls",
+    "aggregates"
+   ],
+   "distractors": [
+    "5.0",
+    "6.67",
+    "NULL"
+   ],
+   "explain": "AVG skips NULLs completely: (10 + 5) / 2 is 7.5. The missing grade is not counted as zero.",
+   "output": [
+    "7.5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-035-sum-nothing",
+   "lang": "sql",
+   "file": "sql/035-sum-nothing.sql",
+   "code": "CREATE TABLE orders (total INT);\nINSERT INTO orders VALUES (5), (8);\n\nSELECT COUNT(total), SUM(total)\nFROM orders WHERE total > 100;\n",
+   "hash": "cf597249ca3070d9",
+   "title": "The sum of nothing",
+   "difficulty": 3,
+   "tags": [
+    "nulls",
+    "aggregates"
+   ],
+   "distractors": [
+    "0 0",
+    "NULL NULL",
+    "NULL 0"
+   ],
+   "explain": "With no rows left, COUNT gives 0 but SUM gives NULL. Wrap it in COALESCE(SUM(x), 0) if you want a zero.",
+   "output": [
+    "0 NULL"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 13
+  },
+  {
+   "id": "sql-040-integer-division",
+   "lang": "sql",
+   "file": "sql/040-integer-division.sql",
+   "code": "SELECT 5 / 2, 5 / 2.0;\n",
+   "hash": "8ef8f37378e6b31b",
+   "title": "Half of five",
+   "difficulty": 1,
+   "tags": [
+    "numbers"
+   ],
+   "distractors": [
+    "2.5 2.5",
+    "3 2.5",
+    "2.5 2"
+   ],
+   "explain": "Dividing two integers gives an integer in SQLite and in many other databases. One decimal number is enough to get a decimal answer.",
+   "output": [
+    "2 2.5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-045-text-sort",
+   "lang": "sql",
+   "file": "sql/045-text-sort.sql",
+   "code": "CREATE TABLE t (n TEXT);\nINSERT INTO t VALUES ('9'), ('10'), ('2');\n\nSELECT n FROM t ORDER BY n;\n",
+   "hash": "9fb703a44776c85f",
+   "title": "Sorting numbers in text",
+   "difficulty": 2,
+   "tags": [
+    "sorting",
+    "types"
+   ],
+   "distractors": [
+    "2\n9\n10",
+    "10\n9\n2",
+    "9\n2\n10"
+   ],
+   "explain": "The column holds text, so it sorts letter by letter. \"10\" starts with \"1\" and comes first.",
+   "output": [
+    "10",
+    "2",
+    "9"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-050-between-ends",
+   "lang": "sql",
+   "file": "sql/050-between-ends.sql",
+   "code": "CREATE TABLE t (n INT);\nINSERT INTO t VALUES (9), (10), (12), (15), (18), (20);\n\nSELECT COUNT(*) FROM t WHERE n BETWEEN 10 AND 20;\n",
+   "hash": "e388e0047c07e453",
+   "title": "Between two numbers",
+   "difficulty": 1,
+   "tags": [
+    "filters"
+   ],
+   "distractors": [
+    "3",
+    "4",
+    "2"
+   ],
+   "explain": "BETWEEN includes both ends, so 10, 15, 20, 12 and 18 all count. Only 9 is outside.",
+   "output": [
+    "5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-055-union-dedupe",
+   "lang": "sql",
+   "file": "sql/055-union-dedupe.sql",
+   "code": "CREATE TABLE a (n INT);\nCREATE TABLE b (n INT);\nINSERT INTO a VALUES (1), (1), (2);\nINSERT INTO b VALUES (2), (3);\n\nSELECT COUNT(*) FROM\n  (SELECT n FROM a UNION SELECT n FROM b);\nSELECT COUNT(*) FROM\n  (SELECT n FROM a UNION ALL SELECT n FROM b);\n",
+   "hash": "0780353b67a5179a",
+   "title": "One union, two answers",
+   "difficulty": 2,
+   "tags": [
+    "sets"
+   ],
+   "distractors": [
+    "5\n5",
+    "3\n3",
+    "4\n5"
+   ],
+   "explain": "UNION removes duplicate rows from the whole result, even ones that came from the same side. UNION ALL keeps everything.",
+   "output": [
+    "3",
+    "5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-060-left-join-count",
+   "lang": "sql",
+   "file": "sql/060-left-join-count.sql",
+   "code": "CREATE TABLE customers (id INT, name TEXT);\nCREATE TABLE orders (id INT, customer_id INT);\nINSERT INTO customers VALUES (1, 'Ann'), (2, 'Bob');\nINSERT INTO orders VALUES (10, 1), (11, 1);\n\nSELECT c.name, COUNT(*)\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name ORDER BY c.name;\n",
+   "hash": "011a3196bd2bbba8",
+   "title": "Customers with no orders",
+   "difficulty": 3,
+   "tags": [
+    "joins",
+    "aggregates"
+   ],
+   "distractors": [
+    "Ann 2\nBob 0",
+    "Ann 2",
+    "Ann 3\nBob 0"
+   ],
+   "explain": "Bob has no orders, but the LEFT JOIN still gives him one row, filled with NULLs. COUNT(*) counts that row. COUNT(o.id) would say 0.",
+   "output": [
+    "Ann 2",
+    "Bob 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-065-left-join-where",
+   "lang": "sql",
+   "file": "sql/065-left-join-where.sql",
+   "code": "CREATE TABLE customers (id INT, name TEXT);\nCREATE TABLE orders (customer_id INT, paid INT);\nINSERT INTO customers VALUES (1, 'Ann'), (2, 'Bob');\nINSERT INTO orders VALUES (1, 1);\n\nSELECT COUNT(*) FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id WHERE o.paid = 1;\nSELECT COUNT(*) FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id AND o.paid = 1;\n",
+   "hash": "975dbc310d5ce499",
+   "title": "A left join that isn't",
+   "difficulty": 4,
+   "tags": [
+    "joins",
+    "filters"
+   ],
+   "distractors": [
+    "2\n1",
+    "1\n1",
+    "2\n2"
+   ],
+   "explain": "In ON, the condition only decides which orders match, so both customers stay. In WHERE, it also throws away the rows with NULLs, which removes Bob.",
+   "output": [
+    "1",
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-070-cross-join",
+   "lang": "sql",
+   "file": "sql/070-cross-join.sql",
+   "code": "CREATE TABLE shirts (color TEXT);\nCREATE TABLE sizes (size TEXT);\nINSERT INTO shirts VALUES ('red'), ('blue'), ('green');\nINSERT INTO sizes VALUES ('S'), ('L');\n\nSELECT COUNT(*) FROM shirts, sizes;\n",
+   "hash": "f96b39b3a311573d",
+   "title": "Every pair",
+   "difficulty": 1,
+   "tags": [
+    "joins"
+   ],
+   "distractors": [
+    "5",
+    "3",
+    "2"
+   ],
+   "explain": "With no condition, every row on the left meets every row on the right: 3 × 2 is 6.",
+   "output": [
+    "6"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-075-join-fanout",
+   "lang": "sql",
+   "file": "sql/075-join-fanout.sql",
+   "code": "CREATE TABLE orders (id INT, total INT);\nCREATE TABLE items (order_id INT, name TEXT);\nINSERT INTO orders VALUES (1, 100);\nINSERT INTO items VALUES (1, 'pen'), (1, 'ink');\n\nSELECT SUM(o.total)\nFROM orders o JOIN items i ON i.order_id = o.id;\n",
+   "hash": "14db3f3e4a977f8d",
+   "title": "Money from nowhere",
+   "difficulty": 4,
+   "tags": [
+    "joins",
+    "aggregates"
+   ],
+   "distractors": [
+    "100",
+    "300",
+    "50"
+   ],
+   "explain": "The order matches two item rows, so the join lists its total of 100 twice and SUM adds both. Add up each table before you join it.",
+   "output": [
+    "200"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 13
+  },
+  {
+   "id": "sql-080-join-null-keys",
+   "lang": "sql",
+   "file": "sql/080-join-null-keys.sql",
+   "code": "CREATE TABLE a (k INT);\nCREATE TABLE b (k INT);\nINSERT INTO a VALUES (1), (NULL);\nINSERT INTO b VALUES (1), (NULL);\n\nSELECT COUNT(*) FROM a JOIN b ON a.k = b.k;\n",
+   "hash": "520f7605b8e9691d",
+   "title": "Do two NULLs match?",
+   "difficulty": 3,
+   "tags": [
+    "joins",
+    "nulls"
+   ],
+   "distractors": [
+    "2",
+    "3",
+    "0"
+   ],
+   "explain": "A join keeps pairs where the condition is true. NULL = NULL is unknown, so those two rows never meet and only the 1s match.",
+   "output": [
+    "1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-085-group-nulls",
+   "lang": "sql",
+   "file": "sql/085-group-nulls.sql",
+   "code": "CREATE TABLE t (tag TEXT);\nINSERT INTO t VALUES ('x'), (NULL), ('x'), (NULL);\n\nSELECT COUNT(*) FROM (SELECT tag FROM t GROUP BY tag);\n",
+   "hash": "ec2b8d95cf6627fd",
+   "title": "A group for the unknown",
+   "difficulty": 3,
+   "tags": [
+    "nulls",
+    "grouping"
+   ],
+   "distractors": [
+    "1",
+    "3",
+    "4"
+   ],
+   "explain": "NULL is not equal to NULL in a WHERE, but GROUP BY puts all the NULLs in one group. That makes two groups: 'x' and NULL.",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-090-distinct-nulls",
+   "lang": "sql",
+   "file": "sql/090-distinct-nulls.sql",
+   "code": "CREATE TABLE t (city TEXT);\nINSERT INTO t VALUES ('Rome'), ('Oslo'), ('Rome'), (NULL);\n\nSELECT COUNT(DISTINCT city) FROM t;\n",
+   "hash": "355e24d3883b8b09",
+   "title": "Different values",
+   "difficulty": 3,
+   "tags": [
+    "nulls",
+    "aggregates"
+   ],
+   "distractors": [
+    "3",
+    "4",
+    "1"
+   ],
+   "explain": "COUNT(DISTINCT city) counts the different values and leaves out NULL. That leaves Rome and Oslo.",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-095-having",
+   "lang": "sql",
+   "file": "sql/095-having.sql",
+   "code": "CREATE TABLE t (grp TEXT, n INT);\nINSERT INTO t VALUES\n  ('a', 5), ('a', 6), ('b', 1), ('b', 7), ('c', 9);\n\nSELECT grp FROM t\nWHERE n > 2\nGROUP BY grp HAVING COUNT(*) >= 2;\n",
+   "hash": "baf1c3b37298b729",
+   "title": "Filter before, filter after",
+   "difficulty": 2,
+   "tags": [
+    "grouping",
+    "filters"
+   ],
+   "distractors": [
+    "a\nb",
+    "b",
+    "a\nb\nc"
+   ],
+   "explain": "WHERE removes single rows first, so the b row with 1 goes. HAVING then checks each group: only a still has two rows.",
+   "output": [
+    "a"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-100-and-or",
+   "lang": "sql",
+   "file": "sql/100-and-or.sql",
+   "code": "CREATE TABLE cars (color TEXT, price INT);\nINSERT INTO cars VALUES\n  ('red', 900), ('blue', 900), ('blue', 100);\n\nSELECT COUNT(*) FROM cars\nWHERE color = 'red' OR color = 'blue' AND price < 500;\n",
+   "hash": "749465116ebf3e0a",
+   "title": "AND before OR",
+   "difficulty": 2,
+   "tags": [
+    "logic",
+    "filters"
+   ],
+   "distractors": [
+    "1",
+    "3",
+    "0"
+   ],
+   "explain": "AND binds tighter than OR, so this reads: red, or (blue and cheap). The red car is kept whatever it costs.",
+   "output": [
+    "2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-105-case-first",
+   "lang": "sql",
+   "file": "sql/105-case-first.sql",
+   "code": "SELECT CASE\n  WHEN 80 > 10 THEN 'medium'\n  WHEN 80 > 50 THEN 'large'\n  ELSE 'small'\nEND;\n",
+   "hash": "cf6c9e1d47e47741",
+   "title": "The first match wins",
+   "difficulty": 2,
+   "tags": [
+    "logic"
+   ],
+   "distractors": [
+    "small",
+    "medium\nsmall",
+    "large"
+   ],
+   "explain": "CASE checks its conditions from the top and stops at the first true one. 80 is over 10, so it never gets to the second check.",
+   "output": [
+    "medium"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-110-limit-offset",
+   "lang": "sql",
+   "file": "sql/110-limit-offset.sql",
+   "code": "CREATE TABLE t (n INT);\nINSERT INTO t VALUES (10), (50), (30), (20), (40);\n\nSELECT n + 1 FROM t ORDER BY n DESC LIMIT 2 OFFSET 2;\n",
+   "hash": "43706dfbfe5f2d10",
+   "title": "Page two",
+   "difficulty": 2,
+   "tags": [
+    "sorting"
+   ],
+   "distractors": [
+    "30\n20",
+    "31",
+    "40\n30"
+   ],
+   "explain": "Sorted from high to low the list is 50, 40, 30, 20, 10. OFFSET skips two of them, then LIMIT takes two.",
+   "output": [
+    "31",
+    "21"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-115-concat-null",
+   "lang": "sql",
+   "file": "sql/115-concat-null.sql",
+   "code": "SELECT COALESCE('Ann ' || NULL, 'empty');\n",
+   "hash": "14fcff18bc87b46b",
+   "title": "Gluing on a NULL",
+   "difficulty": 3,
+   "tags": [
+    "nulls",
+    "strings"
+   ],
+   "distractors": [
+    "Ann",
+    "Ann NULL",
+    "Ann empty"
+   ],
+   "explain": "Any text joined to NULL with || becomes NULL as a whole. COALESCE then swaps that NULL for the word empty.",
+   "output": [
+    "empty"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-120-coalesce-nullif",
+   "lang": "sql",
+   "file": "sql/120-coalesce-nullif.sql",
+   "code": "SELECT\n  COALESCE(10 / NULLIF(0, 0), -1),\n  COALESCE(10 / NULLIF(2, 0), -1);\n",
+   "hash": "df5ecc8ceb59f8e1",
+   "title": "Dividing by nothing",
+   "difficulty": 3,
+   "tags": [
+    "nulls",
+    "numbers"
+   ],
+   "distractors": [
+    "0 5",
+    "NULL 5",
+    "-1 0"
+   ],
+   "explain": "NULLIF(0, 0) is NULL, and dividing by NULL gives NULL instead of an error. COALESCE turns that into -1. The second one is simply 10 / 2.",
+   "output": [
+    "-1 5"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-125-exists-null",
+   "lang": "sql",
+   "file": "sql/125-exists-null.sql",
+   "code": "SELECT\n  EXISTS (SELECT NULL),\n  EXISTS (SELECT 1 WHERE 1 = 2);\n",
+   "hash": "edb2aa5c0d734f81",
+   "title": "Something or nothing?",
+   "difficulty": 4,
+   "tags": [
+    "subqueries",
+    "nulls"
+   ],
+   "distractors": [
+    "0 0",
+    "1 1",
+    "0 1"
+   ],
+   "explain": "EXISTS only asks whether a row came back, not what is in it. The first query returns a row, even though it holds NULL. The second returns none.",
+   "output": [
+    "1 0"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-130-swap-columns",
+   "lang": "sql",
+   "file": "sql/130-swap-columns.sql",
+   "code": "CREATE TABLE t (a INT, b INT);\nINSERT INTO t VALUES (1, 2);\nUPDATE t SET a = b, b = a;\n\nSELECT a, b FROM t;\n",
+   "hash": "e2b6626dc9a96d4e",
+   "title": "Trading places",
+   "difficulty": 3,
+   "tags": [
+    "updates"
+   ],
+   "distractors": [
+    "2 2",
+    "1 1",
+    "1 2"
+   ],
+   "explain": "UPDATE works out every right-hand side from the old row before it writes anything. So the two values swap, with no temporary column.",
+   "output": [
+    "2 1"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-135-rank-ties",
+   "lang": "sql",
+   "file": "sql/135-rank-ties.sql",
+   "code": "CREATE TABLE t (score INT);\nINSERT INTO t VALUES (90), (80), (80), (70);\n\nSELECT RANK() OVER w, DENSE_RANK() OVER w\nFROM t WINDOW w AS (ORDER BY score DESC);\n",
+   "hash": "4bfb13bbab380102",
+   "title": "Joint second",
+   "difficulty": 4,
+   "tags": [
+    "window functions"
+   ],
+   "distractors": [
+    "1 1\n2 2\n3 3\n4 4",
+    "1 1\n2 2\n2 2\n3 3",
+    "1 1\n2 2\n2 3\n3 4"
+   ],
+   "explain": "RANK gives tied rows the same number and then skips ahead: 1, 2, 2, 4. DENSE_RANK does not skip: 1, 2, 2, 3.",
+   "output": [
+    "1 1",
+    "2 2",
+    "2 2",
+    "4 3"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-140-running-total-ties",
+   "lang": "sql",
+   "file": "sql/140-running-total-ties.sql",
+   "code": "CREATE TABLE sales (day INT, amount INT);\nINSERT INTO sales VALUES (1, 10), (2, 20), (2, 30);\n\nSELECT SUM(amount) OVER (ORDER BY day) FROM sales;\n",
+   "hash": "7fb5dcee11e3566f",
+   "title": "A running total trips",
+   "difficulty": 5,
+   "tags": [
+    "window functions"
+   ],
+   "distractors": [
+    "10\n30\n60",
+    "60\n60\n60",
+    "10\n30\n50"
+   ],
+   "explain": "With ORDER BY and nothing else, the window reaches to the end of the ties. The two rows of day 2 are equals, so both show the total for the whole day.",
+   "output": [
+    "10",
+    "60",
+    "60"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
+  },
+  {
+   "id": "sql-145-window-vs-group",
+   "lang": "sql",
+   "file": "sql/145-window-vs-group.sql",
+   "code": "CREATE TABLE t (n INT);\nINSERT INTO t VALUES (1), (2), (3);\n\nSELECT SUM(n) OVER () FROM t;\n",
+   "hash": "e09b59ee8c963071",
+   "title": "Keeping every row",
+   "difficulty": 3,
+   "tags": [
+    "window functions",
+    "aggregates"
+   ],
+   "distractors": [
+    "6",
+    "1\n2\n3",
+    "1\n3\n6"
+   ],
+   "explain": "SUM with OVER () adds up the whole table but keeps every row. Without the OVER it would be one row.",
+   "output": [
+    "6",
+    "6",
+    "6"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-150-recursive-cte",
+   "lang": "sql",
+   "file": "sql/150-recursive-cte.sql",
+   "code": "WITH RECURSIVE nums(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM nums WHERE n < 4\n)\nSELECT SUM(n) FROM nums;\n",
+   "hash": "6db38ed5ebc95d6c",
+   "title": "SQL that loops",
+   "difficulty": 4,
+   "tags": [
+    "recursion"
+   ],
+   "distractors": [
+    "4",
+    "6",
+    "15"
+   ],
+   "explain": "The query starts with 1 and keeps adding a row, n + 1, while n is below 4. That makes 1, 2, 3, 4, which add up to 10.",
+   "output": [
+    "10"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 11
+  },
+  {
+   "id": "sql-155-where-in-duplicates",
+   "lang": "sql",
+   "file": "sql/155-where-in-duplicates.sql",
+   "code": "CREATE TABLE users (id INT, name TEXT);\nCREATE TABLE orders (user_id INT);\nINSERT INTO users VALUES (1, 'Ann');\nINSERT INTO orders VALUES (1), (1);\n\nSELECT\n  (SELECT COUNT(*) FROM users\n   WHERE id IN (SELECT user_id FROM orders)),\n  (SELECT COUNT(*) FROM users\n   JOIN orders ON user_id = id);\n",
+   "hash": "39798bb97c9f29da",
+   "title": "Asked twice, answered once",
+   "difficulty": 3,
+   "tags": [
+    "subqueries",
+    "joins"
+   ],
+   "distractors": [
+    "2 2",
+    "1 1",
+    "2 1"
+   ],
+   "explain": "IN only asks whether Ann has an order, so she shows up once. The JOIN gives one row for each of her orders.",
+   "output": [
+    "1 2"
+   ],
+   "verified": true,
+   "problems": [],
+   "ms": 12
   }
  ]
 }

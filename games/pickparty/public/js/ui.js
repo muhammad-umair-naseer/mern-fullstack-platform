@@ -22,6 +22,14 @@ export function toast(msg, kind = '') {
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 200); }, 3200);
 }
 
+// Phones get the share sheet, everything else the clipboard.
+export async function share(text) {
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });
+    else { await navigator.clipboard.writeText(text); toast('Copied. Paste it anywhere.'); }
+  } catch (err) { if (err.name !== 'AbortError') toast(text); }
+}
+
 export function listJoin(names) {
   if (names.length <= 1) return names[0] || '';
   return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];

@@ -28,7 +28,7 @@
  *    breaks the input method.
  */
 // A key fits a letter if it is the letter or the letter's plain form.
-const plain = (ch) => ch.normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/ß/g, 's');
+export const plain = (ch) => ch.normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/ß/g, 's');
 const fits = (key, letter) => key === letter || plain(key) === plain(letter);
 
 // Keys whose default action moves the caret or selects text in the hidden input.
@@ -44,6 +44,7 @@ export class TypingArea {
     this.onChange = null;
     this.onBlur = null;
     this.onFocus = null;
+    this.onLetter = null;      // first try at a letter: (letter, ok, ms since the key before it or null)
 
     this.text = '';
     this.chars = [];
@@ -61,6 +62,7 @@ export class TypingArea {
     this.done = false;
     this.composing = false;
     this.armed = false;        // GO is showing; keys wait in the box for the start
+    this.keyAt = 0;            // when the last key was judged
 
     this.input.addEventListener('input', (e) => this.handle(this.input.value, e.isComposing || this.composing));
     this.input.addEventListener('compositionstart', () => { this.composing = true; });
@@ -89,6 +91,7 @@ export class TypingArea {
     this.errorsInWord = 0;
     this.missed = new Set();
     this.armed = false;
+    this.keyAt = 0;
     this.setInput('');
     this.el.innerHTML = '';
     this.chars = [];
@@ -210,11 +213,16 @@ export class TypingArea {
     let wrong = 0;
     let lastKeyOk = true;
     let wordDone = null;
+    const now = performance.now();
+    const gap = fresh.length === 1 && this.keyAt ? now - this.keyAt : null;
+    if (fresh) this.keyAt = now;
     for (let k = 0; k < fresh.length && this.typed.length < this.text.length; k++) {
       added++;
       this.keystrokes++;
       const letter = this.text[this.typed.length];
-      if (fits(fresh[k], letter)) {
+      const right = fits(fresh[k], letter);
+      if (this.onLetter && !this.missed.has(this.typed.length)) this.onLetter(letter, right, gap);
+      if (right) {
         this.typed += letter; // the passage's own letter, so typed stays a prefix of it
         lastKeyOk = true;
         wordDone = this.commitWords() || wordDone;

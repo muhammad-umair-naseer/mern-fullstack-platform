@@ -10,11 +10,14 @@ const { guesserPoints, drawerPoints } = require('./scoring');
 const { censor } = require('./profanity');
 const { sanitizeOp, sanitizeSettings, cleanChat } = require('./validate');
 const bots = require('./bots');
+const doodles = require('./doodles');
 
 const CHOOSE_MS = 10_000;
+const BOT_CHOOSE_MS = 2_500;
 const REVEAL_MS = 5_000;
 const VOTE_MS = 25_000;
 const GRACE_MS = 30_000;
+const BOTS_LAST_MS = 5_000; // once every person has guessed, bots get this long
 const MAX_OPS = 3000;      // per-turn caps keep a hostile drawer from ballooning memory
 const MAX_POINTS = 60_000;
 
@@ -22,7 +25,7 @@ const DEFAULT_SETTINGS = {
   rounds: 3,
   drawTime: 80,
   maxPlayers: 8,
-  categories: ['everyday', 'food', 'animals'],
+  categories: ['everyday', 'food', 'animals', 'nature', 'sports'],
   customWords: [],
   customOnly: false,
   hints: true
@@ -277,7 +280,7 @@ class Room {
       if (drawerId != null) break;
       this.round += 1;
       if (this.round > this.settings.rounds) return this.finishGame();
-      this.queue = this.humans().map((p) => p.id); // bots never draw
+      this.queue = bots.turnOrder(this);
       this.drawn.clear();
     }
 
@@ -286,7 +289,7 @@ class Room {
     this.drawn.add(drawerId);
     this.turn = {
       id: ++this.turnSeq,
-      choices: words.pickChoices(this.settings, this.usedWords),
+      choices: drawer.isBot ? doodles.choices(this.usedWords) : words.pickChoices(this.settings, this.usedWords),
       word: null,
       difficulty: null,
       revealed: new Set(),
@@ -302,8 +305,9 @@ class Room {
     };
     this.turn.choices.forEach((c) => this.usedWords.add(c.word)); // offered once per game, picked or not
     this.phase = 'choosing';
-    this.endsAt = Date.now() + CHOOSE_MS;
-    this.later(CHOOSE_MS, () => this.chooseWord(drawerId, Math.floor(Math.random() * this.turn.choices.length)));
+    const chooseMs = drawer.isBot ? BOT_CHOOSE_MS : CHOOSE_MS;
+    this.endsAt = Date.now() + chooseMs;
+    this.later(chooseMs, () => this.chooseWord(drawerId, Math.floor(Math.random() * this.turn.choices.length)));
     this.broadcastState();
   }
 
@@ -317,13 +321,15 @@ class Room {
     const ms = this.settings.drawTime * 1000;
     this.phase = 'drawing';
     this.endsAt = Date.now() + ms;
-    this.later(ms, () => this.endTurn('time'));
+    this.turnTimer = this.later(ms, () => this.endTurn('time'));
     if (this.settings.hints) {
       this.later(ms * 0.5, () => this.revealHint());
       this.later(ms * 0.75, () => this.revealHint());
     }
     bots.planTurn(this);
     this.broadcastState();
+    const drawer = this.players.get(this.drawerId);
+    if (drawer.isBot) bots.draw(this, drawer);
   }
 
   revealHint() {
@@ -339,7 +345,16 @@ class Room {
   checkAllGuessed() {
     if (this.phase !== 'drawing') return;
     const g = this.guessers();
-    if (g.length && g.every((p) => p.guessed)) this.endTurn('all_guessed');
+    if (g.length && g.every((p) => p.guessed)) return this.endTurn('all_guessed');
+    // Only bots are still guessing: nobody waits out the clock for them.
+    const people = g.filter((p) => !p.isBot);
+    if (people.length && people.every((p) => p.guessed) && this.endsAt > Date.now() + BOTS_LAST_MS) {
+      clearTimeout(this.turnTimer);
+      this.endsAt = Date.now() + BOTS_LAST_MS;
+      this.turnTimer = this.later(BOTS_LAST_MS, () => this.endTurn('time'));
+      bots.hurry(this, BOTS_LAST_MS);
+      this.broadcastState();
+    }
   }
 
   endTurn(reason) {
@@ -366,13 +381,13 @@ class Room {
     if (t.ops.length) {
       this.drawings.push({
         turnId: t.id, word: t.word, drawerId: this.drawerId, drawerName: t.drawerName,
-        drawerAvatar: t.drawerAvatar, ops: t.ops, likes
+        drawerAvatar: t.drawerAvatar, byBot: this.drawerId < 0, ops: t.ops, likes
       });
     }
     // Crowd Favorite badge: at least 2 likes from 60%+ of guessers, humans only (bot likes can't farm badges).
     const humanLikes = [...t.reactions].filter(([id, r]) => r === 'up' && !this.players.get(id)?.isBot).length;
     const humanGuessers = [...this.players.values()].filter((p) => !p.isBot && p.id !== this.drawerId && (p.connected || p.guessed)).length;
-    if (drawer && humanLikes >= Math.max(2, Math.ceil(humanGuessers * 0.6))) {
+    if (drawer && !drawer.isBot && humanLikes >= Math.max(2, Math.ceil(humanGuessers * 0.6))) {
       drawer.badges += 1;
       this.ranking.awardBadge(drawer.id, 'crowd_favorite', drawer.name, drawer.avatar);
       this.emit('fx', { type: 'badge', playerId: drawer.id, name: drawer.name });
@@ -441,7 +456,7 @@ class Room {
     }
     const guess = words.normalize(text);
     const word = words.normalize(this.turn.word);
-    if (guess === word) return this.correctGuess(p);
+    if (guess === word || (this.drawerId < 0 && doodles.matches(text, this.turn.word))) return this.correctGuess(p);
     this.emit('chat', msg);
     if (words.levenshtein(guess, word, 1) === 1) p.socket?.emit('chat', { type: 'close', text: `"${text}" is so close!` });
   }
@@ -467,7 +482,11 @@ class Room {
   handleDraw(p, raw) {
     if (this.phase !== 'drawing' || p.id !== this.drawerId) return;
     const op = sanitizeOp(raw);
-    if (!op) return;
+    if (op) this.applyOp(op, p);
+  }
+
+  /** Put one checked op on this turn's drawing and show it to everyone but the one who drew it. */
+  applyOp(op, p) {
     const t = this.turn;
     if (op.type === 'stroke') {
       const n = op.points.length / 2;
@@ -498,7 +517,7 @@ class Room {
       t.opIndex.clear();
       t.points = 0;
     }
-    p.socket.to(this.channel).emit('draw', op);
+    (p.socket ? p.socket.to(this.channel) : this.io.to(this.channel)).emit('draw', op);
   }
 
   handleReaction(p, kind) {
@@ -549,10 +568,12 @@ class Room {
       .sort((a, b) => b.votes - a.votes || b.d.likes - a.d.likes)[0];
     if (best && (best.votes > 0 || best.d.likes > 0)) {
       v.winnerTurnId = best.d.turnId;
-      this.store.addGalleryEntry({
-        word: best.d.word, artistId: best.d.drawerId, artistName: best.d.drawerName,
-        artistAvatar: best.d.drawerAvatar, ops: best.d.ops, votes: best.votes, likes: best.d.likes
-      });
+      if (!best.d.byBot) { // the gallery is for people's own drawings
+        this.store.addGalleryEntry({
+          word: best.d.word, artistId: best.d.drawerId, artistName: best.d.drawerName,
+          artistAvatar: best.d.drawerAvatar, ops: best.d.ops, votes: best.votes, likes: best.d.likes
+        });
+      }
       this.emit('fx', { type: 'bestDrawing', turnId: best.d.turnId, name: best.d.drawerName });
     }
     this.scheduleNextGame();

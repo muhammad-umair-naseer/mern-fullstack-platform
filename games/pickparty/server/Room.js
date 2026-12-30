@@ -121,7 +121,7 @@ class Room {
 
   addBot() {
     if (this.state !== 'lobby' || this.seats.length >= cfg.MAX_SEATS) return false;
-    const id = Bots.identity(this.seats.map((s) => s.name));
+    const id = Bots.identity(this.seats);
     this.seats.push({ sid: 's' + ++this.seq, bot: true, player: null, accountId: null, ...id, color: this.freeColor(), away: false });
     return true;
   }
@@ -418,7 +418,7 @@ class Room {
     for (const s of winners) { m.cards[s]++; m.stats[s].topicWins++; }
     for (const s in m.stats) m.stats[s].topics++;
     T.winners = winners;
-    m.history.push({ id: T.id, winners, tscore: { ...T.tscore } });
+    m.history.push({ id: T.id, winners, lineups: Object.fromEntries(Object.entries(T.lineups).map(([sid, l]) => [sid, l.map((x) => x.opt)])) });
     this.setPhase('topic_end', cfg.TOPIC_END_MS, { k: 'topic_end' });
     this.later(cfg.TOPIC_END_MS, () => (m.t + 1 < m.topics.length ? this.startTopic(m.t + 1) : this.endMatch()));
   }
@@ -459,6 +459,7 @@ class Room {
       seats: this.seats.map((s) => ({ sid: s.sid, name: s.name, avatar: s.avatar, country: s.country, color: s.color, bot: s.bot, away: s.away })),
       match: m && {
         t: m.t, total: m.topics.length, base: m.base, scores: m.scores, cards: m.cards, standings: m.standings,
+        history: this.state === 'over' ? m.history : undefined,   // what everyone drafted, for the last screen
         topic: T && {
           id: T.id, taken: T.taken, lineups: T.lineups, tscore: T.tscore,
           // in Auction each card is a surprise until its lot opens: unopened positions are sent as -1

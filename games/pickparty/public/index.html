@@ -48,9 +48,19 @@
         <p class="eyebrow">Party game · 3 to 6 players</p>
         <h1 id="home-title">Grab the best cards. <em>Dodge the dud.</em></h1>
         <p>Sixteen cards on one topic, like pizza toppings. Take turns grabbing the ones everyone will love. Bots fill empty seats, so you can play right now.</p>
+        <div class="hero-cta"><button class="btn btn-go" id="play-now" type="button">Play now</button><a class="btn btn-quiet" href="#/friends">With friends</a></div>
       </div>
       <div class="hero-fan" id="hero-fan" aria-hidden="true"></div>
     </div>
+
+    <section class="daily" id="daily" aria-labelledby="daily-title">
+      <div class="daily-copy">
+        <h2 id="daily-title">Daily read</h2>
+        <p id="daily-line"></p>
+        <div class="daily-actions" id="daily-actions"></div>
+      </div>
+      <div id="daily-grid"></div>
+    </section>
 
     <ol class="steps" aria-label="How it works">
       <li><b>Take turns</b><span>Grab one card at a time. Once a card is taken, it's gone.</span></li>
@@ -60,25 +70,29 @@
 
     <div class="modes modes-home">
       <article class="mode" data-mode="crowd">
-        <div class="mode-head"><h2>Crowd pleaser <span class="tag">start here</span></h2><span class="mode-glyph" aria-hidden="true">📣</span></div>
+        <div class="mode-art" aria-hidden="true"></div>
+        <div class="mode-head"><h2>Crowd pleaser <span class="tag">start here</span></h2></div>
         <p>The classic. Grab three great cards and one terrible one. The table votes on every round.</p>
         <a class="btn btn-go" href="#/categories/crowd">Play</a>
       </article>
       <article class="mode" data-mode="mind">
-        <div class="mode-head"><h2>Mind reader</h2><span class="mode-glyph" aria-hidden="true">🔮</span></div>
+        <div class="mode-art" aria-hidden="true"></div>
+        <div class="mode-head"><h2>Mind reader</h2></div>
         <p>One player secretly picks three favourites and one dud. Everyone else guesses them by grabbing cards. Grab the dud and you score nothing.</p>
         <a class="btn btn-go" href="#/categories/mind">Play</a>
       </article>
       <article class="mode" data-mode="auction">
-        <div class="mode-head"><h2>Auction</h2><span class="mode-glyph" aria-hidden="true">🔨</span></div>
+        <div class="mode-art" aria-hidden="true"></div>
+        <div class="mode-head"><h2>Auction</h2></div>
         <p>Everyone gets 20 coins. Cards come up one by one and the highest bid wins. Spend wisely.</p>
         <a class="btn btn-go" href="#/categories/auction">Play</a>
       </article>
     </div>
 
     <article class="mode mode-solo" data-mode="solo">
-      <div class="mode-head"><h2>Crowd read <span class="tag">solo</span></h2><span class="mode-glyph" aria-hidden="true">👀</span></div>
-      <p>Guess what everyone else loves and hates. Pick the crowd's top three and its dud before the clock runs out. Three lives, and the clock gets shorter every topic.</p>
+        <div class="mode-art" aria-hidden="true"></div>
+      <div class="mode-head"><h2>Crowd read <span class="tag">solo</span></h2></div>
+      <p>Every topic has a crowd ranking that players' votes keep moving. Pick three from its top and one from its bottom before the clock runs out. Three lives.</p>
       <div class="mode-foot">
         <a class="btn btn-go" href="#/categories/solo">Play solo</a>
         <span class="solo-best muted">Best run <b id="solo-best">0</b></span>
@@ -185,7 +199,7 @@
   <section id="rankings" class="screen page" hidden aria-labelledby="ranks-title">
     <header class="page-head">
       <h1 id="ranks-title">Rankings</h1>
-      <p class="muted">Six boards, worldwide or your country, all-time or this week. Ranked points come from public quick matches and solo runs.</p>
+      <p class="muted">Seven boards, worldwide or your country, all-time or this week. Ranked points come from public quick matches and solo runs.</p>
     </header>
     <section class="panel ranks">
       <div class="ranks-head">
@@ -307,8 +321,8 @@
       <span class="ticker-bar" aria-hidden="true"><i id="s-fill"></i></span>
     </div>
     <div class="s-body">
-      <div class="board" id="s-board" aria-label="Crowd read board"></div>
       <div class="s-verdict" id="s-verdict" aria-live="polite"></div>
+      <div class="board" id="s-board" aria-label="Crowd read board"></div>
     </div>
     <div class="finale" id="s-over" hidden></div>
   </section>

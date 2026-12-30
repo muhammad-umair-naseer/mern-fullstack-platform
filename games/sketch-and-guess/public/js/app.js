@@ -102,7 +102,7 @@
   function syncMute() {
     let muted = false;
     try { muted = window.Sound.muted; } catch { /* no sound module */ }
-    document.querySelectorAll('.js-mute').forEach((b) => { b.textContent = muted ? '🔇' : '🔊'; });
+    document.querySelectorAll('.js-mute').forEach((b) => { b.classList.toggle('is-muted', muted); b.setAttribute('aria-pressed', String(!muted)); });
   }
   applyTheme(storage.get('sg_theme'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(storage.get('sg_theme')));
@@ -233,13 +233,14 @@
 
   // ---------- screens ----------
   function showScreen(name) {
-    for (const id of ['home', 'lobby', 'game']) {
+    for (const id of ['home', 'dash', 'lobby', 'game']) {
       const el = $(id);
       const on = id === name;
       if (on && el.hidden) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
       el.hidden = !on;
     }
     document.body.dataset.screen = name;
+    document.dispatchEvent(new CustomEvent('sg:screen', { detail: name })); // js/dash.js stops its clock and drawings
   }
 
   /** Reset per-room client state when entering a different room (or leaving). */
@@ -314,7 +315,7 @@
     avatarGrid.append(h('button', {
       class: 'avatar-pick', type: 'button', role: 'radio', 'aria-label': `Avatar ${i + 1}`, 'data-i': i,
       style: `--av:${AVATAR_COLORS[i % AVATAR_COLORS.length]}`,
-      onclick: () => { myAvatar = i; storage.set('sg_avatar', String(i)); syncAvatarGrid(); play('pop'); }
+      onclick: () => { myAvatar = i; storage.set('sg_avatar', String(i)); syncAvatarGrid(); toggleAvatars(false); play('pop'); }
     }, emoji));
   });
   function syncAvatarGrid() {
@@ -323,7 +324,13 @@
       b.classList.toggle('on', on);
       b.setAttribute('aria-checked', String(on));
     }
+    $('avatarBtn').replaceChildren(avatar(myAvatar, 'lg'));
   }
+  function toggleAvatars(open) {
+    avatarGrid.hidden = !open;
+    $('avatarBtn').setAttribute('aria-expanded', String(open));
+  }
+  $('avatarBtn').addEventListener('click', () => toggleAvatars(avatarGrid.hidden));
   syncAvatarGrid();
 
   const nameInput = $('nameInput');
@@ -342,7 +349,7 @@
     return { name, avatar: myAvatar };
   }
 
-  const homeButtons = ['quickBtn', 'createBtn', 'joinBtn', 'inviteJoinBtn'].map($);
+  const homeButtons = ['quickBtn', 'createBtn', 'joinBtn', 'inviteJoinBtn', 'dailyBtn', 'dashBtn'].map($);
   function enterVia(event, extra) {
     const p = profile();
     if (!p) return;
@@ -408,7 +415,7 @@
     const el = $('meStats');
     const st = me && me.stats;
     const stat = (icon, text) => h('span', { class: 'stat' }, h('span', { class: 'stat-icon' }, icon), text);
-    if (!st) el.replaceChildren(stat('✨', 'Play a game to start your daily streak!'));
+    if (!st) el.replaceChildren();
     else el.replaceChildren(stat('🔥', `${st.dailyStreak}-day streak`), stat('🏆', plural(st.wins, 'win')), stat('⭐', `${st.totalPoints} pts`));
   }
 
@@ -536,9 +543,15 @@
 
     if (s.turnId !== lastTurnId) {
       if (s.phase === 'choosing') { board.reset(); boardTurn = s.turnId; }
+      redoOps.length = 0;
+      syncUndo();
       lastTurnId = s.turnId;
     }
-    if (s.phase === 'drawing' && (!prev || prev.phase !== 'drawing' || prev.turnId !== s.turnId)) play('turn');
+    if (s.phase === 'drawing' && (!prev || prev.phase !== 'drawing' || prev.turnId !== s.turnId)) {
+      play('turn');
+      // Ready to type at once; on touch screens the keyboard would cover the board.
+      if (!isDrawer && matchMedia('(pointer: fine)').matches) setTimeout(() => $('chatInput').focus(), 0);
+    }
     if (s.phase !== 'reveal') $('revealOverlay').hidden = true;
     if (!(s.phase === 'drawing' && isDrawer)) endStroke();
 
@@ -572,16 +585,20 @@
     if (s.phase !== 'drawing' && s.phase !== 'reveal') return;
     if (s.word && isDrawer) { el.append(h('span', { class: 'word-text' }, s.word), diffChip(s.difficulty)); return; }
     if (s.word) { el.append(h('span', { class: 'word-text guessed' }, s.word)); return; }
-    if (!s.mask) return;
+    if (s.mask) el.append(...maskBoxes(s.mask));
+  }
+
+  /** The blanks and their letter counts. */
+  function maskBoxes(mask) {
     const boxes = h('span', { class: 'mask' });
-    for (const c of s.mask) {
+    for (const c of mask) {
       if (c === ' ') boxes.append(h('span', { class: 'gap' }));
       else if (c === '-') boxes.append(h('span', { class: 'hyphen' }, '-'));
       else if (c === '_') boxes.append(h('span', { class: 'box' }));
       else boxes.append(h('span', { class: 'box shown' }, c));
     }
-    const counts = s.mask.split(' ').map((w) => [...w.replace(/-/g, '')].length).join(', ');
-    el.append(boxes, h('span', { class: 'counts' }, `(${counts})`));
+    const counts = mask.split(' ').map((w) => [...w.replace(/-/g, '')].length).join(', ');
+    return [boxes, h('span', { class: 'counts' }, `(${counts})`)];
   }
 
   function renderChoose(s) {
@@ -649,7 +666,7 @@
         isBot(p) ? h('button', {
           class: 'kick-btn bot-kick', type: 'button', title: `Remove ${p.name}`, 'aria-label': `Remove bot ${p.name}`,
           onclick: () => confirmModal(`Remove ${p.name} from the game?`, 'Remove bot').then((ok) => { if (ok) socket.emit('kick', p.id, ackToast); })
-        }, 'Remove bot') : canKick && p.id !== myId ? h('button', {
+        }, '×') : canKick && p.id !== myId ? h('button', {
           class: 'kick-btn', type: 'button', title: `Vote to kick ${p.name}`, 'aria-label': `Vote to kick ${p.name}`,
           onclick: () => confirmModal(`Vote to kick ${p.name}?`, 'Vote kick').then((ok) => { if (ok) socket.emit('kick', p.id, ackToast); })
         }, p.kickVotes ? `🥾 ${p.kickVotes}` : '🥾') : null);
@@ -749,7 +766,19 @@
     }
     for (const b of document.querySelectorAll('[data-tool]')) b.classList.toggle('on', b.dataset.tool === tool.mode);
     $('boardWrap').dataset.tool = tool.mode;
+    syncCursor();
   }
+
+  /** The cursor is the brush itself: its real size and colour on the board. */
+  function syncCursor() {
+    const box = $('board').getBoundingClientRect().width;
+    if (tool.mode === 'fill' || !box) { $('board').style.cursor = ''; return; }
+    const d = Math.max(4, Math.min(60, (tool.size * box) / CANVAS_W));
+    const c = Math.ceil(d / 2) + 2;
+    const fill = tool.mode === 'eraser' ? '%23ffffff' : tool.color.replace('#', '%23');
+    $('board').style.cursor = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='${2 * c}' height='${2 * c}'><circle cx='${c}' cy='${c}' r='${d / 2}' fill='${fill}' fill-opacity='.55' stroke='white' stroke-width='2'/><circle cx='${c}' cy='${c}' r='${d / 2}' fill='none' stroke='black' stroke-width='1'/></svg>") ${c} ${c}, crosshair`;
+  }
+  new ResizeObserver(syncCursor).observe($('board'));
   syncTools();
 
   const canvas = $('board');
@@ -762,9 +791,47 @@
     return [round4(clamp01((e.clientX - r.left) / r.width)), round4(clamp01((e.clientY - r.top) / r.height))];
   }
 
+  const redoOps = []; // what undo took off, newest last; drawing anything new empties it
+
   function sendOp(op) {
     board.apply(op);
-    socket.emit('draw', op);
+    if (op.type !== 'stroke') { socket.emit('draw', op); return; }
+    for (let i = 0; i < op.points.length; i += POINTS_PER_CHUNK * 2) {
+      socket.emit('draw', { ...op, points: op.points.slice(i, i + POINTS_PER_CHUNK * 2) });
+    }
+  }
+
+  // Straight lines, boxes and ovals are ordinary strokes, so nothing else in the game has to know about them.
+  const SHAPES = new Set(['line', 'rect', 'oval']);
+  let shape = null; // { x0, y0, x1, y1, pointerId }
+  function shapePoints({ x0, y0, x1, y1 }, even) {
+    if (even && tool.mode !== 'line') { // Shift: as tall as it is wide, in board pixels
+      const side = Math.max(Math.abs(x1 - x0) * CANVAS_W, Math.abs(y1 - y0) * CANVAS_H);
+      x1 = clamp01(x0 + (Math.sign(x1 - x0) * side) / CANVAS_W);
+      y1 = clamp01(y0 + (Math.sign(y1 - y0) * side) / CANVAS_H);
+    }
+    if (tool.mode === 'line') return [x0, y0, x1, y1];
+    // A corner given twice stays sharp (canvas.js curves through single points).
+    if (tool.mode === 'rect') return [x0, y0, x1, y0, x1, y0, x1, y1, x1, y1, x0, y1, x0, y1, x0, y0];
+    const pts = [];
+    for (let i = 0; i <= 49; i++) {
+      const a = (i / 48) * 2 * Math.PI;
+      pts.push(round4((x0 + x1) / 2 + ((x1 - x0) / 2) * Math.cos(a)), round4((y0 + y1) / 2 + ((y1 - y0) / 2) * Math.sin(a)));
+    }
+    return pts;
+  }
+  const ghost = $('ghost').getContext('2d');
+  function drawGhost(even) {
+    ghost.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    if (shape) window.Canvas.stroke(ghost, { color: tool.color, size: tool.size, points: shapePoints(shape, even) });
+  }
+  function endShape(e) {
+    if (!shape) return;
+    const pts = shapePoints(shape, e && e.shiftKey);
+    const real = Math.hypot((shape.x1 - shape.x0) * CANVAS_W, (shape.y1 - shape.y0) * CANVAS_H) > 4;
+    shape = null;
+    drawGhost();
+    if (e && real && canDraw()) sendOp({ type: 'stroke', id: rid(), color: tool.color, size: tool.size, points: pts });
   }
 
   function addPoint(x, y) {
@@ -787,6 +854,7 @@
   setInterval(flush, 40);
 
   function endStroke() {
+    endShape();
     if (!stroke) return;
     flush();
     stroke = null;
@@ -797,16 +865,24 @@
     e.preventDefault();
     endStroke();
     const [x, y] = pos(e);
+    redoOps.length = 0;
+    syncUndo();
     if (tool.mode === 'fill') {
       sendOp({ type: 'fill', id: rid(), x, y, color: tool.color });
       return;
     }
     try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    if (SHAPES.has(tool.mode)) { shape = { x0: x, y0: y, x1: x, y1: y, pointerId: e.pointerId }; return; }
     stroke = { id: rid(), color: tool.mode === 'eraser' ? ERASER : tool.color, size: tool.size, pending: [], pointerId: e.pointerId, lx: x, ly: y };
     addPoint(x, y);
   });
 
   canvas.addEventListener('pointermove', (e) => {
+    if (shape && e.pointerId === shape.pointerId) {
+      [shape.x1, shape.y1] = pos(e);
+      drawGhost(e.shiftKey);
+      return;
+    }
     if (!stroke || e.pointerId !== stroke.pointerId) return;
     if (!canDraw()) { endStroke(); return; }
     const events = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
@@ -818,29 +894,62 @@
     }
   });
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    canvas.addEventListener(ev, (e) => { if (stroke && e.pointerId === stroke.pointerId) endStroke(); });
+    canvas.addEventListener(ev, (e) => {
+      if (shape && e.pointerId === shape.pointerId) endShape(ev === 'pointercancel' ? null : e);
+      if (stroke && e.pointerId === stroke.pointerId) endStroke();
+    });
   }
 
   function undo() {
     if (!canDraw()) return;
     endStroke();
-    const id = board.lastOpId();
-    if (id) sendOp({ type: 'undo', strokeId: id });
+    const last = board.ops[board.ops.length - 1];
+    if (!last) return;
+    redoOps.push({ ...last, points: last.points && last.points.slice() });
+    sendOp({ type: 'undo', strokeId: last.id });
+    syncUndo();
   }
+  function redo() {
+    if (!canDraw() || !redoOps.length) return;
+    endStroke();
+    sendOp({ ...redoOps.pop(), id: rid() });
+    syncUndo();
+  }
+  function syncUndo() { $('redoBtn').disabled = !redoOps.length; }
+  syncUndo();
   $('undoBtn').addEventListener('click', undo);
+  $('redoBtn').addEventListener('click', redo);
+  // Clearing can't be undone, so it takes a second tap.
+  let clearArmed = null;
   $('clearBtn').addEventListener('click', () => {
     if (!canDraw()) return;
+    const armed = clearArmed;
+    clearTimeout(clearArmed);
+    clearArmed = armed ? null : setTimeout(() => { clearArmed = null; $('clearBtn').classList.remove('armed'); }, 2500);
+    $('clearBtn').classList.toggle('armed', !armed);
+    if (!armed) return;
     endStroke();
+    redoOps.length = 0;
+    syncUndo();
     sendOp({ type: 'clear' });
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modalDone) { modalDone(false); return; }
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
-    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && canDraw() && !typing) {
+    if (!canDraw() || typing) return;
+    const key = e.key.toLowerCase();
+    if (e.ctrlKey || e.metaKey) {
+      if (key !== 'z' && key !== 'y') return;
       e.preventDefault();
-      undo();
+      if (key === 'y' || e.shiftKey) redo(); else undo();
+      return;
     }
+    const mode = { b: 'brush', e: 'eraser', f: 'fill', l: 'line', r: 'rect', o: 'oval' }[key];
+    if (mode) tool.mode = mode;
+    else if (SIZES[Number(key) - 1]) tool.size = SIZES[Number(key) - 1];
+    else return;
+    syncTools();
   });
 
   // ---------- reveal ----------
@@ -1027,6 +1136,9 @@
     return secs ? `🚀 Starting in ${secs}s` : '🎨 Here we go!';
   }
   setInterval(tick, 200);
+
+  // The solo screen (js/dash.js) uses the same small helpers.
+  window.SG = { $, h, avatar, toast, play, confetti, storage, plural, profile, showScreen, goHome, maskBoxes, diffChip, token: () => memToken, me: () => myId, inRoom: () => Boolean(S) };
 
   // Initial screen: home (a resumed seat will switch screens when 'state' arrives).
   showScreen('home');

@@ -22,6 +22,7 @@
     SOLO_TOP: 4,            // "top 4" counts as a hit for a favourite
     SOLO_BOTTOM: 4,         // "bottom 4" counts as a hit for the dud
     SOLO_MAX_TOPICS: 32,
+    DAILY_TOPICS: 5,         // the Daily read: same five topics for everyone, no lives
     AUCTION_PURSE: 20,       // coins per player, per topic
     AUCTION_MAX_LINEUP: 4,   // cards per lineup at 3 or 4 seats; fewer with more seats (16-card board)
     AUCTION_VALUE_STEP: 10,  // card value = (board size − rank) × step, so 160 down to 10
@@ -125,7 +126,7 @@
     const speed = survive ? Math.max(0, Math.round(60 * (1 - Math.min(ms, timer) / timer))) : 0;
     const nextCombo = hits >= 3 ? combo + 1 : 0;
     const mult = 1 + Math.min(nextCombo, 4) * 0.25;
-    const points = Math.round((base + speed) * mult);
+    const points = hits ? Math.round((base + speed) * mult) : 0;   // near misses count only next to a real hit
     return { hits, survive, points, combo: nextCombo, mult, speed, detail, dud: d };
   }
 
@@ -138,9 +139,10 @@
   }
 
   // log: [{t: topicId, f:[...], d, ms}]   rankOf(topicId) → rank array | null
-  function soloRun(log, rankOf) {
+  // lives: the Daily read passes Infinity, so all five topics are always played
+  function soloRun(log, rankOf, lives = RULES.SOLO_LIVES) {
     if (!Array.isArray(log) || log.length === 0 || log.length > RULES.SOLO_MAX_TOPICS) return { error: 'bad log' };
-    let lives = RULES.SOLO_LIVES, combo = 0, bestCombo = 0, total = 0, perfect = 0, played = 0;
+    let combo = 0, bestCombo = 0, total = 0, perfect = 0, played = 0;
     const seen = new Set();
     for (let i = 0; i < log.length; i++) {
       if (lives <= 0) return { error: 'entries after game over' };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sketch &amp; Guess</title>
-  <meta name="description" content="Draw, guess and laugh with friends. A free multiplayer drawing game.">
+  <meta name="description" content="Draw, guess and laugh with friends in a live room, or name eight new doodles on your own every day. Free, in your browser.">
   <meta name="color-scheme" content="light dark">
   <script src="/js/cx-connect.js" data-game="sketch-and-guess" data-session="sg_cx"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
 
   <!-- Corner controls (home + lobby). The game screen has its own copies in the top bar. -->
   <div class="corner-controls" id="cornerControls">
-    <button class="icon-btn js-mute" type="button" aria-label="Toggle sound">🔊</button>
+    <button class="icon-btn js-mute" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="snd-on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="snd-off" d="M17 10l4 4M21 10l-4 4"/></svg></button>
     <button class="icon-btn js-theme" type="button" aria-label="Toggle dark mode">🌙</button>
   </div>
 
@@ -38,50 +38,119 @@
       <button id="inviteJoinBtn" class="btn btn-primary btn-big" type="button">Join game</button>
     </div>
 
-    <h1 class="logo" aria-label="Sketch and Guess">
-      <span class="logo-word">Sketch</span>
-      <span class="logo-amp">&amp;</span>
-      <span class="logo-word">Guess</span>
-    </h1>
-    <p class="tagline">Draw it. Guess it. Laugh about it.</p>
-
-    <div class="home-card card">
-      <section class="home-profile">
-        <label class="label" for="nameInput">Your name</label>
-        <input id="nameInput" class="input input-big" type="text" maxlength="16" autocomplete="nickname" placeholder="Enter a cool name" spellcheck="false">
-        <div class="label">Pick your buddy</div>
-        <div id="avatarGrid" class="avatar-grid" role="radiogroup" aria-label="Avatar"></div>
+    <div class="home-grid">
+      <section class="home-hero">
+        <h1 class="logo" aria-label="Sketch and Guess">
+          <span class="logo-word">Sketch</span>
+          <span class="logo-amp">&amp;</span>
+          <span class="logo-word">Guess</span>
+        </h1>
+        <p class="tagline">Draw it. Guess it. Laugh about it.</p>
+        <!-- A real doodle draws itself here, then its word fills in (js/dash.js). -->
+        <div class="easel" aria-hidden="true">
+          <div class="easel-sheet"><canvas id="heroBoard" width="800" height="600"></canvas><span id="heroGuess" class="hero-guess"></span></div>
+          <div id="heroMask" class="mask hero-mask"></div>
+        </div>
       </section>
 
-      <section class="home-play">
-        <button id="quickBtn" class="btn btn-primary btn-big mode-btn" type="button">
-          <span class="mode-icon" aria-hidden="true">⚡</span>
-          <span class="mode-text"><span class="mode-title">Quick Play</span><span class="mode-desc">Jump into a public game — bots fill empty seats</span></span>
-        </button>
-        <button id="createBtn" class="btn btn-secondary btn-big mode-btn" type="button">
-          <span class="mode-icon" aria-hidden="true">🔒</span>
-          <span class="mode-text"><span class="mode-title">Create Private Room</span><span class="mode-desc">Invite friends with a code — you pick the rules</span></span>
-        </button>
-        <div class="divider"><span>or join with a code</span></div>
-        <form id="joinForm" class="join-row" autocomplete="off">
-          <input id="codeInput" class="input code-input" type="text" maxlength="6" placeholder="ABC123" aria-label="Room code" spellcheck="false">
-          <button id="joinBtn" class="btn btn-accent" type="submit">Join</button>
-        </form>
-        <div id="meStats" class="me-stats"></div>
-        <div class="cx-account" id="cxGuest">
-          <button id="cxSignIn" class="btn btn-ghost" type="button">Sign in with Cortexis</button>
-          <p class="muted">Or just play as a guest. New here? <a id="cxSignUp" href="https://cortexissolutionhub.com/signup" target="_blank" rel="noopener">Create a Cortexis account</a></p>
-        </div>
-        <div class="cx-account" id="cxUser" hidden>
-          <p class="muted">Signed in with Cortexis as <strong id="cxName"></strong></p>
-          <button id="cxSignOut" class="btn btn-ghost" type="button">Sign out</button>
-        </div>
-        <nav class="home-links">
-          <a class="pill-link" href="/gallery">🖼️ Gallery</a>
-          <a class="pill-link" href="/leaderboard">🏆 Leaderboard</a>
-        </nav>
-      </section>
+      <div class="home-card card">
+        <section class="home-profile">
+          <label class="label" for="nameInput">Your name</label>
+          <div class="name-row">
+            <button id="avatarBtn" class="avatar-btn" type="button" aria-expanded="false" aria-controls="avatarGrid" aria-label="Change your buddy"></button>
+            <input id="nameInput" class="input input-big" type="text" maxlength="16" autocomplete="nickname" placeholder="Enter a cool name" spellcheck="false">
+          </div>
+          <div id="avatarGrid" class="avatar-grid" role="radiogroup" aria-label="Pick your buddy" hidden></div>
+        </section>
+
+        <section class="home-play">
+          <button id="quickBtn" class="btn btn-primary btn-big mode-btn" type="button">
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>
+            <span class="mode-text"><span class="mode-title">Quick Play</span><span class="mode-desc">Draw and guess in a live room</span></span>
+          </button>
+          <div class="solo-row">
+            <button id="dailyBtn" class="solo-tile" type="button">
+              <span class="solo-dots" id="dailyDots" aria-hidden="true"></span>
+              <span class="mode-title">Today’s eight</span>
+              <span class="mode-desc" id="dailyNote">Same doodles for everyone</span>
+            </button>
+            <button id="dashBtn" class="solo-tile" type="button">
+              <span class="solo-clock" aria-hidden="true"><i></i></span>
+              <span class="mode-title">Doodle Dash</span>
+              <span class="mode-desc" id="dashNote">60 seconds, name them all</span>
+            </button>
+          </div>
+          <button id="createBtn" class="btn btn-secondary mode-btn" type="button">
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="mode-text"><span class="mode-title">Private room</span><span class="mode-desc">Your friends, your words</span></span>
+          </button>
+          <form id="joinForm" class="join-row" autocomplete="off">
+            <input id="codeInput" class="input code-input" type="text" maxlength="6" placeholder="ABC123" aria-label="Room code" spellcheck="false">
+            <button id="joinBtn" class="btn btn-accent" type="submit">Join</button>
+          </form>
+          <div id="meStats" class="me-stats"></div>
+          <div class="cx-account" id="cxGuest">
+            <button id="cxSignIn" class="btn btn-ghost btn-small" type="button">Sign in with Cortexis</button>
+            <p class="muted">New here? <a id="cxSignUp" href="https://cortexissolutionhub.com/signup" target="_blank" rel="noopener">Create an account</a></p>
+          </div>
+          <div class="cx-account" id="cxUser" hidden>
+            <p class="muted">Signed in with Cortexis as <strong id="cxName"></strong></p>
+            <button id="cxSignOut" class="btn btn-ghost btn-small" type="button">Sign out</button>
+          </div>
+          <nav class="home-links">
+            <a class="pill-link" href="/gallery">Gallery</a>
+            <a class="pill-link" href="/leaderboard">Leaderboard</a>
+          </nav>
+          <details class="about">
+            <summary>About</summary>
+            <p>Doodles adapted from <a href="https://github.com/googlecreativelab/quickdraw-dataset" target="_blank" rel="noopener">Quick, Draw!</a> by Google, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+          </details>
+        </section>
+      </div>
     </div>
+  </main>
+
+  <!-- ================= SOLO: Today's eight and Doodle Dash (js/dash.js) ================= -->
+  <main id="dash" class="screen dash" hidden>
+    <header class="dash-top">
+      <button id="dashLeave" class="icon-btn" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="dashTitle" class="dash-title"></h2>
+      <div id="dashDots" class="dash-dots" aria-hidden="true"></div>
+      <div class="dash-score"><b id="dashScore">0</b><span>points</span></div>
+    </header>
+
+    <section id="dashPlay" class="dash-play">
+      <div class="dash-clock" id="dashClock" role="timer" aria-label="Time left"><span class="dash-bar"><i id="dashBar"></i></span><span id="dashSecs"></span></div>
+      <div class="board-wrap dash-board">
+        <canvas id="dashBoard" class="board" width="800" height="600" aria-label="A doodle being drawn"></canvas>
+        <div id="dashStamp" class="dash-stamp" hidden></div>
+      </div>
+      <div id="dashMask" class="word-area" aria-live="polite"></div>
+      <form id="dashForm" class="dash-form" autocomplete="off">
+        <input id="dashInput" class="input input-big" type="text" maxlength="40" placeholder="What is it?" aria-label="Your guess" autocapitalize="none" spellcheck="false" enterkeyhint="send">
+        <button class="btn btn-primary" type="submit">Guess</button>
+        <button id="dashSkip" class="btn btn-ghost" type="button">Skip</button>
+      </form>
+    </section>
+
+    <section id="dashResult" class="dash-result" hidden>
+      <div class="card dash-sum">
+        <p id="dashKind" class="label"></p>
+        <div id="dashTotal" class="dash-total">0</div>
+        <p id="dashLine" class="muted"></p>
+        <div id="dashGrid" class="dash-grid" role="img"></div>
+        <div class="dash-actions">
+          <button id="dashShare" class="btn btn-primary" type="button">Share</button>
+          <button id="dashAgain" class="btn btn-accent" type="button">Play Doodle Dash</button>
+          <button id="dashHome" class="btn btn-ghost" type="button">Home</button>
+        </div>
+      </div>
+      <div class="card dash-board-card">
+        <h3 class="card-title">Best today</h3>
+        <ol id="dashTop" class="scoreboard"></ol>
+      </div>
+      <div id="dashSeen" class="dash-seen"></div>
+    </section>
   </main>
 
   <!-- ================= LOBBY ================= -->
@@ -177,9 +246,9 @@
           </svg>
           <span id="timerText" class="timer-text"></span>
         </div>
-        <button class="icon-btn js-mute" type="button" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn js-mute" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="snd-on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="snd-off" d="M17 10l4 4M21 10l-4 4"/></svg></button>
         <button class="icon-btn js-theme" type="button" aria-label="Toggle dark mode">🌙</button>
-        <button id="gameLeaveBtn" class="icon-btn" type="button" aria-label="Leave game" title="Leave game">🚪</button>
+        <button id="gameLeaveBtn" class="icon-btn" type="button" aria-label="Leave game" title="Leave game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H6v16h7M10 12h10M17 8.5l3.5 3.5-3.5 3.5"/></svg></button>
       </div>
     </header>
 
@@ -191,6 +260,7 @@
     <section class="stage">
       <div id="boardWrap" class="board-wrap">
         <canvas id="board" class="board" width="800" height="600" aria-label="Drawing board"></canvas>
+        <canvas id="ghost" class="ghost" width="800" height="600" aria-hidden="true"></canvas>
         <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
 
         <div id="chooseOverlay" class="board-overlay" hidden>
@@ -220,11 +290,16 @@
         <div id="palette" class="palette" role="radiogroup" aria-label="Colors"></div>
         <div id="sizes" class="sizes" role="radiogroup" aria-label="Brush size"></div>
         <div class="tools">
-          <button class="tool-btn" type="button" data-tool="brush" title="Brush" aria-label="Brush">🖌️</button>
-          <button class="tool-btn" type="button" data-tool="eraser" title="Eraser" aria-label="Eraser">🧽</button>
-          <button class="tool-btn" type="button" data-tool="fill" title="Fill" aria-label="Fill">🪣</button>
-          <button id="undoBtn" class="tool-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↩️</button>
-          <button id="clearBtn" class="tool-btn" type="button" title="Clear" aria-label="Clear canvas">🗑️</button>
+          <button class="tool-btn" type="button" data-tool="brush" title="Brush (B)" aria-label="Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button>
+          <button class="tool-btn" type="button" data-tool="line" title="Straight line (L)" aria-label="Straight line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/></svg></button>
+          <button class="tool-btn" type="button" data-tool="rect" title="Rectangle (R). Hold Shift for a square" aria-label="Rectangle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button>
+          <button class="tool-btn" type="button" data-tool="oval" title="Oval (O). Hold Shift for a circle" aria-label="Oval"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></svg></button>
+          <button class="tool-btn" type="button" data-tool="fill" title="Fill (F)" aria-label="Fill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l8 8-7 7a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3z"/><path d="M4.5 13.5H17"/><path d="M20 15.5c1 1.5 1.5 2.3 1.5 3a1.5 1.5 0 0 1-3 0c0-.7.5-1.5 1.5-3z"/></svg></button>
+          <button class="tool-btn" type="button" data-tool="eraser" title="Eraser (E)" aria-label="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5.5 5.5-8 8H8L4.5 15z"/><path d="M9.5 9.5l5.5 5.5"/><path d="M11 18.5h9"/></svg></button>
+          <span class="tool-gap" aria-hidden="true"></span>
+          <button id="undoBtn" class="tool-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button>
+          <button id="redoBtn" class="tool-btn" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4"/><path d="M20 9H10a5 5 0 0 0 0 10h3"/></svg></button>
+          <button id="clearBtn" class="tool-btn" type="button" title="Clear" aria-label="Clear canvas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
         </div>
       </div>
 
@@ -295,6 +370,7 @@
   <script src="/js/confetti.js"></script>
   <script src="/js/cx-session.js"></script>
   <script src="/js/app.js"></script>
+  <script src="/js/dash.js"></script>
   <script src="/js/embed.js"></script>
 </body>
 </html>

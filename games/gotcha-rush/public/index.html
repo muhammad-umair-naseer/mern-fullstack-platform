@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gotcha Rush — Predict the output. Beat the room.</title>
-  <meta name="description" content="Real-time multiplayer 'what does this print?' game. Tricky JavaScript and Python snippets, combos, lifelines, Solo Rush, worldwide rankings and daily streaks.">
+  <meta name="description" content="Real-time multiplayer 'what does this print?' game. Tricky JavaScript, Python and SQL snippets, combos, lifelines, Solo Rush, worldwide rankings and daily streaks.">
   <meta name="theme-color" content="#FAF8F4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316130F'/%3E%3Cpath d='M20 20l12 12-12 12' fill='none' stroke='%23FAF8F4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M35 45h11' stroke='%23B8612E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,7 +102,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-rule"></span>Live code quiz</p>
           <h1 id="h-home" tabindex="-1" aria-label="What does this print?"><span class="line" aria-hidden="true"><span>What does this</span></span><span class="line" aria-hidden="true"><span><em>print?</em></span></span></h1>
-          <p class="sub">Read the snippet. Type the output. Beat the room.</p>
+          <p class="sub">Read the snippet. Pick the output. Beat the room.</p>
         </div>
 
         <div class="stage room-stage" id="home-stage">
@@ -114,9 +114,10 @@
         <div class="card join-card" id="play-now">
           <div class="lang-row">
             <div class="seg" id="lang-seg" role="group" aria-label="Language">
-              <button type="button" data-lang="mix" class="on">Both</button>
+              <button type="button" data-lang="mix" class="on">All</button>
               <button type="button" data-lang="js">JavaScript</button>
               <button type="button" data-lang="py">Python</button>
+              <button type="button" data-lang="sql">SQL</button>
             </div>
           </div>
 
@@ -135,11 +136,25 @@
             </button>
           </div>
 
+          <button class="friends-link daily-link" id="btn-daily" type="button">
+            <span class="friends-link-text"><b>Daily Five</b><small id="daily-note">Same five for everyone, once a day</small></span>
+            <span class="pips" id="daily-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="friends-link-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+
+          <div class="side-links">
+          <button class="friends-link" id="btn-review" type="button" hidden>
+            <span class="friends-link-art" aria-hidden="true"><i style="--c:#A5452F">↺</i></span>
+            <span class="friends-link-text"><b>The ones you missed</b><small id="review-note"></small></span>
+            <span class="friends-link-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+
           <a class="friends-link" href="/play-with-friends">
             <span class="friends-link-art" aria-hidden="true"><i style="--c:#62805A">🐛</i><i style="--c:#7D6A9A">👻</i></span>
             <span class="friends-link-text"><b>Play with friends</b><small>Private room or a code</small></span>
             <span class="friends-link-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
+          </div>
 
           <p class="guest-note" data-when="guest"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.6M8 5.1v.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Guest scores aren’t ranked.</span> <a href="/sign-in">Sign in</a></p>
         </div>
@@ -153,9 +168,9 @@
           <h1 id="h-how" class="page-title" tabindex="-1">How it works</h1>
           <p class="page-sub">Forty seconds a round. Up to five players.</p>
           <ol class="how-steps" id="how-steps">
-            <li data-step="code"><span class="step-n">1</span><span class="step-t"><b>Read the snippet</b><small>JavaScript or Python</small></span><i class="step-fill" aria-hidden="true"></i></li>
-            <li data-step="answer"><span class="step-n">2</span><span class="step-t"><b>Type what it prints</b><small>One box per line</small></span><i class="step-fill" aria-hidden="true"></i></li>
-            <li data-step="locked"><span class="step-n">3</span><span class="step-t"><b>Lock in</b><small>Sooner scores more</small></span><i class="step-fill" aria-hidden="true"></i></li>
+            <li data-step="code"><span class="step-n">1</span><span class="step-t"><b>Read the snippet</b><small>JavaScript, Python or SQL</small></span><i class="step-fill" aria-hidden="true"></i></li>
+            <li data-step="answer"><span class="step-n">2</span><span class="step-t"><b>Pick what it prints</b><small>Four options, one is right</small></span><i class="step-fill" aria-hidden="true"></i></li>
+            <li data-step="locked"><span class="step-n">3</span><span class="step-t"><b>Locked in</b><small>Sooner scores more</small></span><i class="step-fill" aria-hidden="true"></i></li>
             <li data-step="reveal"><span class="step-n">4</span><span class="step-t"><b>Watch it run</b><small>The real output, line by line</small></span><i class="step-fill" aria-hidden="true"></i></li>
           </ol>
         </div>
@@ -342,7 +357,7 @@
         <div class="node node-browser">
           <span class="node-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="6.8" r=".8" fill="currentColor"/><circle cx="9" cy="6.8" r=".8" fill="currentColor"/></svg></span>
           <b>Your browser</b>
-          <span class="node-big" id="hood-bank">83</span>
+          <span class="node-big" id="hood-bank">–</span>
           <small>snippets cached</small>
         </div>
         <div class="wire wire-live">
@@ -365,7 +380,7 @@
         <div class="node node-runner">
           <span class="node-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l3 2.5L7 15M12.5 15h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <b>Runtimes</b>
-          <span class="node-rt" id="rt-info">Node.js / CPython</span>
+          <span class="node-rt" id="rt-info">Node.js / CPython / SQLite</span>
           <small>ran every snippet</small>
         </div>
       </div>
@@ -373,7 +388,7 @@
         <li><b>Every answer was really printed.</b><span>Each snippet ran in a real runtime when the bank was built.</span></li>
         <li><b>A round is just an id.</b><span>The snippets live in your browser, so the wire carries ids and scores, not code.</span></li>
         <li><b>Fair clocks.</b><span>Matches are graded on the server against a synced clock, so ping doesn’t decide who was first.</span></li>
-        <li><b>Solo Rush runs in this tab.</b><span>The server re-scores the whole run when it ends.</span></li>
+        <li><b>Solo runs play in this tab.</b><span>The server deals each puzzle, times it and scores the whole run.</span></li>
       </ul>
     </section>
 
@@ -466,9 +481,10 @@
       <div class="host-bar" id="host-bar" hidden>
         <label class="check"><input type="checkbox" id="bots-check" checked> Bots fill seats</label>
         <div class="seg small" id="host-lang">
-          <button data-lang="mix" class="on">Both</button>
+          <button data-lang="mix" class="on">All</button>
           <button data-lang="js">JS</button>
           <button data-lang="py">Python</button>
+          <button data-lang="sql">SQL</button>
         </div>
         <label class="check">Rounds <select id="host-rounds"><option>5</option><option selected>8</option><option>10</option><option>12</option></select></label>
         <button class="btn primary" id="btn-start">Start match</button>
@@ -488,18 +504,11 @@
 
           <div class="terminal" id="terminal">
             <div class="term-head">
-              <span class="term-dots"><i></i><i></i><i></i></span>
-              <span class="term-title" id="term-title">stdout — type what it prints</span>
-              <span class="term-hint" id="term-hint"></span>
+              <span class="term-title">What does it print?</span>
+              <button class="btn ghost small" id="btn-lifeline" title="Takes away two wrong options, for half the points">🛟 Lifeline</button>
             </div>
-            <div class="term-body" id="answer-lines"></div>
-            <div class="term-actions">
-              <button class="btn ghost small" id="btn-lifeline" title="Multiple choice for half the points">🛟 Lifeline</button>
-              <span class="term-note" id="term-note">Enter moves to the next line · Ctrl+Enter locks in</span>
-              <button class="btn primary" id="btn-lock">Lock in</button>
-            </div>
-            <div class="choices" id="choices" hidden></div>
-            <div class="locked-overlay" id="locked-overlay" hidden>
+            <div class="choices" id="choices" role="group" aria-label="Pick what it prints"></div>
+            <div class="locked-overlay" id="locked-overlay" role="status" hidden>
               <svg class="stamp" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M21 33l7.5 7.5L44 25"/></svg>
               <b>Locked in</b><span id="locked-sub">Waiting for the room…</span>
             </div>
@@ -540,7 +549,7 @@
       <div class="splash" id="splash" hidden>
         <div class="splash-eyebrow" id="splash-eyebrow">MATCH STARTING</div>
         <div class="splash-big" id="splash-big">3</div>
-        <div class="splash-sub" id="splash-sub">JavaScript &amp; Python · 8 rounds</div>
+        <div class="splash-sub" id="splash-sub">All languages · 8 rounds</div>
       </div>
 
       <div class="callouts" id="callouts" aria-live="polite"></div>
@@ -610,6 +619,7 @@
     <div class="modal-card">
       <h2 id="results-title">Match results</h2>
       <div class="podium" id="podium"></div>
+      <div class="daily-result" id="daily-result" hidden></div>
 
       <div class="my-race" id="my-race" hidden>
         <div class="my-race-grid">
@@ -628,7 +638,7 @@
         <div class="unlocks" id="mr-unlocks"></div>
       </div>
 
-      <table class="results-table">
+      <table class="results-table" id="results-table">
         <thead><tr><th>#</th><th>Player</th><th class="num">Correct</th><th class="num">Combo</th><th class="num">Score</th></tr></thead>
         <tbody id="results-body"></tbody>
       </table>
@@ -636,6 +646,7 @@
         <span id="next-match">Next match starts soon</span>
         <div class="row">
           <button class="btn ghost" id="btn-results-leave">Leave</button>
+          <button class="btn" id="btn-share" type="button" hidden>Share</button>
           <button class="btn primary" id="btn-results-stay">Play again</button>
         </div>
       </div>

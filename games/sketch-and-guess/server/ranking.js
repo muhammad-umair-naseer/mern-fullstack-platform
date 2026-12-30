@@ -9,6 +9,7 @@
  * Interface:
  *   const ranking = createRanking(db)              // db = better-sqlite3 instance
  *   ranking.recordGame({ gameId, players })        // players: [{ playerId, name, avatar, score, placement }]
+ *   ranking.touchDay(playerId, name, avatar)       // solo play: daily streak only
  *   ranking.awardBadge(playerId, badge)            // e.g. 'crowd_favorite'
  *   ranking.getLeaderboard({ scope, playerId, sort, limit })
  *        scope: 'global' | 'local' (players who shared a game with playerId)
@@ -77,6 +78,24 @@ function createRanking(db) {
     badges: JSON.parse(r.badges)
   };
 
+  /** Playing anything today keeps the daily streak. */
+  function playedToday(s, today) {
+    if (s.last_play_day !== today) {
+      s.daily_streak = s.last_play_day === prevUtcDay(today) ? s.daily_streak + 1 : 1;
+      s.last_play_day = today;
+    }
+    s.best_daily_streak = Math.max(s.best_daily_streak, s.daily_streak);
+  }
+
+  /** A solo run: counts for the daily streak, never for points or wins. */
+  function touchDay(playerId, name = 'Player', avatar = 0) {
+    const id = String(playerId);
+    q.ensure.run(id, name, avatar | 0);
+    const s = q.get.get(id);
+    playedToday(s, utcDay());
+    q.save.run(s);
+  }
+
   const recordGame = db.transaction(({ gameId, players }) => {
     const today = utcDay();
     for (const p of players) {
@@ -90,11 +109,7 @@ function createRanking(db) {
       s.best_game_score = Math.max(s.best_game_score, p.score);
       s.win_streak = won ? s.win_streak + 1 : 0;
       s.best_win_streak = Math.max(s.best_win_streak, s.win_streak);
-      if (s.last_play_day !== today) {
-        s.daily_streak = s.last_play_day === prevUtcDay(today) ? s.daily_streak + 1 : 1;
-        s.last_play_day = today;
-      }
-      s.best_daily_streak = Math.max(s.best_daily_streak, s.daily_streak);
+      playedToday(s, today);
       q.save.run(s);
       q.game.run(String(gameId), id, p.score, p.placement, Date.now());
     }
@@ -131,7 +146,7 @@ function createRanking(db) {
 
   const getPlayerStats = (playerId) => freshDaily(publicRow(q.get.get(String(playerId)))) || null;
 
-  return { recordGame, awardBadge, getLeaderboard, getPlayerStats };
+  return { recordGame, touchDay, awardBadge, getLeaderboard, getPlayerStats };
 }
 
 module.exports = { createRanking, utcDay };

@@ -1,9 +1,11 @@
 // Boot + wiring: one socket, five pages (home, categories, friends, rankings,
 // profile) and two live screens (table, solo), switched by the hash router.
-import { $, $$, esc, fmt, toast } from './ui.js';
+import { $, $$, esc, fmt, reducedMotion, share, toast } from './ui.js';
 import { Net } from './net.js';
 import * as Bank from './bank.js';
 import { sfx, isMuted, setMuted } from './sfx.js';
+import { cardArt, coverArt, preload } from './art.js';
+import { grid, hits, nextIn, playedToday, shareText } from './daily.js';
 import { createTable, MODE_NAME, CULTURE_NAME } from './table.js';
 import { createSolo } from './solo.js';
 import { createRanks, regionName } from './ranks.js';
@@ -24,17 +26,23 @@ const app = { profile: null, catalogue: [], avatars: [], unlocks: {}, newMode: '
 // how many topics the next match plays: the chosen length, never above the server's maximum
 const limit = () => Math.max(1, Math.min(app.rounds, app.topicsPerMatch));
 
+// where a shared result points: the game's page on the website
+let link = location.origin;
+
 const achievement = (id) => app.catalogue.find((a) => a.id === id) || null;
 
 const table = createTable(net, {
   achievement,
   toast,
-  quick: (mode) => net.send({ type: 'quick', mode }),
+  link: () => link,
+  quick: (mode) => play(mode),
   home: () => { net.send({ type: 'leave' }); leaveLive(); },
 });
 const solo = createSolo(net, {
   achievement,
   toast,
+  me: () => app.profile,
+  link: () => link,
   home: () => leaveLive(),
   profile: (p, unlocked) => { setProfile(p); announce(unlocked); },
 });
@@ -77,6 +85,7 @@ function setProfile(p) {
   $('#st-matches').textContent = fmt(p.matches || 0);
   $('#st-wins').textContent = fmt(p.wins || 0);
   $('#st-solo').textContent = fmt(p.soloBest);
+  renderDaily();
   renderAchievements();
   renderAccount(p);
   if (!$('#profile').hidden) renderProfileForm();
@@ -103,6 +112,7 @@ $('#cx-signout').addEventListener('click', () => {
 fetch('/api/auth/config').then((r) => r.json()).then((c) => {
   const a = $('#cx-signup');
   a.href = c.signupUrl;
+  link = new URL('/games/pickparty', c.signupUrl).href;
   if (window.cxConnect.embedded) a.target = '_top';
 }).catch(() => {});
 
@@ -241,7 +251,7 @@ function renderCats() {
     const k = cats.picks.indexOf(tp.id);
     const visible = catMatches(tp, q) && (k >= 0 || cats.all || q || shown < CATS_PREVIEW);
     if (visible) shown++;
-    return `<button type="button" class="cat ${k >= 0 ? 'is-picked' : ''}" data-id="${tp.id}" aria-pressed="${k >= 0}" ${visible ? '' : 'hidden'}><i aria-hidden="true">${tp.e}</i><b>${esc(tp.t)}</b>${k >= 0 ? `<span class="cat-no">${k + 1}</span>` : ''}</button>`;
+    return `<button type="button" class="cat ${k >= 0 ? 'is-picked' : ''}" data-id="${tp.id}" aria-pressed="${k >= 0}" ${visible ? '' : 'hidden'}>${coverArt(tp.id)}<b>${esc(tp.t)}</b>${k >= 0 ? `<span class="cat-no">${k + 1}</span>` : ''}</button>`;
   }).join('');
   renderPicksBar();
   if (q && !shown) grid.innerHTML = '<p class="muted">No category matches that. Try a food, a sport, a show…</p>';
@@ -323,18 +333,69 @@ function syncMute() {
 $$('.mute-btn').forEach((b) => b.addEventListener('click', () => { setMuted(!isMuted()); syncMute(); }));
 syncMute();
 
-/* ---------- hero: the one orchestrated moment ---------- */
-(function heroFan() {
-  const cards = [
-    { e: '🌀', n: 'Teleportation', no: 1 }, { e: '🥭', n: 'Mango', no: 2 }, { e: '🫖', n: 'Karak chai', no: 3 },
-    { e: '🐉', n: 'Dragon', no: 4 }, { e: '📠', n: 'Fax machine', dud: true },
-  ];
-  const fan = $('#hero-fan');
-  fan.innerHTML = cards.map((c, i) => {
-    const k = i - 2;
-    return `<div class="fan-card deal ${c.dud ? 'is-dud' : ''}" style="--rot:${k * 7}deg;--dx:${k * 56}%;--delay:${120 + i * 90}ms">${c.no ? `<span class="pickno">#${c.no}</span>` : ''}<i>${c.e}</i><b>${c.n}</b></div>`;
+/* ---------- home: play now, the Daily read, and cards that keep being dealt ---------- */
+$('#play-now').addEventListener('click', () => play('crowd'));
+$('#daily').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const d = playedToday(app.profile);
+  if (b.dataset.act === 'share' && d) share(shareText(d, link));
+  if (b.dataset.act === 'play' && app.profile) { startLive('solo'); solo.startDaily(); }
+});
+function renderDaily() {
+  const d = playedToday(app.profile);
+  $('#daily-line').textContent = d ? `${hits(d)} of 20 read right, ${fmt(d.total)} points.` : "Five topics, the same for everyone today. Find the crowd's three loves and its dud.";
+  $('#daily-actions').innerHTML = d
+    ? `<button type="button" class="btn btn-go" data-act="share">Share</button><span class="muted">${nextIn()}</span>`
+    : '<button type="button" class="btn btn-go" data-act="play">Play today\'s five</button>';
+  $('#daily-grid').innerHTML = grid(d ? d.rows : []);
+}
+renderDaily();
+setInterval(() => { if (!$('#home').hidden) renderDaily(); }, 60000);   // the countdown, and a new day
+
+const optNo = (t, name) => { const tp = Bank.topic(t); return tp ? tp.o.findIndex((o) => o[0] === name) : -1; };
+// four picks and a dud each
+const HANDS = [
+  ['icecream', 'Chocolate', 'Mango', 'Strawberry', 'Pistachio', 'Garlic'],
+  ['wild', 'Lion', 'Panda', 'Elephant', 'Dolphin', 'Mosquito'],
+  ['street', 'Samosa', 'Tacos', 'Fries', 'Dumplings', 'Pickled herring'],
+  ['instruments', 'Guitar', 'Piano', 'Drums', 'Violin', 'Kazoo'],
+  ['holiday', 'Beach', 'Mountains', 'Island resort', 'Hot springs', 'Airport hotel'],
+  ['fruit', 'Mango', 'Watermelon', 'Cherries', 'Grapes', 'Durian'],
+];
+const fan = $('#hero-fan');
+async function deal(n) {
+  const [t, ...names] = HANDS[n % HANDS.length];
+  const cards = names.map((name) => optNo(t, name)).filter((i) => i >= 0);
+  if (cards.length < 5) return;
+  await Promise.race([Promise.all(cards.map((i) => preload(t, i, 'cover'))), new Promise((r) => setTimeout(r, 2500))]);
+  if (fan.children.length) await Promise.all([...fan.children].map((c) => c.animate({ opacity: 0, transform: 'translate3d(0, 30px, 0)' }, { duration: 220, easing: 'ease-in', fill: 'forwards' }).finished)).catch(() => {});
+  fan.innerHTML = cards.map((o, i) => {
+    const k = i - 2, dud = i === 4;
+    return `<div class="fan-card deal ${dud ? 'is-dud' : ''}" style="--rot:${k * 7}deg;--dx:${k * 56}%;--delay:${60 + i * 90}ms">${cardArt(t, o, 'cover')}${dud ? '' : `<span class="pickno">${i + 1}</span>`}</div>`;
   }).join('');
-})();
+}
+// The three cards on each mode, with what that mode does to them.
+const MODE_CARDS = {
+  crowd: [['street', 'Samosa', '3 votes'], ['icecream', 'Mango', '2 votes'], ['wild', 'Mosquito', 'dud']],
+  mind: [['wild', 'Panda', '❤️'], ['fruit', 'Cherries', '❤️'], ['icecream', 'Garlic', 'dud']],
+  auction: [['instruments', 'Guitar', '9 coins'], ['holiday', 'Beach', '12 coins'], ['fruit', 'Durian', '1 coin']],
+  solo: [['icecream', 'Chocolate', 'love'], ['wild', 'Lion', 'love'], ['street', 'Pickled herring', 'dud']],
+};
+function dealModes() {
+  for (const m of $$('#home .mode')) {
+    m.querySelector('.mode-art').innerHTML = MODE_CARDS[m.dataset.mode].map(([t, name, tag], i) => {
+      const o = optNo(t, name);
+      return o < 0 ? '' : `<span class="mode-card" style="--k:${i - 1}">${cardArt(t, o, 'cover')}<em class="${tag === 'dud' ? 'dud' : ''}">${tag}</em></span>`;
+    }).join('');
+  }
+}
+let hand = 0;
+Bank.ensure().then(() => {
+  deal(hand); dealModes(); renderDaily();
+  if (reducedMotion()) return;
+  setInterval(() => { if (!document.hidden && !$('#home').hidden && scrollY < 400) deal(++hand); }, 6500);
+}, () => {});
 
 /* ---------- socket events ---------- */
 net.on('status', (s) => {

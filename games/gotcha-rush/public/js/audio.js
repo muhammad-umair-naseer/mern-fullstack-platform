@@ -54,7 +54,6 @@ export class Sound {
     src.start(t0);
   }
 
-  key() { this.tone(2200 + Math.random() * 300, 0.02, 'square', 0.02); }
   tick() { this.tone(1200, 0.03, 'square', 0.05); }
   tickUrgent() { this.tone(1600, 0.05, 'square', 0.08); }
   lock() { this.tone(660, 0.08, 'triangle', 0.12); this.tone(990, 0.12, 'triangle', 0.12, 0.07); }

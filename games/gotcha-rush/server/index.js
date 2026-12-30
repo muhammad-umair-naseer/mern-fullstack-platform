@@ -46,6 +46,7 @@ const accounts = new Accounts(store);
 const boards = new Leaderboards(accounts);
 const manager = new RoomManager({ bank, accounts, boards });
 const rushRuns = new RushRuns(bank);
+accounts.dailyOpen = (id) => rushRuns.dailyOpen(id);
 const clients = new Map();
 
 // per-IP limits (server/config.js): sockets open, rooms asked for, guests minted
@@ -242,12 +243,12 @@ async function handleAdmin(req, res, urlPath) {
 }
 
 /**
- * Solo Rush, one round at a time. The server deals each puzzle, times it, and
+ * Solo runs (Rush, the Daily Five, missed puzzles), one round at a time. The server deals each puzzle, times it, and
  * sends its answer only once the round is closed, so no answer is public.
- *   start   {accountId, token, lang}   -> {run}
- *   next    {accountId, run}           -> {id, roundNo, roundMs} | {over: true}
- *   choices {accountId, run}           -> {choices}  (the lifeline, half points)
- *   answer  {accountId, run, lines}    -> {output, explain, tags, ms, correct, lives}
+ *   start   {accountId, token, lang, mode} -> {run, total, soFar} | {done} (today's Daily Five is already played)
+ *   next    {accountId, run}           -> {id, roundNo, roundMs, left, choices} | {over: true}
+ *   lifeline {accountId, run}          -> {choices}  (two of the four, half points)
+ *   answer  {accountId, run, lines}    -> {output, explain, tags, ms, correct, lives, last}
  */
 async function handleRushRound(req, res, urlPath) {
   let body;
@@ -255,13 +256,19 @@ async function handleRushRound(req, res, urlPath) {
   if (urlPath === '/api/rush/start') {
     const account = accounts.find(body.accountId, body.token);
     if (!account) return json(res, 401, { error: 'Unknown account. Reload the page and try again.' });
-    return json(res, 200, { run: rushRuns.start(account.id, body.lang).id });
+    accounts.migrate(account);
+    const mode = ['daily', 'review'].includes(body.mode) ? body.mode : 'rush';
+    if (mode === 'daily' && accounts.dailyToday(account)) return json(res, 200, { done: accounts.dailyToday(account) });
+    if (mode === 'review' && !account.missed.length) return json(res, 409, { error: 'No missed puzzles left to replay.' });
+    const run = rushRuns.start(account.id, { lang: body.lang, mode, missed: account.missed });
+    const { score, correct, bestCombo } = rushRuns.verify(run);
+    return json(res, 200, { run: run.id, total: rushRuns.total(run), soFar: { rounds: run.log.length, score, correct, bestCombo, marks: rushRuns.dailyOpen(account.id) || [] } });
   }
   const run = rushRuns.get(body.accountId, body.run);
   if (!run) return json(res, 409, { error: 'This run is not open on the server any more.' });
   if (urlPath === '/api/rush/next') return json(res, 200, rushRuns.next(run) || { over: true });
-  if (urlPath === '/api/rush/choices') {
-    const choices = rushRuns.choices(run);
+  if (urlPath === '/api/rush/lifeline') {
+    const choices = rushRuns.half(run);
     return choices ? json(res, 200, { choices }) : json(res, 409, { error: 'No round is open.' });
   }
   if (urlPath === '/api/rush/answer') {
@@ -315,13 +322,14 @@ async function handleApi(req, res, urlPath) {
     if (body.name || body.country || body.avatar) accounts.setIdentity(account, { name: keepName || adminSet ? null : rushName, country: adminSet ? null : sanitizeCountry(body.country), avatar: Player.AVATARS.includes(body.avatar) ? body.avatar : null });
     const run = rushRuns.settle(live);
     if (!run.rounds) return json(res, 400, { error: 'Nothing to score.', flags: run.flags });
-    const out = accounts.recordGame(account, {
-      mode: 'rush', rank: 1, rounds: run.rounds, correct: run.correct, bestCombo: run.bestCombo, score: run.score,
+    if (run.mode === 'review') accounts.noteMissed(account, run.graded);   // practice: only the list of missed puzzles changes
+    const out = run.mode === 'review' ? { points: 0, ranked: false, unlocked: [] } : accounts.recordGame(account, {
+      mode: run.mode, day: live.day, graded: run.graded, grid: run.grid, rank: 1, rounds: run.rounds, correct: run.correct, bestCombo: run.bestCombo, score: run.score,
       lifelines: run.lifelines, fastestMs: run.fastestMs, langs: run.langs, racers: 1, humans: 1, ranked: true,
     });
     manager.onGameSettled && manager.onGameSettled();
     return json(res, 200, {
-      type: 'game_result', mode: 'rush', score: run.score, rounds: run.rounds, correct: run.correct, bestCombo: run.bestCombo,
+      type: 'game_result', mode: run.mode, score: run.score, rounds: run.rounds, correct: run.correct, bestCombo: run.bestCombo,
       fastestMs: run.fastestMs, flags: run.flags, points: out.points, ranked: out.ranked, perfect: out.perfect, streak: out.streak,
       bestStreak: out.bestStreak, streakEvent: out.streakEvent, unlocked: out.unlocked, profile: accounts.profile(account), standings: boards.standings(account), series: [],
     });
@@ -534,6 +542,9 @@ function route(player, msg) {
       return;
     case 'lifeline':
       if (player.room) player.room.handleLifeline(player);
+      return;
+    case 'next':
+      if (player.room) player.room.handleNext(player);
       return;
     case 'puzzle': { // fallback for a client whose cached bank predates this puzzle
       const p = bank.byId.get(String(msg.id));

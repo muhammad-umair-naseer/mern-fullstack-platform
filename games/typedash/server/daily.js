@@ -220,7 +220,7 @@ class Daily {
           passage: { id: ch.passage.id, title: ch.passage.title, text: ch.passage.text, words: ch.passage.words },
           bonusWords: ch.bonusWords,
           plays: rec ? rec.plays : 0,
-          players: rows.length,
+          players: rec ? Object.keys(rec.entries).length : 0,   // guests too, though only signed-in players are on the board
           top: rows.slice(0, 10).map(({ id, rank, name, country, skin, value, accuracy, time }) => ({ id, rank, name, country, skin, wpm: value, accuracy, time })),
           leaderGhost: rec && rec.leaderGhost ? rec.leaderGhost : null,
           endsAt: Date.parse(`${day}T00:00:00Z`) + 86400000,
@@ -229,8 +229,10 @@ class Daily {
       };
     }
     const c = this.summaryCache;
-    const mine = meId ? c.rows.find((r) => r.id === meId) : null;
-    return { ...c.body, me: mine ? { rank: mine.rank, wpm: mine.value, accuracy: mine.accuracy, time: mine.time, of: c.rows.length } : null };
+    const rec = this.data[day];
+    const mine = meId && rec && Object.prototype.hasOwnProperty.call(rec.entries, meId) ? rec.entries[meId] : null;
+    const row = mine && c.rows.find((r) => r.id === meId);
+    return { ...c.body, me: mine ? { rank: row ? row.rank : null, wpm: mine.wpm, accuracy: mine.accuracy, time: mine.time, of: c.rows.length } : null };
   }
 }
 

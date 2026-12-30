@@ -24,6 +24,7 @@ function daysBetween(a, b) {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 }
 
+const MISSED_MAX = 100;
 const blankLang = () => ({ rounds: 0, correct: 0 });
 const blank = (id, tokenHash) => ({
   id,
@@ -46,7 +47,9 @@ const blank = (id, tokenHash) => ({
   perfects: 0,
   friendlies: 0,
   friendlyWins: 0,
-  langs: { js: blankLang(), py: blankLang() },
+  langs: { js: blankLang(), py: blankLang(), sql: blankLang() },
+  daily: null,      // the last Daily Five finished: { day, score, correct, bestCombo, fastestMs, grid }
+  missed: [],       // puzzle ids answered wrong and not yet put right, newest last
 
   streak: 0,
   bestStreak: 0,
@@ -191,6 +194,8 @@ class Accounts {
       t.n += r.n || 0; t.w += r.w || 0; t.l += r.l || 0;
       if ((r.at || 0) >= (t.at || 0)) { t.at = r.at; t.name = r.name; t.country = r.country; }
     }
+    if (guest.daily && (!into.daily || guest.daily.day > into.daily.day)) into.daily = guest.daily;
+    into.missed = [...new Set([...into.missed, ...guest.missed])].slice(-MISSED_MAX);
     delete into.rivals[guest.id];
     into.createdAt = Math.min(into.createdAt || Date.now(), guest.createdAt || Date.now());
 
@@ -261,7 +266,10 @@ class Accounts {
       acc.langs[lang].rounds += st.rounds;
       acc.langs[lang].correct += st.correct;
     }
-    if (r.mode === 'rush') {
+    this.noteMissed(acc, r.graded);
+    if (r.mode === 'daily') {
+      acc.daily = { day: r.day || d, score: r.score, correct: r.correct, bestCombo: r.bestCombo, fastestMs: r.fastestMs, grid: r.grid };
+    } else if (r.mode === 'rush') {
       acc.rushRuns += 1;
       acc.bestRush = Math.max(acc.bestRush, r.score);
     } else {
@@ -294,6 +302,21 @@ class Accounts {
     this.store.touch();
     return { points, streak: acc.streak, bestStreak: acc.bestStreak, streakEvent, unlocked, ranked: r.ranked, perfect: r.perfect };
   }
+
+  /** A wrong answer puts the puzzle on the player's list, a right one takes it off. */
+  noteMissed(acc, graded = []) {
+    for (const g of graded) {
+      acc.missed = acc.missed.filter((id) => id !== g.id);
+      if (!g.correct) acc.missed.push(g.id);
+    }
+    acc.missed = acc.missed.slice(-MISSED_MAX);
+    this.store.touch();
+  }
+
+  /** Marks of a Daily Five under way, set by the server that deals it (server/rush.js). */
+  dailyOpen() { return null; }
+
+  dailyToday(acc) { return acc.daily && acc.daily.day === dayKey() ? acc.daily : null; }
 
   recordHeadToHead(winner, loser) {
     if (!winner || !loser || winner.id === loser.id) return;
@@ -339,6 +362,9 @@ class Accounts {
       friendlies: acc.friendlies,
       friendlyWins: acc.friendlyWins,
       langs: acc.langs,
+      daily: this.dailyToday(acc),
+      dailyOpen: this.dailyOpen(acc.id),
+      missed: acc.missed.length,
       streak: acc.streak,
       bestStreak: acc.bestStreak,
       lastPlayDay: acc.lastPlayDay,

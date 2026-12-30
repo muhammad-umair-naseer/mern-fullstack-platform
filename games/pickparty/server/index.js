@@ -9,7 +9,7 @@ const { WebSocketServer } = require('ws');
 const cfg = require('./config');
 const Store = require('./store');
 const { createAssets, keepBeside } = require('./assets');
-const { Accounts, cleanName, cleanCountry, CATALOGUE, AVATARS, AVATAR_UNLOCKS } = require('./accounts');
+const { Accounts, cleanName, cleanCountry, dayKey, CATALOGUE, AVATARS, AVATAR_UNLOCKS } = require('./accounts');
 const { Boards, META } = require('./boards');
 const Ratings = require('./ratings');
 const Bank = require('./bank');
@@ -17,7 +17,7 @@ const RoomManager = require('./RoomManager');
 const Scoring = require('../shared/scoring');
 
 const ROOT = path.join(__dirname, '..');
-const topics = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'topics.json'), 'utf8'));
+const topics = require('./topics');
 
 const store = new Store(cfg.DATA_FILE);
 const accounts = new Accounts(store);
@@ -205,22 +205,29 @@ function signInWithCortexis(body, req) {
      start {token}             -> {run}
      topic {token, run, t}     -> {timer}
      pick  {token, run, f, d}  -> soloTopic result + {r, lives}
-     /api/solo {token, run}    -> settlement */
+     /api/solo {token, run}    -> settlement
+   The Daily read is a run of its own, start {token, daily: true}: the server names the five topics,
+   there are no lives, it counts once per UTC day, and starting it again picks up where it stopped. */
 const soloRuns = new Map();   // account id -> run
+const dailyRuns = new Map();  // account id -> today's Daily read, until it is finished
+const findRun = (acc, id) => [soloRuns.get(acc.id), dailyRuns.get(acc.id)].find((r) => r && r.id === id);
+const dropRun = (acc, run) => (run.topics ? dailyRuns : soloRuns).delete(acc.id);
+const newRun = (now) => ({ id: crypto.randomBytes(18).toString('base64url'), rankOf: bank.rankOf(bank.version), log: [], lives: Scoring.RULES.SOLO_LIVES, combo: 0, cur: null, touched: now });
 const SOLO_IDLE_MS = 30 * 60 * 1000;
 const SOLO_LATE_MS = 2500;    // network time: a pick sent as the browser's clock ran out still counts
 
 function closeTopic(run, f, d) {
   const c = run.cur;
   run.cur = null;
-  const rank = bank.rankOf(run.v)(c.t);
+  const rank = run.rankOf(c.t);
   const took = Date.now() - c.at;
   const late = took > c.timer + SOLO_LATE_MS;
   const e = { t: c.t, f: late ? [-1, -1, -1] : f, d: late ? -1 : d, ms: Math.max(400, Math.min(took, c.timer)) };
   const res = Scoring.soloTopic(rank, e.f, e.d, e.ms, c.timer, run.combo);
   run.combo = res.combo;
-  if (!res.survive) run.lives--;
+  if (!res.survive && !run.topics) run.lives--;
   run.log.push(e);
+  if (run.topics) { run.total += res.points; run.rows.push({ t: c.t, h: [...res.detail, res.dud].map((x) => (x.hit ? 1 : 0)) }); }
   return { ...res, r: rank, lives: run.lives };
 }
 
@@ -232,18 +239,27 @@ async function soloStep(req, res, step) {
   const now = Date.now();
   if (step === 'start') {
     for (const [id, r] of soloRuns) if (now - r.touched > SOLO_IDLE_MS) soloRuns.delete(id);
-    const run = { id: crypto.randomBytes(18).toString('base64url'), v: bank.version, log: [], lives: Scoring.RULES.SOLO_LIVES, combo: 0, cur: null, touched: now };
+    if (body.daily) {
+      const day = dayKey(now, 0);
+      for (const [id, r] of dailyRuns) if (r.day < day && now - r.touched > SOLO_IDLE_MS) dailyRuns.delete(id);
+      if (acc.daily && acc.daily.day === day) return json(res, 409, { error: 'You have played today\'s Daily read.', profile: accounts.public(acc) });
+      let run = dailyRuns.get(acc.id);
+      if (!run || run.day !== day) dailyRuns.set(acc.id, run = { ...newRun(now), day, topics: bank.daily(day), rows: [], total: 0 });
+      if (run.cur) closeTopic(run, [-1, -1, -1], -1);   // left with a topic open: that one is a miss
+      return json(res, 200, { run: run.id, topics: run.topics, rows: run.rows, total: run.total, combo: run.combo });
+    }
+    const run = newRun(now);
     soloRuns.set(acc.id, run);   // starting again drops this account's previous run
     return json(res, 200, { run: run.id });
   }
-  const run = soloRuns.get(acc.id);
-  if (!run || run.id !== body.run) return json(res, 409, { error: 'This run is not open on the server any more.' });
-  const rankOf = bank.rankOf(run.v);
-  if (!rankOf) { soloRuns.delete(acc.id); return json(res, 409, { error: 'The topic list was updated during your run. Your next run will count.' }); }
+  const run = findRun(acc, body.run);
+  if (!run) return json(res, 409, { error: 'This run is not open on the server any more.' });
+  const { rankOf } = run;
   run.touched = now;
   if (step === 'topic') {
     if (run.cur) closeTopic(run, [-1, -1, -1], -1);   // an open topic left unanswered is a miss
     if (run.lives <= 0 || run.log.length >= Scoring.RULES.SOLO_MAX_TOPICS) return json(res, 409, { error: 'This run is over.' });
+    if (run.topics && body.t !== run.topics[run.log.length]) return json(res, 409, { error: 'That is not the next topic of today\'s Daily read.' });
     if (typeof body.t !== 'string' || !rankOf(body.t) || run.log.some((e) => e.t === body.t)) return json(res, 400, { error: 'Unknown or repeated topic.' });
     run.cur = { t: body.t, at: now, timer: Scoring.soloTimer(run.log.length) };
     return json(res, 200, { timer: run.cur.timer });
@@ -266,15 +282,22 @@ async function settleSolo(req, res) {
   try { body = await readBody(req, 4000); } catch { return json(res, 400, { error: 'Bad request body.' }); }
   const acc = accounts.byToken(body.token);
   if (!acc) return json(res, 401, { error: 'Unknown player. Reload the page.' });
-  const run = soloRuns.get(acc.id);
-  if (!run || run.id !== body.run) return json(res, 409, { error: 'This run is not open on the server any more.' });
-  soloRuns.delete(acc.id);
-  const rankOf = bank.rankOf(run.v);
-  if (!rankOf) return json(res, 409, { error: 'The topic list was updated during your run. Your next run will count.' });
+  const run = findRun(acc, body.run);
+  if (!run) return json(res, 409, { error: 'This run is not open on the server any more.' });
+  const daily = !!run.topics;
+  if (daily && run.log.length < run.topics.length) return json(res, 409, { error: 'Today\'s Daily read is not finished yet.' });
+  dropRun(acc, run);
   if (run.cur) closeTopic(run, [-1, -1, -1], -1);
-  const result = Scoring.soloRun(run.log, rankOf);
+  const result = Scoring.soloRun(run.log, run.rankOf, daily ? Infinity : undefined);
   if (result.error) return json(res, 400, { error: 'Nothing to score.' });
   const now = Date.now();
+  if (daily) {   // the server timed every topic and it counts once a day, so the pace check below has nothing to add
+    if (acc.daily && acc.daily.day === run.day) return json(res, 409, { error: 'You have played today\'s Daily read.' });
+    const r = accounts.settleSolo(acc, result, cfg.SOLO_POINTS_PER_DAY, now, run);
+    boards.cache.delete('daily|all|GLOBAL');
+    const { you, total: readers } = boards.board('daily', 'all', 'GLOBAL', acc.id);
+    return json(res, 200, { total: result.total, points: r.points, capped: r.capped, unlocked: r.unlocked, place: you && you.rank, readers, profile: accounts.public(acc) });
+  }
   const played = run.log.reduce((a, e) => a + e.ms, 0);
   if (acc.lastSoloAt && now - acc.lastSoloAt < played - 3000) return json(res, 429, { error: 'Runs are arriving faster than they can be played.' });
   acc.lastSoloAt = now;

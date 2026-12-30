@@ -42,7 +42,6 @@ const S = {
   hadSession: false,
   unreadChat: 0,
   emotesRendered: false,
-  answerInputs: [],
   answered: false,
   lockedAt: null,
   lastTick: -1,
@@ -79,7 +78,7 @@ const el = {
   timer: $('#timer'), timerArc: $('#timer-arc'), timerText: $('#timer-text'),
   hostBar: $('#host-bar'), botsCheck: $('#bots-check'), hostLang: $('#host-lang'), hostRounds: $('#host-rounds'),
   codeCard: $('#code-card'), codeLang: $('#code-lang'), codeTitle: $('#code-title'), codeDiff: $('#code-diff'), codeEl: $('#code code'), codeFoot: $('#code-foot'),
-  terminal: $('#terminal'), termTitle: $('#term-title'), termHint: $('#term-hint'), answerLines: $('#answer-lines'), btnLifeline: $('#btn-lifeline'), btnLock: $('#btn-lock'), termNote: $('#term-note'),
+  terminal: $('#terminal'), btnLifeline: $('#btn-lifeline'),
   choices: $('#choices'), lockedOverlay: $('#locked-overlay'), lockedSub: $('#locked-sub'),
   reveal: $('#reveal'), revealCmd: $('#reveal-cmd'), revealStatus: $('#reveal-status'), revealOut: $('#reveal-out'), revealVerdict: $('#reveal-verdict'),
   explain: $('#explain'), explainTags: $('#explain-tags'), explainText: $('#explain-text'), btnLab: $('#btn-lab'), btnNext: $('#btn-next'),
@@ -88,14 +87,22 @@ const el = {
   players: $('#players'), emoteBar: $('#emote-bar'), splash: $('#splash'), splashEyebrow: $('#splash-eyebrow'), splashBig: $('#splash-big'), splashSub: $('#splash-sub'), callouts: $('#callouts'),
   chat: $('#chat'), chatToggle: $('#chat-toggle'), chatLog: $('#chat-log'), chatInput: $('#chat-input'), connBanner: $('#conn-banner'),
   // results
-  results: $('#results'), resultsTitle: $('#results-title'), podium: $('#podium'), resultsBody: $('#results-body'), nextMatch: $('#next-match'),
+  results: $('#results'), resultsTitle: $('#results-title'), podium: $('#podium'), resultsBody: $('#results-body'), resultsTable: $('#results-table'), nextMatch: $('#next-match'),
   myRace: $('#my-race'), mrScore: $('#mr-score'), mrCorrect: $('#mr-correct'), mrCombo: $('#mr-combo'), mrFast: $('#mr-fast'),
   mrXp: $('#mr-xp'), mrLevel: $('#mr-level'), mrXpFill: $('#mr-xp-fill'), mrXpText: $('#mr-xp-text'), mrRanks: $('#mr-ranks'), mrSeries: $('#mr-series'), mrUnlocks: $('#mr-unlocks'),
   btnResultsStay: $('#btn-results-stay'),
   levelup: $('#levelup'), levelupNum: $('#levelup-num'), levelupTitle: $('#levelup-title'), levelupAvatars: $('#levelup-avatars'),
 };
 
-const LANG_NAME = { mix: 'JavaScript & Python', js: 'JavaScript', py: 'Python' };
+const LANG_NAME = { mix: 'All languages', js: 'JavaScript', py: 'Python', sql: 'SQL' };
+const LANG_CMD = { js: '$ node main.js', py: '$ python3 main.py', sql: '$ sqlite3 < main.sql' };
+// the runs one person plays alone; a match has mode 'match'
+const SOLO = {
+  rush: { name: 'Solo Rush', eyebrow: 'SOLO RUSH', over: 'Run over' },
+  daily: { name: 'Daily Five', eyebrow: 'DAILY FIVE', over: 'Done for today' },
+  review: { name: 'Missed', eyebrow: 'ONCE MORE', over: 'All replayed' },
+};
+const MARK = { yes: '🟩', no: '🟥' };
 
 /* ----------------------------------------------------------------- pages */
 
@@ -223,11 +230,12 @@ function renderProfile() {
   el.stWins.textContent = st.wins || 0;
   el.stRush.textContent = (st.bestRush || 0).toLocaleString();
   el.stCombo.textContent = st.bestCombo || 0;
-  el.langMastery.innerHTML = ['js', 'py'].map((l) => {
+  el.langMastery.innerHTML = ['js', 'py', 'sql'].map((l) => {
     const s = (st.langs && st.langs[l]) || { rounds: 0, correct: 0 };
     const pct = s.rounds ? Math.round((s.correct / s.rounds) * 100) : 0;
-    return `<div class="mastery ${l}"><b><span><i class="lang-dot ${l}"></i>${l === 'js' ? 'JavaScript' : 'Python'}</span><span>${s.correct}/${s.rounds}</span></b><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    return `<div class="mastery ${l}"><b><span><i class="lang-dot ${l}"></i>${LANG_NAME[l]}</span><span>${s.correct}/${s.rounds}</span></b><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   }).join('');
+  renderDaily();
   renderStreak();
   renderRankChips();
   renderRivals();
@@ -235,6 +243,18 @@ function renderProfile() {
   renderAchievements();
   renderLevelRoad();
 }
+
+/** The Daily Five and Missed cards on the home page. */
+function renderDaily() {
+  const d = account.stats.daily && account.stats.daily.day === today() ? account.stats.daily : null;
+  const open = d ? null : account.stats.dailyOpen;   // started and left
+  $('#daily-pips').innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${d ? d.grid[i].mark : (open && open[i]) || ''}"></i>`).join('');
+  $('#daily-note').textContent = d ? `${d.correct} of 5 · ${d.score.toLocaleString()} points` : open ? `Continue, ${open.length} of 5 done` : 'Same five for everyone, once a day';
+  const n = account.stats.missed || 0;
+  $('#btn-review').hidden = !n;
+  $('#review-note').textContent = `${plural(n, 'puzzle')} to get right`;
+}
+const today = () => new Date(clock.now()).toISOString().slice(0, 10);
 
 function renderLevelRoad() {
   const me = avatarFor(account.avatar);
@@ -387,7 +407,7 @@ cxAuth.ready.then((conf) => {
 si.submit.addEventListener('click', async () => {
   si.error.hidden = true;
   si.submit.disabled = true;
-  const room = S.room && S.room.mode !== 'rush' ? S.room.code : null;
+  const room = S.room && !SOLO[S.room.mode] ? S.room.code : null;
   const invite = el.code.value.length >= 4 ? el.code.value : null;
   if (room) net.send({ type: 'hold' });   // an empty lobby would close behind us
   const page = backTo === '/sign-in' ? '/' : backTo;
@@ -425,6 +445,9 @@ function whenConnected(action) {
 
 $('#btn-quick').addEventListener('click', () => whenConnected(() => net.send({ type: 'quick', lang: S.lang })));
 $('#btn-rush').addEventListener('click', () => startRush(S.lang));
+$('#btn-daily').addEventListener('click', () => startRush('mix', 'daily'));
+$('#btn-review').addEventListener('click', () => startRush('mix', 'review'));
+$('#btn-share').addEventListener('click', shareDaily);
 $('#btn-create').addEventListener('click', () => whenConnected(() => net.send({ type: 'create', lang: S.lang })));
 $('#btn-join').addEventListener('click', () => {
   const code = el.code.value.trim().toUpperCase();
@@ -435,18 +458,24 @@ $('#btn-start').addEventListener('click', () => net.send({ type: 'start', bots: 
 $('#btn-leave').addEventListener('click', leaveRoom);
 $('#btn-results-leave').addEventListener('click', leaveRoom);
 el.btnResultsStay.addEventListener('click', () => {
-  if (S.room && S.room.mode === 'rush') { const lang = S.room.lang; el.results.hidden = true; startRush(lang); return; }
+  if (S.room && SOLO[S.room.mode]) {
+    const { lang, mode } = S.room;
+    el.results.hidden = true;
+    if (mode === 'rush' || (mode === 'review' && account.stats.missed)) startRush(lang, mode); else leaveRoom();
+    return;
+  }
   el.results.hidden = true;
 });
 
 /**
- * Solo Rush runs in this tab. The engine emits server-shaped messages into the
+ * Solo runs (Rush, the Daily Five, missed puzzles) play in this tab. The engine emits server-shaped messages into the
  * same handlers a live match uses; the server deals each puzzle over HTTP and
  * scores the run from its own log when it ends.
  */
-async function startRush(lang) {
+async function startRush(lang, mode = 'rush') {
   sound.ensure();
-  if (!account.id) { whenConnected(() => startRush(lang)); return; }   // need an account to save the run to
+  if (mode === 'daily' && account.stats.daily && account.stats.daily.day === today()) { showDaily(account.stats.daily); return; }
+  if (!account.id) { whenConnected(() => startRush(lang, mode)); return; }   // need an account to save the run to
   identify();
   try { await bank.load(S.config.bankVersion); } catch (_) { toast('Could not load the puzzle bank. Check your connection.', 'error'); return; }
   if (S.rush) S.rush.stop();
@@ -454,16 +483,16 @@ async function startRush(lang) {
   S.room = null;
   syncSiteTyping();
   S.rush = new RushEngine({
-    bank, lang, now: () => clock.now(), credentials: account.credentials,
+    bank, lang, mode, onDone: showDaily, now: () => clock.now(), credentials: account.credentials,
     identity: { name: el.name.value.trim() || 'Guest', country: el.country.value || 'UN', avatar: account.avatar },
     me: { id: S.myId || 'me', name: el.name.value.trim() || 'Guest', country: el.country.value || 'UN', avatar: account.avatar },
     emit: (msg) => {
       if (msg.type === 'room') onRoom(msg);
       else if (msg.type === 'reveal') onReveal(msg);
       else if (msg.type === 'locked') { const p = S.room && S.room.players.find((x) => x.id === msg.id); if (p) { p.locked = true; p.lockedT = msg.t; renderPlayers(S.room); } }
-      else if (msg.type === 'lifeline') showChoices(msg.choices);
+      else if (msg.type === 'lifeline') keepChoices(msg.choices);
       else if (msg.type === 'game_result') onGameResult(msg);
-      else if (msg.type === 'error') { toast(msg.message, 'error', 5000); }
+      else if (msg.type === 'error') { toast(msg.message, 'error', 5000); if (S.rush && S.rush.state === 'stopped') goHome(); }
     },
   });
 }
@@ -478,7 +507,7 @@ el.chatToggle.addEventListener('click', () => {
   el.chat.hidden = !el.chat.hidden;
   if (!el.chat.hidden) { S.unreadChat = 0; el.chatToggle.classList.remove('unread'); el.chatInput.focus(); }
 });
-$('#chat-close').addEventListener('click', () => { el.chat.hidden = true; focusAnswer(); });
+$('#chat-close').addEventListener('click', () => { el.chat.hidden = true; });
 $('#chat-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const text = el.chatInput.value.trim();
@@ -498,14 +527,18 @@ function renderEmoteBar(list) {
 }
 
 function leaveRoom() {
-  if (S.rush) { S.rush.stop(); S.rush = null; } else net.send({ type: 'leave' });
+  if (!S.rush) net.send({ type: 'leave' });
   goHome();
 }
 
 function goHome() {
   clearRevealTimers();
   el.chatToggle.hidden = false;
-  if (S.rush) { S.rush.stop(); S.rush = null; }
+  if (S.rush) {
+    if (S.rush.mode === 'daily' && S.rush.roundNo) account.stats.dailyOpen = S.rush.marks;   // the server keeps the place
+    S.rush.stop();
+    S.rush = null;
+  }
   S.room = null;
   syncSiteTyping();
   S.puzzle = null;
@@ -559,7 +592,7 @@ net.on('welcome', (m) => {
   boards.setMeta(m.boards);
   renderAchievements();
   const rt = Object.entries(S.langs).map(([k, v]) => `${v.runtime}${k === 'js' ? '' : ''}`).join(' / ');
-  el.rtInfo.textContent = rt || 'Node.js / CPython';
+  el.rtInfo.textContent = rt || 'Node.js / CPython / SQLite';
   el.bankInfo.textContent = `${S.config.puzzles || 0} verified puzzles`;
   el.hoodBank.textContent = S.config.puzzles || 0;
   el.hoodOnline.textContent = m.online;
@@ -569,7 +602,7 @@ net.on('welcome', (m) => {
 });
 net.on('puzzle', (m) => { // fallback delivery for a puzzle missing from the cached bank
   bank.byId.set(m.puzzle.id, m.puzzle);
-  if (S.room && S.room.puzzleId === m.puzzle.id) { showPuzzle(m.puzzle); if (S.room.state === 'round') setupAnswer(m.puzzle.lines); }
+  if (S.room && S.room.puzzleId === m.puzzle.id) showPuzzle(m.puzzle);
 });
 net.on('account', (m) => {
   account.onAccount(m);
@@ -601,7 +634,7 @@ net.on('player_left', (m) => { if (S.room && S.room.state !== 'finished') toast(
 net.on('room', (m) => { if (!S.rush) onRoom(m); });
 net.on('locked', (m) => { const p = S.room && S.room.players.find((x) => x.id === m.id); if (p) { p.locked = true; p.lockedT = m.t; renderPlayers(S.room); if (m.id !== S.myId) sound.tick(); } });
 net.on('lifeline_used', (m) => { const p = S.room && S.room.players.find((x) => x.id === m.id); if (p) { p.lifeline = true; renderPlayers(S.room); } });
-net.on('lifeline', (m) => showChoices(m.choices));
+net.on('lifeline', (m) => keepChoices(m.choices));
 net.on('clock', (m) => { if (S.room) S.room.roundEndsAt = m.roundEndsAt; });
 net.on('reveal', onReveal);
 net.on('game_result', onGameResult);
@@ -646,14 +679,12 @@ function enterState(m, prev) {
     el.terminal.hidden = false;
     setTerminalDisabled(true);
     el.codeCard.classList.add('idle', 'waiting');
-    el.codeCard.classList.remove('py');
-    el.codeLang.textContent = LANG_NAME[m.lang].replace(' & ', ' + ');
+    el.codeLang.textContent = LANG_NAME[m.lang];
     el.codeLang.className = 'lang-badge';
     el.codeTitle.textContent = m.isPrivate ? 'Waiting for the host to start' : 'Waiting for players…';
     el.codeDiff.innerHTML = '';
     el.codeFoot.innerHTML = '';
     el.codeEl.textContent = m.isPrivate ? 'Share the room code. The host picks the language and round count.' : 'The first snippet appears when the match starts.';
-    el.answerLines.innerHTML = '';
     el.hostBar.hidden = !(m.isPrivate && m.mode === 'match' && m.hostId === S.myId);
     if (!el.hostBar.hidden) { S.hostLang = m.lang; renderLangSeg(el.hostLang, S.hostLang); }
     S.lastStandingIds = '';
@@ -663,8 +694,8 @@ function enterState(m, prev) {
     el.terminal.hidden = false;
     setTerminalDisabled(true);
     el.splash.hidden = false;
-    el.splashEyebrow.textContent = m.mode === 'rush' ? 'SOLO RUSH' : m.gameNo > 1 ? 'NEXT MATCH' : 'MATCH STARTING';
-    el.splashSub.textContent = m.mode === 'rush' ? `${LANG_NAME[m.lang]} · ${m.lives} lives · timers shrink every round` : `${LANG_NAME[m.lang]} · ${m.totalRounds} rounds`;
+    el.splashEyebrow.textContent = SOLO[m.mode] ? SOLO[m.mode].eyebrow : m.gameNo > 1 ? 'NEXT MATCH' : 'MATCH STARTING';
+    el.splashSub.textContent = m.mode === 'rush' ? `${LANG_NAME[m.lang]} · ${m.lives} lives · timers shrink every round` : m.mode === 'daily' ? 'Five puzzles · each one harder' : m.mode === 'review' ? 'The ones you missed · no points at stake' : `${LANG_NAME[m.lang]} · ${m.totalRounds} rounds`;
     S.lastSplash = null;
     sound.start();
   } else if (st === 'round') {
@@ -677,7 +708,7 @@ function enterState(m, prev) {
     resolvePuzzle(m).then((p) => {
       if (!S.room || S.room.puzzleId !== m.puzzleId) return;
       if (p) showPuzzle(p);
-      setupAnswer(m.lines || (p ? p.lines : 1));
+      setupChoices(m.choices || []);
     });
     if (prev && prev.state !== 'round') sound.go();
   } else if (st === 'reveal') {
@@ -700,13 +731,13 @@ async function resolvePuzzle(m) {
 
 function refreshHead(m) {
   el.roomCode.textContent = m.code;
-  el.roomType.textContent = m.mode === 'rush' ? 'Solo Rush' : m.isPrivate ? (m.ranked ? 'Private' : 'Friendly') : 'Ranked';
-  el.roomType.className = `badge ${m.mode === 'rush' ? 'rush' : m.isPrivate ? 'private' : 'public'}`;
+  el.roomType.textContent = SOLO[m.mode] ? SOLO[m.mode].name : m.isPrivate ? (m.ranked ? 'Private' : 'Friendly') : 'Ranked';
+  el.roomType.className = `badge ${SOLO[m.mode] ? 'rush' : m.isPrivate ? 'private' : 'public'}`;
   el.roomType.title = m.ranked ? 'Ranked — points count towards the world boards' : 'Friendly — no ranked points, but streak and head-to-head still count';
-  el.seats.textContent = m.mode === 'rush' ? '' : `${m.players.length}/${m.maxPlayers}`;
-  el.roomCode.hidden = m.mode === 'rush';
-  el.emoteBar.hidden = m.mode === 'rush';
-  el.chatToggle.hidden = m.mode === 'rush';
+  el.seats.textContent = SOLO[m.mode] ? (m.mode === 'review' ? '' : `${m.players[0].score.toLocaleString()} pts`) : `${m.players.length}/${m.maxPlayers}`;
+  el.arena.dataset.state = m.state;   // phones drop what a round does not need
+  el.arena.dataset.solo = SOLO[m.mode] ? '1' : '';
+  el.roomCode.hidden = el.emoteBar.hidden = el.chatToggle.hidden = !!SOLO[m.mode];
   renderSeries(m);
   const rushLives = m.mode === 'rush';
   el.lives.hidden = !rushLives;
@@ -717,9 +748,9 @@ function refreshHead(m) {
     el.lives.innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < lives ? '' : 'lost'}">${ICON.heart}</i>`).join('');
   }
   if (m.state === 'round' || m.state === 'reveal') {
-    el.roundPill.textContent = m.mode === 'rush' ? `Round ${m.roundNo}` : `Round ${m.roundNo} of ${m.totalRounds}`;
+    el.roundPill.textContent = !m.totalRounds ? `Round ${m.roundNo}` : `Round ${m.roundNo} of ${m.totalRounds}`;
   } else if (m.state === 'finished') {
-    el.roundPill.textContent = m.mode === 'rush' ? 'Run over' : 'Match over';
+    el.roundPill.textContent = SOLO[m.mode] ? SOLO[m.mode].over : 'Match over';
   } else if (m.state === 'starting') {
     el.roundPill.textContent = 'Starting…';
   }
@@ -742,119 +773,63 @@ function showPuzzle(p) {
   el.codeCard.classList.remove('idle', 'waiting');
   el.codeLang.textContent = p.langName;
   el.codeLang.className = `lang-badge ${p.lang}`;
-  el.codeTitle.textContent = p.title;
+  el.codeTitle.textContent = `main.${p.lang}`;   // the title and tags are hints: they wait for the reveal
   el.codeDiff.dataset.d = p.difficulty;
   el.codeDiff.innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${i < p.difficulty ? 'on' : ''}"></i>`).join('');
   el.codeDiff.title = `Difficulty ${p.difficulty}/5`;
-  el.codeFoot.innerHTML = (p.tags || []).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('');
+  el.codeFoot.innerHTML = '';
   const lines = highlightLines(p.code, p.lang);
   el.codeEl.innerHTML = lines.map((html, i) => `<div class="ln" style="animation-delay:${Math.min(i * 60, 1200)}ms"><i>${i + 1}</i><span>${html}</span></div>`).join('');
-  el.revealCmd.textContent = p.lang === 'js' ? '$ node main.js' : '$ python3 main.py';
+  el.revealCmd.textContent = LANG_CMD[p.lang];
 }
 
 /* --------------------------------------------------------------- answer */
 
+// A tap this soon after the options appear was meant for the last screen
+// (and the server ends a solo run on an answer no person could give).
+const MIN_READ_MS = 800;
+
 function setTerminalDisabled(off) {
   el.terminal.classList.toggle('disabled', off);
   el.terminal.classList.toggle('active', !off);
-  el.btnLock.disabled = off;
   el.btnLifeline.disabled = off;
-  if (off) { el.lockedOverlay.hidden = true; el.choices.hidden = true; el.choices.innerHTML = ''; }
+  if (off) { el.lockedOverlay.hidden = true; el.choices.innerHTML = ''; }
 }
 
-function setupAnswer(n) {
+/** The round's four options. One tap, or A to D (or 1 to 4), locks one in. */
+function setupChoices(choices) {
   S.answered = false;
   S.lockedAt = null;
-  S.answerInputs = [];
-  el.lockedOverlay.hidden = true;
-  el.choices.hidden = true;
-  el.choices.innerHTML = '';
-  el.btnLifeline.disabled = false;
-  el.btnLifeline.textContent = '🛟 Lifeline';
-  el.termTitle.textContent = `stdout — ${plural(n, 'line')} of output`;
-  el.termHint.textContent = 'whitespace ignored · case matters';
-  el.answerLines.innerHTML = '';
-  for (let i = 0; i < n; i++) {
-    const row = document.createElement('div');
-    row.className = 'term-line';
-    row.innerHTML = `<span class="prompt">${i + 1}</span><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${i === 0 ? 'what does line 1 print?' : `line ${i + 1}`}" aria-label="Output line ${i + 1}">`;
-    const input = row.querySelector('input');
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        if (e.ctrlKey || e.metaKey || i === n - 1) lockIn();
-        else S.answerInputs[i + 1].focus();
-      } else if (e.key === 'ArrowDown' && i < n - 1) { e.preventDefault(); S.answerInputs[i + 1].focus(); }
-      else if (e.key === 'ArrowUp' && i > 0) { e.preventDefault(); S.answerInputs[i - 1].focus(); }
-    });
-    input.addEventListener('input', () => sound.key());
-    el.answerLines.appendChild(row);
-    S.answerInputs.push(input);
-  }
+  S.choices = choices;
+  el.terminal.classList.remove('locked');
   setTerminalDisabled(false);
-  requestAnimationFrame(() => S.answerInputs[0] && S.answerInputs[0].focus({ preventScroll: true }));
+  el.lockedOverlay.hidden = true;
+  const used = choices.length === 2;   // a round picked up again after its lifeline
+  el.btnLifeline.textContent = used ? '🛟 Used · ½ points' : '🛟 Lifeline';
+  if (used) el.btnLifeline.disabled = true;
+  el.choices.innerHTML = choices.map((c, i) => `<button class="choice" type="button" data-i="${i}" style="--i:${i}"><span class="k">${'ABCD'[i]}</span><span class="out">${escapeHtml(c)}</span></button>`).join('');
 }
+el.choices.addEventListener('click', (e) => { const b = e.target.closest('.choice'); if (b) lockIn(Number(b.dataset.i)); });
 
-function focusAnswer() {
-  if (S.room && S.room.state === 'round' && !S.answered) {
-    const empty = S.answerInputs.find((i) => !i.value) || S.answerInputs[0];
-    if (empty) empty.focus({ preventScroll: true });
-  }
-}
+const choiceAt = (i) => el.choices.querySelector(`.choice[data-i="${i}"]`);
 
-/*
- * Inside the website's frame (js/site-keys.js). A click on the site around
- * the game takes the keyboard away from this document; the site then
- * forwards the keys into the answer line being typed, and hands the focus
- * back so the next key lands there directly.
- */
-let lastAnswerInput = null;
-document.addEventListener('focusin', (e) => {
-  if ((S.answerInputs || []).includes(e.target)) lastAnswerInput = e.target;
-});
-const answerTarget = () => {
-  const inputs = S.answerInputs || [];
-  return inputs.includes(lastAnswerInput) ? lastAnswerInput : inputs.find((i) => !i.value) || inputs[0];
-};
-const takingAnswers = () => !!S.room && S.room.state === 'round' && !S.answered;
-function syncSiteTyping() {
-  tellSiteTyping(takingAnswers());
-}
-onSiteKey((key) => {
-  if (!takingAnswers()) return;
-  const input = answerTarget();
-  if (!input || input.disabled) return;
-  input.focus({ preventScroll: true });
-  if (key === 'Enter') {
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
-    return;
-  }
-  input.value = key === 'Backspace' ? input.value.slice(0, -1) : input.value + key;
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-});
-window.addEventListener('focus', () => {
-  if (!takingAnswers()) return;
-  const input = answerTarget();
-  if (input) input.focus({ preventScroll: true });
-});
-
-function lockIn(lines) {
-  if (S.answered || !S.room || S.room.state !== 'round') return;
-  const answer = lines || S.answerInputs.map((i) => i.value);
-  if (!lines && answer.every((l) => !l.trim())) { toast('Type at least one line first (or use the lifeline)', 'warn', 2000); return; }
+function lockIn(i) {
+  const b = choiceAt(i);
+  if (S.answered || !S.room || S.room.state !== 'round' || !b || b.disabled) return;
+  if (clock.now() - S.room.roundStartAt < MIN_READ_MS) return;
   S.answered = true;
   syncSiteTyping();
   S.lockedAt = clock.now();
-  send({ type: 'answer', lines: answer });
-  S.answerInputs.forEach((i) => { i.disabled = true; });
-  el.choices.hidden = true;
+  send({ type: 'answer', lines: S.choices[i].split('\n') });
+  b.classList.add('picked');
+  el.terminal.classList.add('locked');
+  el.choices.querySelectorAll('.choice').forEach((x) => { x.disabled = true; });
   el.lockedOverlay.hidden = false;
   el.lockedSub.textContent = 'Waiting for the room…';
-  el.btnLock.disabled = true;
   el.btnLifeline.disabled = true;
   sound.lock();
 }
-el.btnLock.addEventListener('click', () => lockIn());
+
 el.btnLifeline.addEventListener('click', () => {
   if (S.answered) return;
   send({ type: 'lifeline' });
@@ -863,24 +838,34 @@ el.btnLifeline.addEventListener('click', () => {
   sound.lifeline();
 });
 
-function showChoices(choices) {
+/** The lifeline leaves these two; the others fall away. */
+function keepChoices(kept) {
   if (S.answered) return;
-  el.choices.hidden = false;
-  el.choices.innerHTML = choices.map((c, i) => `<button class="choice" data-i="${i}" style="animation-delay:${i * 70}ms"><span class="k">${String.fromCharCode(65 + i)}</span>${escapeHtml(c)}</button>`).join('');
-  el.choices.querySelectorAll('.choice').forEach((b) => b.addEventListener('click', () => lockIn(choices[Number(b.dataset.i)].split('\n'))));
-  el.termHint.textContent = 'pick one — this round pays half';
-  // on phones the choices land below the fold, so bring them up
-  if (window.matchMedia('(max-width: 960px)').matches) {
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    requestAnimationFrame(() => el.choices.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' }));
-  }
+  S.choices.forEach((c, i) => { if (!kept.includes(c)) { choiceAt(i).disabled = true; choiceAt(i).classList.add('gone'); } });
 }
+
+const takingAnswers = () => !!S.room && S.room.state === 'round' && !S.answered;
+function pickByKey(key) {
+  if (!takingAnswers() || key.length !== 1) return;
+  const i = 'abcd1234'.indexOf(key.toLowerCase());
+  if (i >= 0) lockIn(i % 4);
+}
+
+/*
+ * Inside the website's frame (js/site-keys.js). A click on the site around
+ * the game takes the keyboard away from this document; the site then
+ * forwards the keys pressed there.
+ */
+function syncSiteTyping() {
+  tellSiteTyping(takingAnswers());
+}
+onSiteKey(pickByKey);
 
 document.addEventListener('keydown', (e) => {
   if (!S.room || document.activeElement === el.chatInput) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (S.room.state === 'round' && !S.answered && e.key.length === 1 && !S.answerInputs.includes(document.activeElement)) focusAnswer();
-  if (S.room.state === 'reveal' && S.room.mode === 'rush' && (e.key === 'Enter' || e.key === ' ') && !el.btnNext.hidden) { e.preventDefault(); el.btnNext.click(); }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  pickByKey(e.key);
+  if (S.room.state === 'reveal' && (e.key === 'Enter' || e.key === ' ') && !el.btnNext.hidden) { e.preventDefault(); el.btnNext.click(); }
 });
 
 /* --------------------------------------------------------------- players */
@@ -1002,6 +987,7 @@ function onReveal(rv) {
   el.terminal.hidden = true;
   el.reveal.hidden = false;
   el.revealStatus.textContent = 'running…';
+  if (S.puzzle) el.codeTitle.textContent = S.puzzle.title;
   el.revealStatus.className = 'reveal-status';
   el.revealOut.innerHTML = '<span class="reveal-cursor"></span>';
   el.revealVerdict.className = 'reveal-verdict';
@@ -1017,16 +1003,16 @@ function onReveal(rv) {
   const mine = rv.results.find((r) => r.id === S.myId);
   const myAns = mine ? mine.answer : [];
   const lines = rv.output;
-  const isRush = S.room.mode === 'rush';
+  const isRush = !!SOLO[S.room.mode];
 
   // 1. print the real output line by line, judged against my answer
   lines.forEach((line, i) => {
     later(() => {
       const ok = mine ? mine.lines[i] : false;
-      const typed = myAns[i];
+      const said = myAns[i];
       const cls = !mine || !mine.answered ? 'none' : ok ? 'ok' : 'bad';
       const mark = cls === 'ok' ? '✓' : cls === 'bad' ? '✗' : '·';
-      const mineHtml = cls === 'bad' ? `<span class="mine">${typed === undefined || typed === '' ? '(blank)' : escapeHtml(typed)}</span>` : cls === 'none' ? '<span class="mine">no answer</span>' : '';
+      const mineHtml = cls === 'bad' ? `<span class="mine">${said === undefined || said === '' ? '(blank)' : escapeHtml(said)}</span>` : cls === 'none' ? '<span class="mine">no answer</span>' : '';
       const cursor = el.revealOut.querySelector('.reveal-cursor');
       if (cursor) cursor.remove();
       el.revealOut.insertAdjacentHTML('beforeend', `<div class="out-line ${cls}"><span class="mark">${mark}</span><span class="real">${escapeHtml(line)}</span>${mineHtml}</div>`);
@@ -1034,7 +1020,7 @@ function onReveal(rv) {
       sound.print();
     }, 650 + i * 420);
   });
-  // extra lines I typed beyond the real output
+  // extra lines my option had beyond the real output
   if (mine && myAns.length > lines.length) {
     later(() => {
       myAns.slice(lines.length).forEach((l) => el.revealOut.insertAdjacentHTML('beforeend', `<div class="out-line extra"><span class="mark">✗</span><span class="real">${escapeHtml(l)}</span><span class="mine">extra line</span></div>`));
@@ -1062,15 +1048,12 @@ function onReveal(rv) {
       if (mine.bonus.first && !isRush) { later(() => { callout('FIRST!', 'first'); sound.first(); }, mine.combo >= 2 ? 1000 : 500); }
       if (mine.combo >= 3) confetti.burst(40 + mine.combo * 10);
     } else {
-      const partial = mine.answered && mine.lines.some(Boolean);
-      el.revealVerdict.className = `reveal-verdict ${partial ? 'partial' : 'bad'}`;
-      el.revealVerdict.innerHTML = mine.answered
-        ? `${partial ? 'Close.' : 'Nope.'} <small>${partial ? `${mine.lines.filter(Boolean).length}/${lines.length} lines · +${mine.points}` : 'combo reset'}</small>`
-        : 'Time\'s up. <small>no answer locked in</small>';
+      el.revealVerdict.className = 'reveal-verdict bad';
+      el.revealVerdict.innerHTML = mine.answered ? 'Nope. <small>combo reset</small>' : 'Time\'s up. <small>no answer locked in</small>';
       sound.wrong();
       document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
-      playerFx(S.myId, `<div class="pl-pop bad">${partial ? `+${mine.points}` : 'miss'}</div>`);
-      if (isRush) { later(() => { callout('LIFE LOST', 'life', 1400); sound.lifeLost(); refreshHead(S.room); }, 400); }
+      playerFx(S.myId, '<div class="pl-pop bad">miss</div>');
+      if (S.room.mode === 'rush') { later(() => { callout('LIFE LOST', 'life', 1400); sound.lifeLost(); refreshHead(S.room); }, 400); }
     }
   }, tVerdict);
 
@@ -1079,7 +1062,8 @@ function onReveal(rv) {
     el.explainTags.innerHTML = (rv.tags || []).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('');
     el.explainText.textContent = rv.explain;
     el.explain.hidden = false;
-    el.btnNext.hidden = !isRush;
+    el.btnNext.hidden = false;
+    el.btnNext.disabled = false;
     el.btnNext.textContent = rv.last ? 'See results' : 'Next round';
     renderRoundResults(rv);
     if (S.room) renderPlayers(S.room);
@@ -1097,7 +1081,11 @@ function renderRoundResults(rv) {
   }).join('');
 }
 
-el.btnNext.addEventListener('click', () => { send({ type: 'next' }); el.btnNext.disabled = true; setTimeout(() => { el.btnNext.disabled = false; }, 600); });
+el.btnNext.addEventListener('click', () => {
+  send({ type: 'next' });
+  el.btnNext.disabled = true;
+  if (S.room && S.room.players.filter((p) => !p.isBot).length > 1) el.btnNext.textContent = 'Waiting for the others';
+});
 
 // Lab: edit the snippet and re-run it on the server's sandboxed runner
 el.btnLab.addEventListener('click', () => {
@@ -1127,8 +1115,8 @@ el.btnLabRun.addEventListener('click', async () => {
 function showResults(m) {
   const results = m.results || [];
   const mine = results.find((r) => r.id === S.myId);
-  const isRush = m.mode === 'rush';
-  el.resultsTitle.innerHTML = isRush ? `Run over · <em>${mine ? mine.score.toLocaleString() : 0} points</em>` : mine && mine.rank === 1 ? 'You <em>won</em> the match' : mine ? `You placed <em>${medal(mine.rank)}</em>` : 'Match <em>results</em>';
+  const isRush = !!SOLO[m.mode];
+  el.resultsTitle.innerHTML = isRush ? `${SOLO[m.mode].over} · <em>${m.mode === 'review' ? `${mine.correct} of ${mine.rounds}` : `${mine.score.toLocaleString()} points`}</em>` : mine && mine.rank === 1 ? 'You <em>won</em> the match' : mine ? `You placed <em>${medal(mine.rank)}</em>` : 'Match <em>results</em>';
   const top = isRush ? [] : [results[1], results[0], results[2]];
   el.podium.hidden = isRush;
   el.podium.innerHTML = top.map((r, i) => {
@@ -1150,10 +1138,41 @@ function showResults(m) {
     el.mrUnlocks.innerHTML = '';
     el.mrRanks.innerHTML = '';
   }
-  el.btnResultsStay.textContent = isRush ? 'Run again' : m.isPrivate ? 'Stay in room' : 'Stay & play again';
+  const daily = m.mode === 'daily';
+  $('#daily-result').hidden = $('#btn-share').hidden = !daily;
+  el.resultsTable.hidden = isRush;
+  $('.xp-gain').hidden = m.mode === 'review' || !!m.replayed;
+  $('#btn-results-leave').hidden = daily;
+  if (daily) paintDailyGrid(m.replayed);
+  el.btnResultsStay.textContent = daily ? 'Done' : m.mode === 'review' ? 'Continue' : isRush ? 'Run again' : m.isPrivate ? 'Stay in room' : 'Stay & play again';
   el.results.hidden = false;
   if (mine && mine.rank === 1 && !isRush) { confetti.burst(160); sound.win(); } else sound.finish();
   if (S.pendingResult) onGameResult(S.pendingResult);
+}
+
+/** The five puzzles as tiles: which language, which title, right or wrong. Empty until the server has settled the run. */
+function paintDailyGrid(d) {
+  $('#daily-result').innerHTML = (d ? d.grid : []).map((g, i) => `<div class="dr ${g.mark}" style="--i:${i}"><span class="lang-badge ${g.lang}">${LANG_NAME[g.lang]}</span><b>${escapeHtml(g.title)}</b><i aria-label="${{ yes: 'right', part: 'partly right', no: 'wrong' }[g.mark]}">${{ yes: '✓', part: '½', no: '✗' }[g.mark]}</i></div>`).join('');
+}
+
+/** Today's five are already played: show how they went. */
+function showDaily(d) {
+  goHome();
+  const me = { id: S.myId, name: el.name.value.trim() || 'Guest', country: el.country.value || 'UN', avatar: account.avatar, rank: 1, rounds: 5, ...d };
+  S.room = { mode: 'daily', state: 'finished', players: [], results: [me], replayed: d, resultsUntil: 0 };
+  showResults(S.room);
+}
+
+async function shareDaily() {
+  const d = account.stats.daily;
+  if (!d) return;
+  const day = new Date(`${d.day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const site = $('[data-site]').href.replace(/\/$/, '');
+  const text = `Gotcha Rush Daily Five, ${day}\n${d.grid.map((g) => MARK[g.mark]).join('')}\n${d.score.toLocaleString()} points\n${site}/games/gotcha-rush`;
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });
+    else { await navigator.clipboard.writeText(text); toast('Copied. Paste it anywhere.', 'success'); }
+  } catch (err) { if (err.name !== 'AbortError') toast(text, 'info', 8000); }
 }
 
 function onGameResult(msg) {
@@ -1163,6 +1182,7 @@ function onGameResult(msg) {
   boards.setMyId(account.id);
   renderProfile();
   boards.request();
+  if (msg.mode === 'daily') paintDailyGrid(account.stats.daily);
   const lvl = account.level;
   el.mrXp.textContent = out.ranked ? `+${out.points.toLocaleString()} points` : 'Friendly — no ranked points';
   el.mrXp.classList.toggle('unranked', !out.ranked);
@@ -1220,6 +1240,12 @@ function onChat(m) {
 
 /* ------------------------------------------------------------ render loop */
 
+/** "Next five in 4h 12m": they change at midnight UTC. */
+function nextFive(now) {
+  const mins = Math.ceil((86400000 - (now % 86400000)) / 60000);
+  return `Next five in ${mins >= 60 ? `${Math.floor(mins / 60)}h ` : ''}${mins % 60}m`;
+}
+
 const ARC = 119.4;
 function frame() {
   const now = clock.now();
@@ -1254,12 +1280,12 @@ function frame() {
       const total = S.reveal ? Math.max(1, m.revealUntil - S.reveal.serverTime) : 1;
       el.nextFill.style.width = `${Math.round((1 - left / total) * 100)}%`;
       const last = S.reveal && S.reveal.last;
-      el.nextText.textContent = m.mode === 'rush' ? (last ? `Results in ${Math.ceil(left / 1000)}s — or press Next` : `Next round in ${Math.ceil(left / 1000)}s — or press Next`) : `${last ? 'Results' : `Round ${m.roundNo + 1}`} in ${Math.ceil(left / 1000)}s`;
+      el.nextText.textContent = SOLO[m.mode] ? (last ? `Results in ${Math.ceil(left / 1000)}s — or press Next` : `Next round in ${Math.ceil(left / 1000)}s — or press Next`) : `${last ? 'Results' : `Round ${m.roundNo + 1}`} in ${Math.ceil(left / 1000)}s`;
       el.timer.classList.add('idle');
       el.timerText.textContent = '–';
     } else if (m.state === 'finished') {
       const secs = Math.max(0, Math.ceil((m.resultsUntil - now) / 1000));
-      el.nextMatch.textContent = m.mode === 'rush' ? 'Run again whenever you like' : m.isPrivate ? 'Back to the lobby soon' : `Next match starts in ${secs}s`;
+      el.nextMatch.textContent = m.mode === 'daily' ? nextFive(now) : m.mode === 'review' ? (account.stats.missed ? `${plural(account.stats.missed, 'puzzle')} still to get right` : 'Nothing left to replay') : m.mode === 'rush' ? 'Run again whenever you like' : m.isPrivate ? 'Back to the lobby soon' : `Next match starts in ${secs}s`;
     }
   }
   const intense = m && m.state === 'round' && !S.answered ? 1.4 : m && m.state === 'reveal' ? 0.8 : 0.35;

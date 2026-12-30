@@ -26,6 +26,7 @@ const ROOT = path.resolve(__dirname, '..', 'puzzles');
 const LANG_META = {
   js: { name: 'JavaScript', comment: '//', ext: '.js', runtime: 'Node.js' },
   py: { name: 'Python', comment: '#', ext: '.py', runtime: 'CPython 3' },
+  sql: { name: 'SQL', comment: '--', ext: '.sql', runtime: 'SQLite' },
 };
 
 function parseFile(lang, file) {
@@ -99,7 +100,7 @@ class Bank {
 
   /** Public view (no output / explanation until the reveal). */
   static publicView(p) {
-    return { id: p.id, lang: p.lang, langName: LANG_META[p.lang].name, runtime: LANG_META[p.lang].runtime, title: p.title, difficulty: p.difficulty, tags: p.tags, code: p.code, lines: p.output.length };
+    return { id: p.id, lang: p.lang, langName: LANG_META[p.lang].name, runtime: LANG_META[p.lang].runtime, title: p.title, difficulty: p.difficulty, tags: p.tags, code: p.code };
   }
 
   /** The whole bank as the client caches it: everything except answers and explanations. */
@@ -126,7 +127,26 @@ class Bank {
     return fresh[Math.floor(Math.random() * fresh.length)];
   }
 
-  /** Multiple-choice options for the lifeline: the answer plus up to 3 distractors, shuffled. */
+  /**
+   * Five puzzles for a UTC day ("2026-12-31"), the same for everyone, each at
+   * least as hard as the one before and no language more than twice. Every
+   * slot has its own puzzles and walks through them in a fixed shuffle, so
+   * nothing comes back until its slot has used them all.
+   */
+  daily(day) {
+    const n = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000);
+    const langs = Object.keys(LANG_META);
+    return [0, 1, 2, 3, 4].map((slot) => {
+      const mine = this.puzzles
+        .filter((p) => p.lang === langs[(slot + n) % langs.length])
+        .sort((a, b) => a.difficulty - b.difficulty || (sha(a.id) < sha(b.id) ? -1 : 1))
+        // difficulty 1, 2, 3 for the first slots; every other 3 and 4 moves up one slot
+        .filter((p, i) => (p.difficulty < 3 ? p.difficulty - 1 : p.difficulty === 5 ? 4 : p.difficulty - 1 + (i % 2)) === slot);
+      return mine[Math.floor(n / langs.length) % mine.length];
+    });
+  }
+
+  /** The round's options: the answer plus 3 distractors, shuffled. */
   choices(p) {
     const opts = [p.output.join('\n')];
     for (const d of p.distractors) {
@@ -139,6 +159,14 @@ class Bank {
       [opts[i], opts[j]] = [opts[j], opts[i]];
     }
     return opts;
+  }
+
+  /** The lifeline: the answer and one wrong option, in the order they were shown. */
+  half(p, choices) {
+    const answer = p.output.join('\n');
+    const wrong = choices.filter((c) => c !== answer);
+    const keep = wrong[Math.floor(Math.random() * wrong.length)];
+    return choices.filter((c) => c === answer || c === keep);
   }
 }
 

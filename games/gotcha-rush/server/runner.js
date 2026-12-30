@@ -13,7 +13,7 @@ const cfg = require('./config');
  * snippet through a runner and freezes the result in bank.json. The same
  * abstraction powers the optional "Lab" (edit-and-rerun after a reveal).
  *
- *   local   spawn `node` / `python3` with a wall-clock limit. Fine for the
+ *   local   spawn `node` / `python3` / `sqlite3` with a wall-clock limit. Fine for the
  *           verify step on your own machine; not a sandbox.
  *   docker  one throwaway container per run: no network, memory/CPU/pid caps,
  *           read-only root, non-root user. The safe default for a live Lab.
@@ -21,9 +21,12 @@ const cfg = require('./config');
  *
  * All drivers resolve to { ok, stdout, stderr, code, timedOut, ms }.
  */
+// each result row on one line, its columns separated by a space, NULL written out
+const SQLITE = 'sqlite3 -batch -bail -separator " " -nullvalue NULL :memory: < "$1"';
 const LANGS = {
   js: { ext: 'js', local: ['node', '--stack-size=984'], image: 'node:20-alpine', cmd: ['node'], judge0: 63 },
   py: { ext: 'py', local: ['python3', '-I'], image: 'python:3.12-alpine', cmd: ['python3', '-I'], judge0: 71 },
+  sql: { ext: 'sql', local: ['sh', '-c', SQLITE, 'sh'], image: 'keinos/sqlite3:latest', cmd: ['sh', '-c', SQLITE, 'sh'], judge0: 82 },
 };
 
 function spawnCapture(bin, args, { timeoutMs, cwd }) {

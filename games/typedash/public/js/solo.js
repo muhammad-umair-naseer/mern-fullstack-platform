@@ -270,8 +270,9 @@ export class Solo {
     run.state = 'racing';
     run.startAt = Date.now();
     this.emit(this.roomState('racing'));
-    // the only thing the server needs while a practice run is in progress
-    this.net.send({ type: 'solo_start', passageId: run.passage.id, mode: run.mode });
+    // the only thing the server needs while a practice run is in progress; a
+    // drill of your slow keys is made up here and never leaves this browser
+    if (run.mode !== 'drill') this.net.send({ type: 'solo_start', passageId: run.passage.id, mode: run.mode });
   }
 
   /** What a server room would have broadcast for this transition. */
@@ -399,7 +400,7 @@ export class Solo {
       results.sort((a, b) => a.rank - b.rank);
     }
     this.emit(this.roomState('finished', { results }));
-    this.submit();
+    if (r.mode !== 'drill') this.submit();
   }
 
   /** The one message a practice run sends to the server. */
@@ -456,6 +457,7 @@ export class Solo {
   title() {
     const r = this.run;
     if (!r || !r.result) return 'Your go';
+    if (r.mode === 'drill') return 'Drill done';
     if (r.mode === 'daily') return `⚡ Today's paragraph${r.dailyNumber ? ` · #${r.dailyNumber}` : ''}`;
     if (r.ghost) return r.myFinish.rank === 1 ? '👻 You were faster!' : '👻 They were faster';
     if (r.pacerCps && r.myFinish.rank === 1) return '🏎️ You beat the robot!';
@@ -473,9 +475,15 @@ export class Solo {
     $('sr-wpm').textContent = r.result.wpm;
     $('sr-acc').textContent = `${r.result.accuracy}%`;
     $('sr-time').textContent = fmtTime(r.result.time);
-    $('sr-best').textContent = best ? `${best} words a min` : '—';
+    $('sr-best').textContent = best || '—';
 
     const lines = [];
+    if (r.mode === 'drill') {
+      for (const { l, was, now } of r.drill || []) lines.push(`<span class="sr-line ${now < was ? 'win' : 'dim'}"><b>${l.toUpperCase()}</b> ${was} → ${now} ms</span>`);
+      $('sr-lines').innerHTML = lines.join('');
+      $('sr-passage').textContent = '';
+      return;
+    }
     const d = this.serverMsg && this.serverMsg.daily;
     if (r.mode === 'daily' && d) {
       if (d.counted) {

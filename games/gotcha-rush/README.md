@@ -2,7 +2,7 @@
 
 **What does this print?** A real-time multiplayer game built on the one thing every
 developer secretly enjoys: language gotchas. A room of five sees the same tricky
-JavaScript or Python snippet, everyone types what they think it prints, the clock
+JavaScript, Python or SQL snippet, everyone picks what they think it prints, the clock
 runs, then the real output prints line by line against your answer — followed by
 *why*. Combos, lifelines, a Solo Rush mode, worldwide rankings, daily streaks.
 
@@ -24,18 +24,23 @@ questions. Gotcha Rush is built around tension and payoff instead:
 - **Live opponents.** Avatars show who's still thinking and who has locked in; the
   standings reorder in real time. Empty seats are filled by bots that read for a
   plausible amount of time and get harder puzzles wrong more often.
-- **Typed output, not multiple choice.** You get one box per output line and a clock.
-  Whitespace is forgiven, case is not. The **lifeline** turns a round into four
-  options — for half the points.
+- **Four options, one tap.** Every round shows the real output next to three believable
+  mistakes, the same four for everyone in the room. A tap, or A to D on the keyboard,
+  locks it in. The **lifeline** takes away two wrong ones — for half the points.
 - **The reveal is the show.** `$ node main.js` runs, each line prints against what you
-  typed (✓ / ✗ / *extra line*), the verdict lands, the explanation slides in, the
+  picked (✓ / ✗ / *extra line*), the verdict lands, the explanation slides in, the
   room's answers are listed. Callouts for FIRST!, COMBO ×4, LIFE LOST.
 - **Score you can feel.** Base by difficulty, a speed bonus for locking in early, a
   first-in-the-room bonus, a combo multiplier for consecutive correct rounds.
 - **Solo Rush.** Three lives, endless rounds, timers that shrink, difficulty that
   ramps. Your best run goes on the Rush board.
+- **Daily Five.** The same five puzzles for everyone, once per UTC day, each harder than
+  the last, with a result to share and a board of its own. Leave halfway and it goes on
+  where you stopped.
+- **The ones you missed.** A puzzle answered wrong in any mode goes on your list; get it
+  right in a replay and it comes off. No points, just the ones worth another look.
 - **Progression that persists.** Ranked points → levels → titles ("Type Coercer",
-  "Language Lawyer") and unlockable avatars. 25 achievements. Daily streaks that
+  "Language Lawyer") and unlockable avatars. 27 achievements. Daily streaks that
   multiply every point. Rivals with a permanent head-to-head record.
 
 ### Scoring, per round (server-side)
@@ -46,7 +51,6 @@ questions. Gotcha Rush is built around tension and payoff instead:
 | Speed | up to +50% of base, proportional to time left when you locked in |
 | First correct | +60 |
 | Combo | ×(1 + 0.15 × streak), capped at ×1.75 |
-| Partial | 40% of base × fraction of lines correct (combo resets) |
 | Lifeline | whole round × 0.5 |
 | Rush | wrong or no answer costs a life; three lives per run |
 
@@ -58,7 +62,7 @@ All of these live in `shared/scoring.js`, which both the server and the browser 
 
 ## The puzzle bank is executed, not hand-typed
 
-Every puzzle lives as a real source file under `puzzles/js/` or `puzzles/py/` with
+Every puzzle lives as a real source file under `puzzles/js/`, `puzzles/py/` or `puzzles/sql/` with
 its metadata in leading comments:
 
 ```js
@@ -74,10 +78,11 @@ console.log("1" - 1);
 
 `npm run verify` runs each snippet through a runner and freezes the actual stdout
 into `puzzles/bank.json`, together with a hash of the source. The server refuses
-nothing silently: a puzzle that fails to run, prints nothing, has a distractor equal
-to the real answer, or lacks an explanation is rejected, and a stale bank is flagged
-at boot (`npm run verify:check` fails CI). 83 puzzles ship, 41 JavaScript and 42
-Python, verified on Node 22 and CPython 3.12.
+nothing silently: a puzzle that fails to run, prints nothing, does not have three
+distractors that differ from the answer and from each other, or lacks an explanation is rejected, and a stale bank is flagged
+at boot (`npm run verify:check` fails CI). 213 puzzles ship: 92 JavaScript, 91
+Python and 30 SQL (run in SQLite, columns separated by a space, NULL written out).
+The title and tags of a puzzle are hints, so players see them only at the reveal.
 
 Adding a puzzle is: write the file, run `npm run verify`, commit both.
 
@@ -85,7 +90,7 @@ Adding a puzzle is: write the file, run `npm run verify`, commit both.
 
 | `RUNNER` | What it does | Use for |
 | --- | --- | --- |
-| `local` | spawns `node` / `python3 -I` with a wall-clock limit | verifying the bank on your machine |
+| `local` | spawns `node` / `python3 -I` / `sqlite3` with a wall-clock limit | verifying the bank on your machine |
 | `docker` | one throwaway container per run: `--network none`, memory/CPU/pid caps, read-only root, non-root user, tmpfs | the live Lab in production |
 | `judge0` | POSTs to a self-hosted Judge0 CE instance (kernel-level `isolate` sandbox) | the live Lab at scale |
 
@@ -103,10 +108,10 @@ be trusted with.
 
 | Concern | Runs on | Notes |
 | --- | --- | --- |
-| Puzzle bank (code, titles, tags, line counts) | **client** | `GET /api/bank` once, gzipped + ETag, mirrored in localStorage. A match round carries only a puzzle id on the wire (~23 KB bank vs a few hundred bytes per round). |
+| Puzzle bank (code, titles, tags, line counts) | **client** | `GET /api/bank` once, gzipped + ETag, mirrored in localStorage. A match round carries only a puzzle id on the wire (~13 KB gzipped bank vs a few hundred bytes per round). |
 | Syntax highlighting, code reveal animation, timers, sounds, confetti, standings animation | **client** | pure DOM/CSS/WebAudio, nothing streamed |
-| **Solo Rush** — clock, grading for the reveal, scoring display, reveal choreography | **client** | `public/js/rush.js`. No room or socket on the server. Per round: `POST /api/rush/next` deals a puzzle id, `POST /api/rush/answer` closes the round and only then returns its answer. |
-| Rush dealing and verification | server, one small record per run | `server/rush.js`: picks each puzzle (difficulty ramp, no repeats), times it on the server clock, keeps the answer log, and at `POST /api/rush` re-grades that log with the shared rules (`shared/scoring.js`) and timing/repeat checks. A run settles once. |
+| **Solo runs** (Rush, Daily Five, missed puzzles) — clock, grading for the reveal, scoring display, reveal choreography | **client** | `public/js/rush.js`. No room or socket on the server. Per round: `POST /api/rush/next` deals a puzzle id, `POST /api/rush/answer` closes the round and only then returns its answer. |
+| Rush dealing and verification | server, one small record per run | `server/rush.js`: picks each puzzle (difficulty ramp, no repeats), times it on the server clock, keeps the answer log, shares one code path for all three solo modes, and at `POST /api/rush` re-grades that log with the shared rules (`shared/scoring.js`) and timing/repeat checks. A run settles once. |
 | Multiplayer rounds: grading, scoring, bots, clocks | server | the only stateful part — needed so nobody can grade their own ranked answers |
 | Ranking boards | server | computed per (category, window, scope) on demand, cached 10 s, pushed at most every 10 s; `/api/board` is HTTP-cacheable so a CDN can absorb it |
 | Static assets, bank | server → memory | read once, gzipped once, served with strong ETags → 304s and CDN-friendly |
@@ -134,7 +139,7 @@ server/
   Room.js          waiting → starting → (round → reveal)×N → finished; grading, scoring, bots
   RoomManager.js   matchmaking (public / private / rush), room lifecycle, tick loop
   Player.js Bot.js player model; bots with skill, tempo, and distractor-based mistakes
-  puzzles.js       bank loader, metadata parser, output normalisation, lifeline choices
+  puzzles.js       bank loader, metadata parser, output normalisation, the four options
   verify.js        CLI: execute every puzzle, freeze bank.json, fail on problems
   runner.js        local / docker / judge0 execution drivers
   accounts.js      sign-up-free identity, ranked points, streaks, stats, achievements, rivals
@@ -165,7 +170,7 @@ test/
 `create {lang, rounds}` · `join {code}` · `leave` · `start {bots, lang, rounds}` ·
 `answer {lines[]}` · `lifeline` · `puzzle {id}` · `chat {text}` · `emote {e}` · `board {category, window, scope}` · `ping {t}`
 
-**HTTP:** `GET /api/bank` · `POST /api/rush/start {accountId, token, lang}` · `POST /api/rush/next|choices|answer {accountId, run, lines?}` · `POST /api/rush {accountId, token, run}` ·
+**HTTP:** `GET /api/bank` · `POST /api/rush/start {accountId, token, lang}` · `POST /api/rush/next|lifeline|answer {accountId, run, lines?}` · `POST /api/rush {accountId, token, run}` ·
 `GET /api/board?…` · `GET /api/stats` · `POST /api/run` (Lab)
 
 **Server → client:** `welcome {id, serverTime, achievements, boards, avatars, langs, config}` ·
@@ -204,7 +209,7 @@ resyncs from a single payload; `reveal` is also embedded in it while a reveal is
 | `DATA_FILE` | `data/gotcharush.json` | account/ranking persistence |
 | `ROUNDS` | 8 | rounds per public match |
 | `ROUND_MS` | 40000 | time to lock in |
-| `REVEAL_MS` | 11000 | output + explanation before the next round |
+| `REVEAL_MS` | 11000 | output + explanation before the next round; ends early once every person has pressed Next |
 | `LOBBY_WAIT_MS` | 12000 | public lobby wait before bots fill and the match starts |
 | `STATIC_MAX_AGE` / `BANK_MAX_AGE` | 3600 | cache lifetimes for assets and the bank (ETags handle revalidation) |
 | `RUNNER` | `local` | `local` / `docker` / `judge0` / `off` |

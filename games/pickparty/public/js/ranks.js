@@ -1,7 +1,7 @@
 // Home-screen ranking boards: category tabs, time window, region.
 import { $, esc, flag, fmt } from './ui.js';
 
-const UNIT = { points: 'pts', wins: 'wins', crowd: 'votes', mind: 'loves', solo: 'pts', streak: 'days' };
+const UNIT = { points: 'pts', wins: 'wins', crowd: 'votes', mind: 'loves', solo: 'pts', daily: 'pts', streak: 'days' };
 
 export function createRanks(net) {
   const el = { tabs: $('#rank-tabs'), win: $('#rank-window'), scope: $('#rank-scope'), list: $('#rank-list'), you: $('#rank-you') };
@@ -39,7 +39,7 @@ export function createRanks(net) {
     const unit = UNIT[b.category] || '';
     el.list.innerHTML = b.entries.length
       ? b.entries.map((e) => `<li class="${e.you ? 'you' : ''}"><span class="rk">${e.rank}</span><span class="av">${e.avatar}</span><span class="nm">${esc(e.name)}<small>${flag(e.country)}</small></span><span class="v">${fmt(e.v)} <small class="muted">${unit}</small></span></li>`).join('')
-      : '<li class="rank-empty">Nobody here yet. Finish a match to claim the top spot.</li>';
+      : `<li class="rank-empty">Nobody here yet. ${b.category === 'daily' ? "Play today's Daily read" : 'Finish a match'} to claim the top spot.</li>`;
     el.you.textContent = b.you ? `You're #${b.you.rank} of ${fmt(b.total)} with ${fmt(b.you.v)} ${unit}.` : b.entries.length ? "You're not on this board yet." : '';
   }
 

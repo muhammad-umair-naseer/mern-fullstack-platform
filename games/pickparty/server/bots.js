@@ -21,9 +21,10 @@ function softPick(items, score, temp) {
 function gauss() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
 
 const Bots = {
-  identity(taken) {
-    const name = pick(NAMES.filter((n) => !taken.includes(n))) || 'Bot' + Math.floor(Math.random() * 99);
-    return { name, avatar: pick(AVATARS), country: pick(COUNTRIES) };
+  // a name and a face nobody at the table has yet
+  identity(seats) {
+    const name = pick(NAMES.filter((n) => !seats.some((s) => s.name === n))) || 'Bot' + Math.floor(Math.random() * 99);
+    return { name, avatar: pick(AVATARS.filter((a) => !seats.some((s) => s.avatar === a))) || pick(AVATARS), country: pick(COUNTRIES) };
   },
   delay(min, max) { return min + Math.random() * (max - min); },
   // top pick (or worst, for the dud round)

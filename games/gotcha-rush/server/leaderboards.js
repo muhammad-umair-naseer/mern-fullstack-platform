@@ -6,12 +6,13 @@ const { dayKey, weekKey } = require('./accounts');
  * Ranking boards: (category, window, scope) triples computed on demand from
  * the account table, cached briefly, always returning the caller's own row.
  *
- *   category  points | rush | accuracy | solved | combo | wins | streak
+ *   category  points | daily | rush | accuracy | solved | combo | wins | streak
  *   window    all | today | week   (points and wins only)
  *   scope     global | <2-letter country>
  */
 const CATEGORIES = {
   points: { label: 'Points', windows: ['all', 'today', 'week'], value: (a, w) => (w === 'all' ? a.points : w === 'today' ? a.day.points : a.week.points), format: 'points' },
+  daily: { label: 'Daily Five', windows: ['all'], value: (a) => (a.daily && a.daily.day === dayKey() ? a.daily.score : 0), format: 'score', note: 'today, UTC' },
   rush: { label: 'Rush', windows: ['all'], value: (a) => a.bestRush, format: 'score' },
   accuracy: { label: 'Accuracy', windows: ['all'], value: (a) => (a.rounds >= 20 ? Math.round((a.correct / a.rounds) * 1000) / 10 : 0), tiebreak: (a) => a.correct, format: 'percent', note: 'min 20 rounds' },
   solved: { label: 'Solved', windows: ['all'], value: (a) => a.correct, format: 'count' },

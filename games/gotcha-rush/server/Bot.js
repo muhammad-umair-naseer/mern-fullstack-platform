@@ -26,7 +26,7 @@ class Bot extends Player {
   /** Decide what this bot will do for the round. */
   planRound(puzzle, roundStartAt, roundMs) {
     const d = puzzle.difficulty;
-    const think = (4000 + d * 3500 + Math.random() * 9000) * this.tempo;
+    const think = (2500 + d * 1200 + Math.random() * 5000) * this.tempo;   // reading four options, not typing
     const at = roundStartAt + Math.min(roundMs - 1500, Math.max(2500, think));
     const pCorrect = Math.max(0.05, Math.min(0.95, this.skill * (1.2 - d * 0.16)));
     const correct = Math.random() < pCorrect;
@@ -41,6 +41,11 @@ class Bot extends Player {
     // bots sometimes skip a hard one entirely
     const skip = !correct && d >= 4 && Math.random() < 0.3;
     this.plan = { at, answer, skip };
+  }
+
+  /** The people are done: answer within the closing window instead of being cut off by it. */
+  hurry(now, windowMs) {
+    if (this.plan && !this.locked) this.plan.at = Math.min(this.plan.at, now + windowMs * (0.15 + Math.random() * 0.6));
   }
 
   /** Called every tick; returns true when the bot locks in now. */

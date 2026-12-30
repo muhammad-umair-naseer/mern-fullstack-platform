@@ -26,7 +26,7 @@ function player(i) {
         const delay = 1500 + Math.random() * Math.min(12000, m.roundMs - 3000);
         setTimeout(() => {
           if (!room || room.state !== 'round' || room.roundNo !== m.roundNo) return;
-          const guess = Math.random() < 0.3 ? ['guess'] : Array.from({ length: m.lines }, () => String(Math.floor(Math.random() * 100)));
+          const guess = m.choices[Math.floor(Math.random() * 4)].split('\n');
           ws.send(JSON.stringify({ type: 'answer', lines: guess }));
         }, delay);
       }

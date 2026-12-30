@@ -1136,7 +1136,7 @@ body.touch:has(#focus-overlay:not([hidden])) .countdown { align-content: end; pa
 .finish-banner span { display: block; margin-top: 6px; color: var(--ink-3); font: 400 0.8rem var(--mono); }
 .finish-banner .bonus { color: var(--copper); }
 
-.callouts { position: absolute; left: 0; right: 0; top: -18px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.callouts { position: absolute; left: 0; right: 0; top: calc(100% - 14px);   /* under the words, never over them */ z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .callout {
   padding: 8px 18px; border-radius: 999px; font-weight: 600; font-size: 0.98rem; letter-spacing: -0.005em;
   background: var(--ink); color: var(--ivory); box-shadow: 0 10px 24px rgba(22, 19, 15, 0.2);
@@ -1333,6 +1333,28 @@ body.touch:has(#focus-overlay:not([hidden])) .countdown { align-content: end; pa
 .sr-line:nth-child(2) { animation-delay: 90ms; } .sr-line:nth-child(3) { animation-delay: 180ms; } .sr-line:nth-child(n + 4) { animation-delay: 270ms; }
 .sr-line.unlock { display: inline-flex; align-items: center; gap: 7px; background: var(--ink); color: var(--ivory); font-weight: 500; }
 .sr-line.unlock .i { width: 15px; height: 15px; color: var(--copper-light); }
+
+/* your slow keys: a small keyboard, warmer where a key costs you time */
+.keys-box { margin-top: 18px; padding: 18px 16px 14px; border-radius: var(--r-lg); background: rgba(242, 237, 228, 0.6); }
+.keys-box.wide { margin: 34px 0; padding: 28px 24px 22px; }
+.kb { --gap: 5px; display: grid; gap: var(--gap); max-width: 405px; margin: 0 auto; }
+.kb-row { display: flex; gap: var(--gap); justify-content: center; }
+.kb i {
+  width: calc((100% - 9 * var(--gap)) / 10); height: 38px; display: grid; place-items: center; border-radius: 9px;
+  font: 500 0.82rem var(--mono); font-style: normal; text-transform: uppercase; color: color-mix(in srgb, #fff clamp(0%, (var(--h) - 0.7) * 10000%, 100%), var(--ink));
+  background: color-mix(in srgb, var(--copper-2) calc(var(--h) * 100%), var(--paper));
+  box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 var(--sand-3);
+  animation: key-in 0.45s var(--ease-snap) both; animation-delay: calc(var(--k) * 14ms);
+}
+.kb i.new { color: var(--ink-5); background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.kb i.slow { animation: key-in 0.45s var(--ease-snap) both, key-tap 2.6s var(--ease) 1s 3; animation-delay: calc(var(--k) * 14ms), calc(1s + var(--k) * 60ms); }
+.keys-box.wide .kb { --gap: 8px; max-width: 520px; }
+.keys-box.wide .kb i { height: 46px; font-size: 0.95rem; }
+.keys-box .band-title { display: block; margin: 0 0 18px; text-align: center; }
+.keys-foot { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 40px; margin-top: 14px; font-size: 0.9rem; color: var(--ink-3); }
+.keys-foot b { font: 500 0.95rem var(--mono); letter-spacing: 0.12em; color: var(--copper); }
+@keyframes key-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.9); } }
+@keyframes key-tap { 0%, 24%, 100% { transform: none; } 10% { transform: translate3d(0, 3px, 0); } }
 #btn-solo-next:not([hidden]) { animation: chip-pop var(--dur-slow) var(--ease-snap) both; }
 
 /* ---------------------------------------------------- the English chain
@@ -1620,6 +1642,9 @@ body.in-race .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; bac
   .results-table th:nth-child(5), .results-table td:nth-child(5) { display: none; }
   .results-table td { padding: 10px 6px; }
   .solo-hero { grid-template-columns: 1fr; padding: 14px; gap: 10px; }
+  .keys-box, .keys-box.wide { padding: 16px 8px 12px; }
+  .keys-box.wide .kb { --gap: 5px; }
+  .keys-box.wide .kb i { height: 38px; }
   .results-foot .row { width: 100%; margin-left: 0; }
   .levelup-title { font-size: 1.9rem; }
   .page-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1649,6 +1674,23 @@ body.in-race .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; bac
   .icon-btn { width: 40px; height: 40px; }
   .toasts { top: 70px; }
 }
+@media (max-width: 620px) {
+  /* while you type, the paragraph gets the screen: no site bar, and the status
+     line only comes back to count down the end of the race */
+  body.in-race.racing .topbar { display: none; }
+  body.in-race.racing .status:not(:has(.end-clock)) { display: none; }
+  body.in-race.racing .passage-wrap { scroll-margin-top: 8px; }
+  /* the closing countdown takes the room code's place, so nothing moves under your eyes */
+  body.in-race.racing .race-head { position: relative; }
+  body.in-race.racing .seats { display: none; }
+  body.in-race.racing .race-head:has(.end-clock) .room-meta { visibility: hidden; }
+  body.in-race.racing .status:has(.end-clock) { grid-area: auto; position: absolute; left: 10px; right: 120px; top: 50%; margin: 0; padding: 0; transform: translateY(-50%); white-space: nowrap; }
+  /* the lane already shows who is home; the seconds are what must fit */
+  body.in-race.racing .end-clock > span { display: none; }
+  body.in-race.racing .end-clock { gap: 7px; padding: 0 12px 0 10px; }
+  body.in-race.racing .end-clock b { font-size: 1.4rem; }
+}
+@media (max-width: 350px) { body.in-race.racing .race-head:has(.end-clock) .sound-btn { display: none; } }
 @media (pointer: coarse) and (max-width: 620px) {
   .passage { max-height: 34vh; max-height: 34dvh; }
   .passage-wrap { min-height: 120px; scroll-margin-top: 68px; }   /* clear of the sticky bar */

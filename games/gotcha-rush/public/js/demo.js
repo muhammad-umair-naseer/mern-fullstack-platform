@@ -3,19 +3,19 @@ import { highlightLines } from './highlight.js';
 import { ICON } from './icons.js';
 
 /**
- * A looping mini-round: the snippet types itself, the room locks in, an answer
- * is typed and locked, the output checks out, and the points and combo pop.
+ * A looping mini-round: the snippet types itself, the room locks in, an option
+ * is picked and locked, the output checks out, and the points and combo pop.
  * Every output below is what the real runtime prints. How it works runs it and
  * narrates each step (the home page has its own live room, room.js); a demo only
  * animates while it is on screen, and `onPhase(name, ms)` reports each step so a
  * page can narrate along with it.
  */
 const DEMO = [
-  { lang: 'js', code: 'const x = "5" - 2;\nconsole.log(x + "1");', out: '31', pts: 296 },
-  { lang: 'py', code: 'print(round(2.5), round(3.5))', out: '2 4', pts: 318 },
-  { lang: 'js', code: 'const a = [10, 1, 2];\nconsole.log(a.sort());', out: '[ 1, 10, 2 ]', pts: 342 },
-  { lang: 'py', code: 'x = [1, 2]\ny = x\ny += [3]\nprint(x)', out: '[1, 2, 3]', pts: 365 },
-  { lang: 'js', code: 'console.log("b" + "a" + +"a" + "a");', out: 'baNaNa', pts: 388 },
+  { lang: 'js', code: 'const x = "5" - 2;\nconsole.log(x + "1");', out: '31', wrong: ['311', '4', 'NaN'], pts: 296 },
+  { lang: 'py', code: 'print(round(2.5), round(3.5))', out: '2 4', wrong: ['3 4', '2 3', '3 3'], pts: 318 },
+  { lang: 'js', code: 'const a = [10, 1, 2];\nconsole.log(a.sort());', out: '[ 1, 10, 2 ]', wrong: ['[ 1, 2, 10 ]', '[ 10, 1, 2 ]', '[ 10, 2, 1 ]'], pts: 342 },
+  { lang: 'py', code: 'x = [1, 2]\ny = x\ny += [3]\nprint(x)', out: '[1, 2, 3]', wrong: ['[1, 2]', '[3]', '[1, 2, [3]]'], pts: 365 },
+  { lang: 'js', code: 'console.log("b" + "a" + +"a" + "a");', out: 'baNaNa', wrong: ['baaa', 'baundefineda', 'ba0a'], pts: 388 },
 ];
 
 export function createDemo(host, { avatar = 'bolt', onPhase = () => {} } = {}) {
@@ -25,7 +25,7 @@ export function createDemo(host, { avatar = 'bolt', onPhase = () => {} } = {}) {
     <div class="demo-win">
       <div class="demo-bar"><span class="demo-dots"><i></i><i></i><i></i></span><span class="demo-file">main.js</span><span class="demo-lang">JavaScript</span><span class="demo-clock"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="a" cx="18" cy="18" r="15.5"/></svg><b>40</b></span></div>
       <pre class="demo-code"></pre>
-      <div class="demo-term"><span class="demo-prompt">1</span><span class="demo-typed"></span><i class="demo-caret"></i><span class="demo-stamp">${ICON.lock.replace('<svg', '<svg class="lk"')}${ICON.check.replace('<svg', '<svg class="ok"')}<span class="lk">Locked</span><span class="ok">Correct</span></span></div>
+      <div class="demo-opts">${[0, 1, 2, 3].map((i) => `<span class="demo-opt"><i>${'ABCD'[i]}</i><code></code>${ICON.check}</span>`).join('')}</div>
     </div>
     ${seat('s1', 'fox')}${seat('s2', 'octopus')}${seat('s3', 'robot')}${seat('s4', 'ghost')}${seat('me', avatar)}
     <div class="demo-pop">+0</div>
@@ -33,7 +33,7 @@ export function createDemo(host, { avatar = 'bolt', onPhase = () => {} } = {}) {
   </div>`;
   const root = host.querySelector('.demo');
   const q = (s) => root.querySelector(s);
-  const parts = { file: q('.demo-file'), lang: q('.demo-lang'), code: q('.demo-code'), typed: q('.demo-typed'), clock: q('.demo-clock b'), pop: q('.demo-pop'), combo: q('.demo-combo b'), seats: [...root.querySelectorAll('.demo-seat')] };
+  const parts = { file: q('.demo-file'), lang: q('.demo-lang'), code: q('.demo-code'), opts: [...root.querySelectorAll('.demo-opt')], clock: q('.demo-clock b'), pop: q('.demo-pop'), combo: q('.demo-combo b'), seats: [...root.querySelectorAll('.demo-seat')] };
   let idx = 0;
   let timers = [];
   let visible = false;
@@ -42,8 +42,8 @@ export function createDemo(host, { avatar = 'bolt', onPhase = () => {} } = {}) {
   const phase = (p, ms) => { root.className = `demo ${p}${reduced ? ' still' : ''}`; onPhase(p, ms); };
 
   function fill(d, n) {
-    parts.file.textContent = d.lang === 'js' ? 'main.js' : 'main.py';
-    parts.lang.textContent = d.lang === 'js' ? 'JavaScript' : 'Python';
+    parts.file.textContent = `main.${d.lang}`;
+    parts.lang.textContent = { js: 'JavaScript', py: 'Python', sql: 'SQL' }[d.lang];
     parts.lang.className = `demo-lang ${d.lang}`;
     const raw = d.code.split('\n');
     let delay = 0;
@@ -54,6 +54,11 @@ export function createDemo(host, { avatar = 'bolt', onPhase = () => {} } = {}) {
       delay += t + 0.1;
       return line;
     }).join('');
+    // the right option moves from round to round
+    const at = (n * 3 + 1) % 4;
+    const opts = [...d.wrong];
+    opts.splice(at, 0, d.out);
+    parts.opts.forEach((o, i) => { o.querySelector('code').textContent = opts[i]; o.classList.toggle('mine', i === at); });
     parts.pop.textContent = `+${d.pts}`;
     parts.combo.textContent = `×${(n % 4) + 2}`;
     return delay;
@@ -73,34 +78,23 @@ export function createDemo(host, { avatar = 'bolt', onPhase = () => {} } = {}) {
     idx++;
     parts.seats.forEach((s) => s.classList.remove('done'));
     if (reduced) {
-      parts.typed.textContent = d.out;
       parts.clock.textContent = '27';
       parts.seats.forEach((s) => s.classList.add('done'));
       phase('p-reveal', 6000);
       later(round, 6000);
       return;
     }
-    parts.typed.textContent = '';
     root.className = 'demo p-out';
     void root.offsetWidth;
     const answerAt = typedMs + 350;
-    const lockAt = answerAt + d.out.length * 105 + 450;
+    const lockAt = answerAt + 1500;
     phase('p-code', answerAt);
     let secs = 40;
     parts.clock.textContent = secs;
     const tick = setInterval(() => { if (secs > 24) parts.clock.textContent = --secs; }, 420);
     timers.push(tick);
     later(() => parts.seats[1].classList.add('done'), typedMs + 500);
-    later(() => {
-      phase('p-answer', lockAt - answerAt);
-      let i = 0;
-      const type = setInterval(() => {
-        i++;
-        parts.typed.textContent = d.out.slice(0, i);
-        if (i >= d.out.length) clearInterval(type);
-      }, 105);
-      timers.push(type);
-    }, answerAt);
+    later(() => phase('p-answer', lockAt - answerAt), answerAt);
     later(() => { clearInterval(tick); phase('p-locked', 1000); parts.seats[4].classList.add('done'); }, lockAt);
     later(() => parts.seats[0].classList.add('done'), lockAt + 300);
     later(() => parts.seats[2].classList.add('done'), lockAt + 650);

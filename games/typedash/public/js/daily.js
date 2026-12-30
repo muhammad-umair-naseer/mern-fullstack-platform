@@ -55,7 +55,7 @@ export class DailyCard {
         <span class="daily-meta"><i>${d.passage.words} words</i><i>${d.players.toLocaleString()} played</i><i title="A new one in">↻ ${this.resetsIn()}</i>${who}</span>
       </div>
       <div class="daily-stats">
-        ${me ? `<span class="daily-you">You: <b>${me.wpm} a min</b> · #${me.rank} of ${me.of}</span>` : '<span class="daily-you dim">Everyone gets the same one, and one proper go at it</span>'}
+        ${me ? `<span class="daily-you">You: <b>${me.wpm} a min</b>${me.rank ? ` · #${me.rank} of ${me.of}` : ''}</span>` : '<span class="daily-you dim">Everyone gets the same one, and one proper go at it</span>'}
         <button class="btn small" id="btn-daily">${me ? 'Have another go' : 'Have a go'}</button>
       </div>`;
   }

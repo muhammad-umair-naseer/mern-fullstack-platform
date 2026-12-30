@@ -35,11 +35,11 @@ function connect(token) {
 }
 
 /** First event `ev` matching `pred` at or after log index `from` (already received, or the next one). */
-function waitFor(c, ev, pred = () => true, from = 0) {
+function waitFor(c, ev, pred = () => true, from = 0, ms = 2000) {
   const hit = c.log.slice(from).find(([e, d]) => e === ev && pred(d));
   if (hit) return Promise.resolve(hit[1]);
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`timeout waiting for ${ev}`)), 2000);
+    const timer = setTimeout(() => reject(new Error(`timeout waiting for ${ev}`)), ms);
     c.waiters.push({ ev, pred, resolve: (d) => { clearTimeout(timer); resolve(d); } });
   });
 }
@@ -90,7 +90,7 @@ test('host settings are validated and host-only', async () => {
   await ask(host, 'room:settings', { rounds: 99, drawTime: 61, maxPlayers: 1, categories: ['bogus'], hints: 'nope' });
   let s = await waitFor(host, 'state', () => true, mark);
   assert.deepEqual([s.settings.rounds, s.settings.drawTime, s.settings.maxPlayers, s.settings.categories, s.settings.hints],
-    [3, 80, 8, ['everyday', 'food', 'animals'], true]);
+    [3, 80, 8, ['everyday', 'food', 'animals', 'nature', 'sports'], true]);
 
   mark = b.log.length;
   await ask(host, 'room:settings', { rounds: 4, drawTime: 60, maxPlayers: 5, categories: ['tech'], customWords: 'apple, banana, shit, 12', customOnly: false, hints: false });
@@ -331,6 +331,8 @@ test('every offered word counts as used for the rest of the game', async () => {
 });
 
 // ---------- Quick Play ----------
+const { inkSeen } = require('../server/bots');
+const SCRIBBLE = [0.1, 0.1, 0.9, 0.1, 0.9, 0.9, 0.1, 0.9]; // plenty to go on
 
 /** Shorten quick-room timings and close leftover quick rooms (matchmaking would pick them). Returns a restore fn. */
 function fastQuick() {
@@ -339,12 +341,15 @@ function fastQuick() {
   for (const r of [...srv.rooms.values()]) if (r.isPublic) r.destroy();
   return () => Object.assign(QUICK, saved);
 }
-/** One human in a fresh quick room, waited on until bots joined and the first turn began. */
+/** One human in a fresh quick room, waited on until bots joined, skipped ahead to the human's own drawing turn. */
 async function soloQuick(name) {
   const a = await player(name);
   const { code } = await ask(a, 'room:quick', { name, avatar: 0 });
   await waitFor(a, 'state', (s) => s.phase === 'choosing');
-  return { a, code, room: srv.rooms.get(code) };
+  const room = srv.rooms.get(code);
+  while (room.drawerId !== a.playerId) room.nextTurn();
+  await sync(a);
+  return { a, code, room };
 }
 
 test('quick play: a solo player gets bots after a wait, then the game starts itself', async (t) => {
@@ -362,16 +367,53 @@ test('quick play: a solo player gets bots after a wait, then the game starts its
   assert.equal(seated.phase, 'lobby');
   assert.ok(seated.autoStartAt, 'kickoff is scheduled once bots are in');
   const s = await waitFor(a, 'state', (st) => st.phase === 'choosing');
-  assert.equal(s.drawerId, a.playerId);
-  assert.deepEqual(srv.rooms.get(code).queue, [], 'bots are never queued to draw');
+  assert.ok(s.drawerId < 0, 'a lone player starts by guessing a bot drawing');
+  assert.equal(srv.rooms.get(code).queue[0], a.playerId, 'then draws');
 });
 
-test('quick play: bots never draw, no ranking with one human, and the room rolls into the next game', async (t) => {
+test('quick play: a bot draws a doodle people can guess, and it never reaches the gallery', async (t) => {
+  t.after(fastQuick());
+  const { a, room } = await soloQuick('Watcher');
+  for (const p of room.players.values()) if (p.isBot) p.skill = -9; // bots never get it
+  room.nextTurn();
+  assert.ok(room.drawerId < 0);
+  room.settings.drawTime = 60;
+  const mark = a.log.length;
+  room.chooseWord(room.drawerId, 0);
+  const first = await waitFor(a, 'draw', () => true, mark);
+  assert.equal(first.type, 'stroke');
+  assert.ok(first.points.every((n) => n >= 0 && n <= 1));
+  assert.equal(a.state.word, null, 'the word stays secret');
+  await ask(a, 'chat', room.turn.word);
+  await waitFor(a, 'state', (s) => s.players.find((p) => p.id === a.playerId).guessed, mark);
+  room.endTurn('time');
+  room.finishGame();
+  await ask(a, 'vote', room.drawings.at(-1).turnId);
+  const gallery = () => fetch(`${url}/api/gallery`).then((r) => r.json()).then((l) => l.length);
+  const before = await gallery();
+  room.finalizeVote();
+  assert.equal(room.voting.winnerTurnId, room.drawings.at(-1).turnId);
+  assert.equal(await gallery(), before);
+});
+
+test('quick play: bots only make up the numbers when few people are drawing', () => {
+  const { turnOrder } = require('../server/bots');
+  const order = (people, botCount) => {
+    const all = [...Array(people)].map((_, i) => ({ id: i + 1 })).concat([...Array(botCount)].map((_, i) => ({ id: -i - 1, isBot: true })));
+    return turnOrder({ humans: () => all.filter((p) => !p.isBot), players: new Map(all.map((p) => [p.id, p])) });
+  };
+  assert.deepEqual(order(1, 3), [-1, 1, -2]);
+  assert.deepEqual(order(2, 2), [1, 2, -1]);
+  assert.deepEqual(order(4, 0), [1, 2, 3, 4]);
+  assert.deepEqual(order(3, 1), [1, 2, 3]);
+});
+
+test('quick play: no ranking with one human, and the room rolls into the next game', async (t) => {
   t.after(fastQuick());
   const { a, room } = await soloQuick('Loner');
-  const drawers = [];
-  while (room.phase === 'choosing') { drawers.push(room.drawerId); room.nextTurn(); }
-  assert.deepEqual(drawers, [a.playerId, a.playerId, a.playerId], 'one turn per round: every human draws once');
+  let turns = 0;
+  while (room.phase === 'choosing') { turns += room.drawerId === a.playerId; room.nextTurn(); }
+  assert.equal(turns, 3, 'the human draws once a round');
   const over = await waitFor(a, 'state', (s) => s.phase === 'gameover');
   assert.ok(over.gameover.results.some((r) => r.isBot));
   assert.ok(over.nextGameAt, 'no drawings to vote on, so the next game is already scheduled');
@@ -386,11 +428,12 @@ test('quick play: bots never draw, no ranking with one human, and the room rolls
 test('quick play: a bot guess scores through the normal path and can end the turn', async (t) => {
   t.after(fastQuick());
   const { a, room } = await soloQuick('Drawer');
-  room.settings.drawTime = 0.5; // bots guess between 25% and 90% of the draw time
+  room.settings.drawTime = 1; // bots guess between 15% and 75% of the draw time
   for (const p of room.players.values()) if (p.isBot) p.skill = 2;
   const mark = a.log.length;
   await ask(a, 'turn:choose', 0);
   const word = room.turn.word;
+  room.applyOp({ type: 'stroke', id: 'box', color: '#000000', size: 10, points: SCRIBBLE }, room.players.get(a.playerId));
   const reveal = await waitFor(a, 'turn:reveal', () => true, mark);
   assert.equal(reveal.reason, 'all_guessed');
   const botDeltas = reveal.deltas.filter((d) => d.isBot);
@@ -400,6 +443,38 @@ test('quick play: a bot guess scores through the normal path and can end the tur
   const msgs = eventsOf(a, 'chat', mark).filter((m) => m.type === 'msg');
   assert.ok(msgs.every((m) => m.text !== word), 'correct bot guesses are not echoed');
   assert.ok(msgs.every((m) => m.text.length < 3 || !word.includes(m.text)), 'wrong guesses are unrelated words');
+});
+
+test('quick play: bots say nothing about a blank sheet', async (t) => {
+  t.after(fastQuick());
+  assert.equal(inkSeen([]), 0);
+  assert.equal(inkSeen([{ type: 'fill' }, { type: 'stroke', points: [0.5, 0.5] }]), 0);
+  assert.equal(inkSeen([{ type: 'stroke', points: SCRIBBLE }]), 1);
+  const { a, room } = await soloQuick('Blank');
+  room.settings.drawTime = 0.5;
+  for (const p of room.players.values()) if (p.isBot) p.skill = 9;
+  const mark = a.log.length;
+  await ask(a, 'turn:choose', 0);
+  const reveal = await waitFor(a, 'turn:reveal', () => true, mark);
+  assert.equal(reveal.reason, 'time');
+  assert.ok(reveal.deltas.every((d) => d.delta === 0));
+  assert.equal(eventsOf(a, 'chat', mark).filter((m) => m.type === 'msg').length, 0);
+});
+
+test('quick play: once the only person has guessed, the turn ends within seconds and bots still get a look', async (t) => {
+  t.after(fastQuick());
+  const { a, room } = await soloQuick('Quick');
+  room.nextTurn();
+  assert.ok(room.drawerId < 0);
+  room.settings.drawTime = 60;
+  for (const p of room.players.values()) if (p.isBot) p.skill = 9;
+  room.chooseWord(room.drawerId, 0);
+  room.turn.ops.push({ type: 'stroke', id: 'box', points: SCRIBBLE });
+  const mark = a.log.length;
+  await ask(a, 'chat', room.turn.word);
+  assert.ok(room.endsAt - Date.now() <= 5000, 'the clock is cut');
+  const reveal = await waitFor(a, 'turn:reveal', () => true, mark, 6000);
+  assert.equal(reveal.reason, 'all_guessed');
 });
 
 test('quick play: a human joining a full quick room takes a bot seat', async (t) => {

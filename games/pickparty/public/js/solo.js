@@ -2,7 +2,8 @@
 // topics but not the crowd ranking; the server opens each topic on its own
 // clock, grades the picks and only then sends that topic's ranking. At the end
 // it scores the log it kept itself.
-import { $, $$, esc, fmt, flipReorder, show } from './ui.js';
+import { $, $$, esc, fmt, flipReorder, share, show } from './ui.js';
+import { grid, hits, nextIn, playedToday, shareText } from './daily.js';
 import * as Bank from './bank.js';
 import { cardArt } from './art.js';
 import { sfx } from './sfx.js';
@@ -36,7 +37,20 @@ export function createSolo(net, hooks) {
     run = null;
     let id;
     try { id = (await call('start')).run; } catch { return hooks.toast('Could not reach the server. Check your connection and try again.', 'err'); }
-    run = { id, order, i: -1, lives: Scoring.RULES.SOLO_LIVES, combo: 0, total: 0, log: [], perfect: 0, done: false };
+    open({ id, order, allow });
+  }
+
+  // The Daily read: the server names the five topics and remembers how far this player got.
+  async function startDaily() {
+    try { await Bank.ensure(); } catch { hooks.toast('Could not load the topics. Check your connection and try again.', 'err'); return hooks.home(); }
+    run = null;
+    let d;
+    try { d = await call('start', { daily: true }); } catch (e) { hooks.toast(e.message, 'err'); return hooks.home(); }
+    open({ id: d.run, order: d.topics, daily: true, rows: d.rows, i: d.rows.length - 1, total: d.total, combo: d.combo });
+  }
+
+  function open(r) {
+    run = { i: -1, lives: Scoring.RULES.SOLO_LIVES, combo: 0, total: 0, log: [], perfect: 0, done: false, ...r };
     show('solo');
     el.over.hidden = true;
     el.body.hidden = false;
@@ -68,9 +82,14 @@ export function createSolo(net, hooks) {
     const c = run.cur;
     el.emoji.textContent = c.tp.e;
     el.title.textContent = c.tp.t;
-    el.sub.textContent = `Topic ${run.i + 1}: ${Math.round(c.timer / 1000)} seconds on the clock`;
-    el.lives.innerHTML = Array.from({ length: Scoring.RULES.SOLO_LIVES }, (_, i) => `<span class="${i < run.lives ? '' : 'lost'}">❤️</span>`).join('');
-    el.lives.setAttribute('aria-label', `${run.lives} lives left`);
+    el.sub.textContent = `${run.daily ? `Daily read, topic ${run.i + 1} of ${run.order.length}` : `Topic ${run.i + 1}`}: ${Math.round(c.timer / 1000)} seconds on the clock`;
+    if (run.daily) {
+      el.lives.innerHTML = run.order.map((_, i) => `<span class="d-pip" style="--h:${run.rows[i] ? run.rows[i].h.filter(Boolean).length : 0}"></span>`).join('');
+      el.lives.setAttribute('aria-label', `Topic ${run.i + 1} of ${run.order.length}`);
+    } else {
+      el.lives.innerHTML = Array.from({ length: Scoring.RULES.SOLO_LIVES }, (_, i) => `<span class="${i < run.lives ? '' : 'lost'}">❤️</span>`).join('');
+      el.lives.setAttribute('aria-label', `${run.lives} lives left`);
+    }
     el.score.textContent = fmt(run.total);
     el.mult.textContent = run.combo > 0 ? `combo x${(1 + Math.min(run.combo, 4) * 0.25).toFixed(2)}` : '';
   }
@@ -143,6 +162,7 @@ export function createSolo(net, hooks) {
     run.lives = res.lives;
     if (res.hits === 4) run.perfect++;
     run.log.push({ t: c.id, f, d });
+    if (run.daily) run.rows.push({ t: c.id, h: [...res.detail, res.dud].map((x) => (x.hit ? 1 : 0)) });
     revealCrowd(res);
   }
 
@@ -150,6 +170,7 @@ export function createSolo(net, hooks) {
   function stopRun(e) {
     if (!run || run.done) return;
     hooks.toast(e.message, 'err');
+    if (run.daily) { run = null; return hooks.home(); }   // the server keeps the place; Play carries on from it
     run.lives = 0;
     finish();
   }
@@ -171,7 +192,7 @@ export function createSolo(net, hooks) {
     flipReorder(el.board, 'data-opt', c.r);
     renderSlots();
     renderHead();
-    const lostLife = !res.survive;
+    const lostLife = !res.survive && !run.daily;
     (res.hits === 4 ? sfx.win : res.survive ? sfx.hit : sfx.dud)();
     el.verdict.innerHTML = `
       <span class="big ${res.survive ? 'ok' : 'bad'}">${res.hits === 4 ? 'Perfect read' : res.survive ? 'Read it' : 'Misread'}</span>
@@ -179,7 +200,7 @@ export function createSolo(net, hooks) {
       <button type="button" class="btn btn-go btn-sm" id="s-next">${run.lives > 0 && run.i + 1 < run.order.length ? 'Next topic' : 'See results'}</button>`;
     $('#s-next').addEventListener('click', () => next());
     $('#s-next').focus({ preventScroll: true });
-    advanceTimer = setTimeout(() => { if (run && run.cur === c) next(); }, 4200);
+    if (!run.daily) advanceTimer = setTimeout(() => { if (run && run.cur === c) next(); }, 7000);   // the Daily read waits for you
   }
 
   async function finish() {
@@ -189,6 +210,10 @@ export function createSolo(net, hooks) {
     el.body.hidden = true;
     el.ticker.hidden = true;
     el.over.hidden = false;
+    el.emoji.textContent = run.daily ? '🗞️' : '👀';
+    el.title.textContent = run.daily ? 'Daily read' : 'Crowd read';
+    el.sub.textContent = '';
+    if (run.daily) return finishDaily();
     const played = run.log.length;
     el.over.innerHTML = `
       <h2 class="finale-title">${run.lives > 0 ? 'You read every topic' : 'Out of lives'}</h2>
@@ -216,16 +241,37 @@ export function createSolo(net, hooks) {
     }
   }
 
+  async function finishDaily() {
+    el.over.innerHTML = '<p class="muted">Adding it up…</p>';
+    let body;
+    try { body = await call(''); } catch (e) { hooks.toast(e.message, 'err'); return hooks.home(); }
+    hooks.profile(body.profile, body.unlocked);
+    const d = body.profile.daily;
+    (hits(d) >= 10 ? sfx.win : sfx.hit)();
+    el.over.innerHTML = `
+      <h2 class="finale-title">${hits(d)} of 20 <em>read right</em></h2>
+      ${grid(d.rows)}
+      <div class="you-result">
+        <div class="stat"><b>${fmt(d.total)}</b><small>score</small></div>
+        ${body.place ? `<div class="stat"><b>#${body.place}</b><small>of ${fmt(body.readers)} today</small></div>` : ''}
+        <div class="stat"><b>+${fmt(body.points)}</b><small>ranked points</small></div>
+      </div>
+      <p class="muted">${nextIn()}</p>
+      <div class="lobby-actions"><button type="button" class="btn btn-go" data-act="share">Share</button><button type="button" class="btn btn-quiet" data-act="home">Home</button></div>`;
+  }
+
   el.over.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
-    if (b.dataset.act === 'again') start();
+    if (b.dataset.act === 'again') start(null, run.allow);
     if (b.dataset.act === 'home') hooks.home();
+    if (b.dataset.act === 'share') { const d = playedToday(hooks.me()); if (d) share(shareText(d, hooks.link())); }
   });
 
   $('#s-quit').addEventListener('click', () => {
     if (!run || run.done) return hooks.home();
-    if (run.log.length) finish(); else { run = null; hooks.home(); }
+    if (run.daily) { run = null; hooks.toast('Your place is kept. Finish it any time today.'); hooks.home(); }
+    else if (run.log.length) finish(); else { run = null; hooks.home(); }
   });
 
   // one rAF loop for the shrinking clock
@@ -240,5 +286,5 @@ export function createSolo(net, hooks) {
   }
   requestAnimationFrame(frame);
 
-  return { start };
+  return { start, startDaily };
 }

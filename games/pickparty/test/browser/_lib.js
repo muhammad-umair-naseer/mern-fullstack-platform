@@ -27,7 +27,7 @@ async function startServer() {
 async function run(name, fn) {
   fs.mkdirSync(SHOTS, { recursive: true });
   const server = await startServer();
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }) });
   const errors = [];
   const ctx = {
     browser, errors, base: server.base,

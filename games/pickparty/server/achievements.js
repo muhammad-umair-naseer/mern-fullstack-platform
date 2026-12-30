@@ -14,6 +14,8 @@ const CATALOGUE = [
   { id: 'streak3', name: 'Three days running', desc: 'Visit 3 days in a row', icon: '🔥' },
   { id: 'streak7', name: 'Full week', desc: 'Visit 7 days in a row', icon: '📆' },
   { id: 'perfect_read', name: 'Perfect read', desc: 'Hit all 4 picks in a Crowd read topic', icon: '💯' },
+  { id: 'daily_1', name: 'Morning paper', desc: 'Finish a Daily read', icon: '🗞️' },
+  { id: 'daily_15', name: 'Finger on the pulse', desc: 'Get 15 of 20 in a Daily read', icon: '🩺' },
   { id: 'solo_1k', name: 'Reads the room', desc: 'Score 1,000 in one Crowd read run', icon: '🎯' },
   { id: 'solo_5k', name: 'Crowd whisperer', desc: 'Score 5,000 in one Crowd read run', icon: '🧠' },
 ];

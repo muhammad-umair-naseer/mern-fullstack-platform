@@ -10,14 +10,16 @@ class Ratings {
   constructor(store, topics) {
     this.store = store;
     const d = store.data;
-    d.ratings = d.ratings || {};
-    this.r = d.ratings;
+    d.crowd = d.crowd || {};
+    this.r = d.crowd;
+    const old = d.ratings || {};   // saved before the options were shuffled (server/topics.js), in the file's order
     this.dirty = false;
     for (const t of topics) {
       const cur = this.r[t.id];
       if (!Array.isArray(cur) || cur.length !== t.o.length) {
         // topics.json lists options best → worst, which seeds the order
-        this.r[t.id] = t.o.map((_, i) => SEED_TOP - i * SEED_STEP);
+        const was = Array.isArray(old[t.id]) && old[t.id].length === t.o.length ? old[t.id] : null;
+        this.r[t.id] = t.from.map((i) => (was ? was[i] : SEED_TOP - i * SEED_STEP));
       }
     }
   }

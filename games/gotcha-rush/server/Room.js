@@ -2,11 +2,11 @@
 const cfg = require('./config');
 const { roomCode, sanitizeText } = require('./util');
 const { makeBots } = require('./Bot');
-const { Bank } = require('./puzzles');
+const { Bank, LANG_META } = require('./puzzles');
 const Scoring = require('../shared/scoring');
 
 const EMOTES = ['🔥', '😂', '🤯', '🐢', '😱', '🎯', '💀', '❤️'];
-const LANGS = ['mix', 'js', 'py'];
+const LANGS = ['mix', ...Object.keys(LANG_META)];
 
 /**
  * A multiplayer match room. Public rooms loop forever:
@@ -138,6 +138,7 @@ class Room {
     this.firstCorrectId = null;
     this.lastReveal = null;
     this.puzzle = this.pickPuzzle();
+    this.choices = this.bank.choices(this.puzzle);   // the same four options for everyone
     this.seen.add(this.puzzle.id);
     if (this.seen.size >= this.bank.size - 2) this.seen.clear();
     this.roundStartAt = now;
@@ -176,13 +177,12 @@ class Room {
     this.maybeReveal(now);
   }
 
-  /** Multiple-choice lifeline: halves this round's points, but you get four options. */
+  /** The lifeline takes away two wrong options, for half this round's points. */
   handleLifeline(player) {
     if (this.state !== 'round' || player.locked || player.lifeline || !this.puzzle) return;
     player.lifeline = true;
     player.lifelines += 1;
-    player.choices = this.bank.choices(this.puzzle);
-    player.send({ type: 'lifeline', choices: player.choices });
+    player.send({ type: 'lifeline', choices: this.bank.half(this.puzzle, this.choices) });
     this.broadcast({ type: 'lifeline_used', id: player.id });
   }
 
@@ -198,9 +198,17 @@ class Room {
       const cap = now + cfg.AFTER_HUMANS_MS;
       if (this.roundEndsAt > cap) {
         this.roundEndsAt = cap;
+        for (const b of this.bots) b.hurry(now, cfg.AFTER_HUMANS_MS);
         this.broadcast({ type: 'clock', roundEndsAt: cap });
       }
     }
+  }
+
+  /** The reveal ends early once everyone here has asked for the next round. */
+  handleNext(player) {
+    if (this.state !== 'reveal') return;
+    player.wantsNext = this.roundNo;
+    if (this.humans.every((p) => p.wantsNext === this.roundNo || !p.connected)) this.revealUntil = Date.now();
   }
 
   /* ---------------------------------------------------------------- grading */
@@ -211,8 +219,8 @@ class Room {
     const g = Scoring.grade(answer, pz.output);
     const first = g.full && !this.firstCorrectId;
     const { points, bonus } = Scoring.roundPoints({
-      difficulty: pz.difficulty, full: g.full, correctLines: g.correctLines, totalLines: pz.output.length,
-      answered: !!answer, msLeft: answer ? this.roundDeadline - player.answerAt : 0, roundMs: this.roundMs,
+      difficulty: pz.difficulty, full: g.full,
+      msLeft: answer ? this.roundDeadline - player.answerAt : 0, roundMs: this.roundMs,
       comboBefore: player.combo, first, lifeline: player.lifeline,
     });
     if (g.full) {
@@ -229,6 +237,7 @@ class Room {
     player.score += points;
     player.roundsPlayed += 1;
     player.langs[pz.lang].rounds += 1;
+    player.graded.push({ id: pz.id, correct: g.full });
     if (player.answerAt) player.totalAnswerMs += player.answerAt - this.roundStartAt;
     player.roundResult = {
       id: player.id, answered: !!answer, answer: answer || [], lines: g.lines, correct: g.full, points, combo: player.combo,
@@ -302,6 +311,7 @@ class Room {
         lifelines: p.lifelines,
         fastestMs: p.fastestMs,
         langs: p.langs,
+        graded: p.graded,
         racers: this.players.size,
         humans: humans.length,
         ranked: this.ranked,
@@ -413,7 +423,7 @@ class Room {
       players: [...this.players.values()].map((p) => p.info()),
       // the client renders the snippet from its cached bank; only the id travels
       puzzleId: this.state === 'round' || this.state === 'reveal' ? this.puzzle.id : null,
-      lines: this.state === 'round' || this.state === 'reveal' ? this.puzzle.output.length : null,
+      choices: this.state === 'round' ? this.choices : null,
       lobbyDeadline: this.lobbyDeadline,
       startEndsAt: this.state === 'starting' ? this.startEndsAt : null,
       roundStartAt: this.state === 'round' || this.state === 'reveal' ? this.roundStartAt : null,

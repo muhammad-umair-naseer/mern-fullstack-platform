@@ -8,7 +8,7 @@
     "dev": "node --watch server/index.js",
     "simulate": "node test/simulate.js",
     "test": "npm run test:typing && npm run test:race && npm run test:auth && npm run test:connect && npm run test:cx && npm run test:rank && npm run test:solo && npm run test:daily && npm run test:lock && npm run test:ghost && npm run test:share && npm run test:pages && npm run test:seasons && npm run test:teams && npm run test:lang && npm run test:push && npm run test:limits && npm run test:browser && npm run test:mobile && npm run test:embed",
-    "test:typing": "NODE_NO_WARNINGS=1 node test/run-typing-test.js",
+    "test:typing": "NODE_NO_WARNINGS=1 node test/run-typing-test.js && NODE_NO_WARNINGS=1 node test/keys-test.js",
     "test:connect": "node test/connect-test.js && node test/assets-test.js",
     "test:race": "RANK_GUESTS=1 DATA_FILE=/tmp/typedash-test/race.json LOBBY_WAIT_MS=1500 COUNTDOWN_MS=1200 RESULTS_MS=1500 AFTER_FIRST_FINISH_MS=4000 node test/run-test.js",
     "test:rank": "RANK_GUESTS=1 DATA_FILE=/tmp/typedash-test/rank.json node test/run-rank-test.js",

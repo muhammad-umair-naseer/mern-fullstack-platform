@@ -36,6 +36,12 @@
       everyday: 'Everyday',
       food: 'Food',
       animals: 'Animals',
+      nature: 'Nature',
+      sports: 'Sports and games',
+      places: 'Places',
+      jobs: 'People and jobs',
+      actions: 'Actions',
+      fantasy: 'Stories and magic',
       roman_urdu: 'Roman Urdu'
     }
   };

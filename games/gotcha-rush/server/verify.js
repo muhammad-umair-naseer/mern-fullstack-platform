@@ -17,6 +17,7 @@ const { loadSources, normalizeOutput, LANG_META, ROOT } = require('./puzzles');
 const Scoring = require('../shared/scoring');
 
 const bankFile = path.resolve(__dirname, '..', cfg.BANK_FILE);
+const VERSION = { js: 'console.log(process.version)', py: 'import sys; print(sys.version.split()[0])', sql: 'SELECT sqlite_version();' };
 const check = process.argv.includes('--check');
 
 (async () => {
@@ -37,10 +38,10 @@ const check = process.argv.includes('--check');
   let failed = 0;
   const runtimes = {};
   for (const lang of Object.keys(LANG_META)) {
-    const probe = await run(lang, lang === 'js' ? 'console.log(process.version)' : 'import sys; print(sys.version.split()[0])', {});
+    const probe = await run(lang, VERSION[lang], {});
     runtimes[lang] = probe.ok ? probe.stdout.trim() : 'unavailable';
   }
-  console.log(`runner=${cfg.RUNNER}  node=${runtimes.js}  python=${runtimes.py}\n`);
+  console.log(`runner=${cfg.RUNNER}  node=${runtimes.js}  python=${runtimes.py}  sqlite=${runtimes.sql}\n`);
 
   for (const src of sources) {
     const r = await run(src.lang, src.code, {});
@@ -51,7 +52,9 @@ const check = process.argv.includes('--check');
     if (output.length > cfg.MAX_ANSWER_LINES) problems.push(`too many output lines (${output.length})`);
     if (output.some((l) => l.length > cfg.MAX_ANSWER_LINE_LEN)) problems.push('output line too long');
     if (!src.explain) problems.push('missing @explain');
-    if (src.distractors.length < 2) problems.push('needs at least 2 @distractor lines');
+    // four options a round: the answer and three wrong ones, no two alike once spacing is ignored
+    const looks = new Set([output, ...src.distractors.slice(0, 3).map((d) => normalizeOutput(d))].map((o) => o.map((l) => l.replace(/\s+/g, '')).join('\n')));
+    if (looks.size !== 4) problems.push('needs 3 different @distractor lines');
     if (src.distractors.some((d) => normalizeOutput(d).join('\n') === output.join('\n'))) problems.push('a distractor equals the real output');
     // grading ignores whitespace (shared/scoring linesMatch): a distractor that only differs in spacing would be marked right
     if (src.distractors.some((d) => Scoring.grade(normalizeOutput(d), output).full)) problems.push('a distractor is graded as the real output');

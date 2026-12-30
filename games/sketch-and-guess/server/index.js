@@ -12,6 +12,7 @@ const { Server } = require('socket.io');
 const { createAssets, keepBeside } = require('./assets');
 const { openDb, createStore } = require('./db');
 const { createRanking } = require('./ranking');
+const { createDash } = require('./dash');
 const { Room } = require('./game');
 const { makeLimits, cleanName, cleanAvatar, isToken } = require('./validate');
 
@@ -26,6 +27,7 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
   const db = openDb(dbPath);
   const ranking = createRanking(db);
   const store = createStore(db);
+  const dash = createDash(db, ranking);
   const rooms = new Map(); // code -> Room
   const modules = path.join(__dirname, '..', 'node_modules');
   const assets = createAssets({
@@ -63,11 +65,16 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
   });
   app.use((req, res, next) => { if (!assets.serve(req, res, req.path)) next(); });
   const page = (file) => (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(assets.tag(fs.readFileSync(path.join(PUBLIC, file), 'utf8')));
-  app.get(['/', '/index.html', '/room/:code'], page('index.html'));
+  app.get(['/', '/index.html', '/room/:code', '/daily', '/dash'], page('index.html'));
   app.get(['/gallery', '/leaderboard', '/gallery.html'], page('gallery.html'));
   app.get('/cx-return.html', page('cx-return.html'));
   app.use(express.static(PUBLIC));
   app.use('/vendor/gif', express.static(path.join(__dirname, '..', 'node_modules', 'gif.js', 'dist')));
+
+  // Rate limits follow the player, not the socket, so reconnecting doesn't refill the buckets.
+  // ponytail: entries are never evicted; bounded by the number of players seen since boot.
+  const limitsByPlayer = new Map();
+  const limitsOf = (id) => limitsByPlayer.get(id) || limitsByPlayer.set(id, makeLimits()).get(id);
 
   const playerFromHeader = (req) => {
     const token = req.get('x-session-token');
@@ -87,6 +94,30 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
     const me = playerFromHeader(req);
     res.json(me ? { playerId: me.id, name: me.name, cortexis: Boolean(me.cortexis_user_id), stats: ranking.getPlayerStats(me.id) } : null);
   });
+
+  // ---------- Solo play ----------
+  app.get('/api/dash', (req, res) => res.set('Cache-Control', 'no-store').json(dash.today(playerFromHeader(req)?.id)));
+  app.get('/api/dash/sample', (req, res) => res.json(dash.sample()));
+  app.post('/api/dash/:step', (req, res) => {
+    const me = playerFromHeader(req);
+    if (!me) return res.status(401).json({ error: 'Reload the page and try again.' });
+    if (!limitsOf(me.id).dash()) return res.status(429).json({ error: 'Slow down a little!' });
+    const body = req.body || {};
+    if (req.params.step === 'start') {
+      const name = cleanName(body.name);
+      if (!name) return res.status(400).json({ error: 'Please choose a different name (1–16 characters, keep it friendly).' });
+      const avatar = cleanAvatar(body.avatar);
+      store.updatePlayer(me.id, name, avatar);
+      return res.json(dash.start({ id: me.id, name, avatar }, body.mode));
+    }
+    const step = { next: dash.next, hint: dash.hint, skip: dash.skip, guess: (run) => dash.guess(run, body.text) }[req.params.step];
+    if (!step) return res.status(404).json({ error: 'Not found' });
+    const run = dash.find(me, body.run);
+    if (!run) return res.status(410).json({ error: 'That run is over. Start a new one.' });
+    const out = step(run);
+    return res.status(out.error ? 409 : 200).json(out);
+  });
+
   app.get(['/health', '/healthz'], (req, res) => res.json({ ok: true, rooms: rooms.size }));
 
   // ---------- Cortexis SSO Bridge ----------
@@ -170,9 +201,6 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
   const openPublicRoom = (token) => [...rooms.values()].find((r) =>
     r.isPublic && r.phase !== 'gameover' && !r.banned.has(token) &&
     (r.players.size < r.settings.maxPlayers || [...r.players.values()].some((p) => p.isBot)));
-  // Rate limits follow the player, not the socket, so reconnecting doesn't refill the buckets.
-  // ponytail: entries are never evicted; bounded by the number of players seen since boot.
-  const limitsByPlayer = new Map();
 
   // Every socket carries a session token (generated here if missing/invalid).
   io.use((socket, next) => {
@@ -181,8 +209,7 @@ function start({ port = process.env.PORT || 3000, dbPath = process.env.DB_PATH |
     const player = store.getOrCreatePlayer(token);
     socket.data.token = token;
     socket.data.playerId = player.id;
-    if (!limitsByPlayer.has(player.id)) limitsByPlayer.set(player.id, makeLimits());
-    socket.data.limits = limitsByPlayer.get(player.id);
+    socket.data.limits = limitsOf(player.id);
     next();
   });
 

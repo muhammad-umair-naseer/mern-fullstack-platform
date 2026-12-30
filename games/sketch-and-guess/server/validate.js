@@ -30,6 +30,7 @@ function makeLimits() {
     chat: rateLimiter(5, 1.5),
     draw: rateLimiter(80, 40),
     react: rateLimiter(4, 1),
+    dash: rateLimiter(20, 5),
     action: rateLimiter(15, 5)
   };
 }

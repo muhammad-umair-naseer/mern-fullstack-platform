@@ -117,6 +117,7 @@ function createStore(db) {
       try { q.deletePlayer.run(id); } catch (_) {}
       try { db.prepare('DELETE FROM rank_stats WHERE player_id = ?').run(String(id)); } catch (_) {}
       try { db.prepare('DELETE FROM rank_games WHERE player_id = ?').run(String(id)); } catch (_) {}
+      try { db.prepare('DELETE FROM dash_scores WHERE player_id = ?').run(Number(id)); } catch (_) {}
     },
     allPlayers() {
       let rows = [];

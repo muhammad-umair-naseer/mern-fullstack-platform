@@ -50,6 +50,12 @@ it. Practice keeps your daily streak alive and counts your typing volume, but it
 never awards ranked points and never touches the racing boards — those stay about
 racing.
 
+**Your slow keys.** The browser times every letter's first try and counts the misses.
+After a few races a small keyboard on the practice results and the stats page shows
+which keys cost you time, and *Practise these* builds a 24-word drill from real
+catalogue words full of them. The timings stay in `localStorage` and a drill never
+reaches the server, so it earns nothing.
+
 **Daily challenge.** One passage per UTC day, the same for everyone, with the same
 golden words (a seeded pick). Everybody plays it in practice mode; your first
 verified finished run is the one that counts, so it is one shot, like a crossword.
@@ -139,6 +145,7 @@ server/
 public/
   js/main.js       orchestrator      js/net.js      socket + backoff reconnect
   js/solo.js       practice engine   js/daily.js    daily strip
+  js/keys.js       your slow keys and the drill made from them
   js/share.js      share dialog      js/team.js     team card
   js/push.js       reminders         js/embed.js    the embeddable widget
   js/clock.js      NTP-style sync    js/interp.js   snapshot interpolation

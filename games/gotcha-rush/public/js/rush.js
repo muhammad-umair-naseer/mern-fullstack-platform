@@ -1,5 +1,5 @@
 /**
- * Solo Rush, played in the browser and dealt by the server.
+ * Solo runs (Rush, the Daily Five, the puzzles you missed), played in the browser and dealt by the server.
  *
  * The engine emits the same message shapes the multiplayer server does
  * (`room`, `reveal`, `game_result`), so the arena UI renders a Rush run with
@@ -16,11 +16,13 @@ const CODE = 'RUSH';
 
 export class RushEngine {
   /**
-   * @param {object} o { bank, lang, me:{id,name,country,avatar}, now:()=>ms, emit:(msg)=>void, credentials:{accountId,token} }
+   * @param {object} o { bank, lang, me:{id,name,country,avatar}, now:()=>ms, emit:(msg)=>void, credentials:{accountId,token}, mode, onDone(daily) }
    */
   constructor(o) {
     this.bank = o.bank;
     this.lang = o.lang;
+    this.mode = o.mode || 'rush';
+    this.total = null;
     this.me = o.me;
     this.now = o.now;
     this.emit = o.emit;
@@ -28,14 +30,15 @@ export class RushEngine {
     this.identity = o.identity || {};
     this.state = 'starting';
     this.roundNo = 0;
-    this.lives = RULES.RUSH_LIVES;
+    this.lives = this.mode === 'rush' ? RULES.RUSH_LIVES : null;
     this.score = 0;
     this.combo = 0;
     this.bestCombo = 0;
     this.correct = 0;
     this.lifelines = 0;
     this.fastestMs = null;
-    this.log = [];
+    this.played = 0;   // rounds the server has counted
+    this.marks = [];   // right or wrong, for the Daily Five's pips
     this.puzzle = null;
     this.answer = null;
     this.answerAt = null;
@@ -43,7 +46,15 @@ export class RushEngine {
     this.timer = null;
     this.gameNo = 1;
     this.run = null;
-    this.started = this.call('/api/rush/start', { ...this.credentials, lang: this.lang }).then((j) => { this.run = j.run; });
+    this.started = this.call('/api/rush/start', { ...this.credentials, lang: this.lang, mode: this.mode }).then((j) => {
+      if (j.done) { this.stop(); o.onDone(j.done); return; }   // today's five are already played
+      this.run = j.run;
+      this.total = j.total;
+      // a Daily Five picked up again after leaving: carry on from the server's count
+      this.roundNo = this.played = j.soFar.rounds;
+      this.marks = j.soFar.marks;
+      this.score = j.soFar.score; this.correct = j.soFar.correct; this.bestCombo = j.soFar.bestCombo;
+    });
     this.started.catch(() => {});   // reported when the first round asks for it
     this.startEndsAt = this.now() + START_MS;
     this.broadcast();
@@ -57,7 +68,7 @@ export class RushEngine {
     return j;
   }
 
-  /** One step of the server's run: next, choices or answer. */
+  /** One step of the server's run: next, lifeline or answer. */
   round(step, extra = {}) {
     return this.call(`/api/rush/${step}`, { accountId: this.credentials.accountId, run: this.run, ...extra });
   }
@@ -70,7 +81,7 @@ export class RushEngine {
   schedule(fn, ms) { clearTimeout(this.timer); this.timer = setTimeout(fn, ms); }
   stop() { clearTimeout(this.timer); this.state = 'stopped'; }
 
-  get roundMs() { return Scoring.rushRoundMs(this.roundNo); }
+  get roundMs() { return Scoring.soloRoundMs(this.mode, this.roundNo); }
 
   player() {
     return { ...this.me, isBot: false, score: this.score, combo: this.combo, locked: this.answer !== null, lifeline: this.lifeline, lives: this.lives, rank: 1, connected: true };
@@ -80,9 +91,9 @@ export class RushEngine {
   broadcast() {
     const now = this.now();
     this.emit({
-      type: 'room', code: CODE, isPrivate: true, hostId: this.me.id, mode: 'rush', lang: this.lang, ranked: true, state: this.state,
-      gameNo: this.gameNo, roundNo: this.roundNo, totalRounds: null, maxPlayers: 1, players: [this.player()],
-      puzzleId: this.puzzle ? this.puzzle.id : null, lines: this.puzzle ? this.puzzle.lines : null,
+      type: 'room', code: CODE, isPrivate: true, hostId: this.me.id, mode: this.mode, lang: this.lang, ranked: this.mode !== 'review', state: this.state,
+      gameNo: this.gameNo, roundNo: this.roundNo, totalRounds: this.total, maxPlayers: 1, players: [this.player()],
+      puzzleId: this.puzzle ? this.puzzle.id : null, choices: this.state === 'round' ? this.choices : null,
       lobbyDeadline: null, startEndsAt: this.state === 'starting' ? this.startEndsAt : null,
       roundStartAt: this.roundStartAt || null, roundEndsAt: this.state === 'round' ? this.roundEndsAt : null, roundMs: this.roundMs,
       revealUntil: this.state === 'reveal' ? this.revealUntil : null, reveal: this.state === 'reveal' ? this.lastReveal : null,
@@ -95,6 +106,7 @@ export class RushEngine {
     let deal;
     try {
       await this.started;
+      if (this.state === 'stopped') return undefined;
       deal = await this.round('next');
     } catch (err) { return this.fail(err); }
     if (this.state === 'stopped') return undefined;
@@ -105,13 +117,14 @@ export class RushEngine {
     this.state = 'round';
     this.answer = null;
     this.answerAt = null;
-    this.lifeline = false;
+    this.lifeline = !!deal.lifeline;
     this.lastReveal = null;
     this.puzzle = puzzle;
-    this.roundStartAt = this.now();
+    this.choices = deal.choices;
+    this.roundStartAt = this.now() - (deal.roundMs - deal.left);   // a round picked up again keeps its clock
     this.roundEndsAt = this.roundStartAt + this.roundMs;
     this.broadcast();
-    this.schedule(() => this.reveal(), this.roundMs);
+    this.schedule(() => this.reveal(), deal.left);
     return undefined;
   }
 
@@ -140,9 +153,9 @@ export class RushEngine {
     this.lifelines += 1;
     this.emit({ type: 'lifeline_used', id: this.me.id });
     try {
-      const j = await this.round('choices');
+      const j = await this.round('lifeline');
       if (this.state === 'round' && this.answer === null) this.emit({ type: 'lifeline', choices: j.choices });
-    } catch (_) { /* offline: the player can still type */ }
+    } catch (_) { /* offline: all four options stay */ }
   }
 
   async reveal() {
@@ -163,18 +176,18 @@ export class RushEngine {
     const ms = answered ? key.ms : null;
     const g = Scoring.grade(this.answer, key.output);
     const { points, bonus } = Scoring.roundPoints({
-      difficulty: this.puzzle.difficulty, full: g.full, correctLines: g.correctLines, totalLines: Math.max(1, key.output.length),
-      answered, msLeft: answered ? roundMs - ms : 0, roundMs, comboBefore: this.combo, first: g.full, lifeline: this.lifeline,
+      difficulty: this.puzzle.difficulty, full: g.full,
+      msLeft: answered ? roundMs - ms : 0, roundMs, comboBefore: this.combo, first: g.full, lifeline: this.lifeline,
     });
     if (g.full) {
       this.combo += 1; this.bestCombo = Math.max(this.bestCombo, this.combo); this.correct += 1;
       this.fastestMs = this.fastestMs == null ? ms : Math.min(this.fastestMs, ms);
-    } else { this.combo = 0; this.lives -= 1; }
+    } else { this.combo = 0; if (this.lives !== null) this.lives -= 1; }
     if (typeof key.lives === 'number') this.lives = key.lives;   // the server's count wins
     this.score += points;
-    if (key.output.length) this.log.push({ id: this.puzzle.id, lines: answered ? this.answer : null, ms, lifeline: this.lifeline });
+    if (key.output.length) { this.played = this.roundNo; this.marks[this.roundNo - 1] = g.full ? 'yes' : 'no'; }
 
-    const last = this.lives <= 0;
+    const last = !!key.last;
     this.state = 'reveal';
     this.revealUntil = now + REVEAL_MS;
     this.lastReveal = {
@@ -198,7 +211,7 @@ export class RushEngine {
   async finish() {
     this.state = 'finished';
     this.resultsUntil = this.now() + 3600000;
-    this.results = [{ ...this.player(), rank: 1, correct: this.correct, bestCombo: this.bestCombo, rounds: this.log.length, lifelines: this.lifelines, fastestMs: this.fastestMs }];
+    this.results = [{ ...this.player(), rank: 1, correct: this.correct, bestCombo: this.bestCombo, rounds: this.played, lifelines: this.lifelines, fastestMs: this.fastestMs }];
     this.broadcast();
     // authoritative settlement: the server re-grades the whole log
     try {

@@ -13,6 +13,7 @@ import { carSvg, paint, SHOWROOM } from './cars.js';
 import { COUNTRIES, flag, detectCountry } from './countries.js';
 import { $, escapeHtml, fmtTime, toast, medal, holdPopups, whenFree } from './ui.js';
 import { Solo, PACERS } from './solo.js';
+import { KeyStats, drillText } from './keys.js';
 import { DailyCard } from './daily.js';
 import { ShareDialog } from './share.js';
 import { TeamCard } from './team.js';
@@ -341,6 +342,7 @@ function renderProfile() {
   renderStreak();
   renderRankChips();
   renderRivals();
+  renderKeys();
   renderGarage();
   renderAchievements();
 }
@@ -620,7 +622,10 @@ function startPractice(opts = {}) {
   solo.start({ pacer: el.pacer.value, ...passageOpts(), ...opts });
 }
 el.btnSolo.addEventListener('click', () => startPractice());
-el.btnSoloAgain.addEventListener('click', () => { el.results.hidden = true; solo.again(); });
+el.btnSoloAgain.addEventListener('click', () => {
+  el.results.hidden = true;
+  if (S.room?.mode === 'drill') startDrill(); else solo.again();
+});
 el.btnSoloWorld.addEventListener('click', () => { leaveRoom(); whenConnected(() => net.send({ type: 'quick' })); });
 el.btnSoloNext.addEventListener('click', () => {
   const id = el.btnSoloNext.dataset.id;
@@ -628,6 +633,40 @@ el.btnSoloNext.addEventListener('click', () => {
   el.results.hidden = true;
   startPractice({ passageId: id });
 });
+
+/* ------------------------------------------------------- your slow keys */
+
+const keys = new KeyStats();
+let drill = null;                              // the drill under way: its letters, their times before it, and what it measures
+typing.onLetter = (letter, ok, ms) => {
+  if (S.room?.state !== 'racing') return;
+  keys.add(letter, ok, ms);
+  if (drill) drill.now.add(letter, ok, ms);
+};
+
+/** Real words full of the letters that slow you down, typed on your own. */
+async function startDrill() {
+  await solo.ready;
+  const letters = keys.slow();
+  if (!letters.length || !solo.catalogue) return;
+  const { lang } = passageOpts();
+  const text = drillText(solo.catalogue.filter((p) => p.lang === lang && p.category === 'prose').map((p) => p.text), letters);
+  if (!text) return;
+  drill = { letters, was: Object.fromEntries(letters.map((l) => [l, keys.keys[l][3]])), now: new KeyStats({ getItem: () => null }) };
+  startPractice({ mode: 'drill', pacer: 'none', bonusWords: [], passage: { id: 'drill', title: `Your slow keys: ${letters.join(' ').toUpperCase()}`, text, lang, category: 'prose' } });
+}
+
+function renderKeys() {
+  const slow = keys.slow();
+  for (const box of document.querySelectorAll('.keys-box')) {
+    box.hidden = !keys.ready;
+    if (box.hidden) continue;
+    box.querySelector('.kb').innerHTML = keys.html();
+    box.querySelector('.keys-say').innerHTML = slow.length ? `Slowest: <b>${slow.join(' ').toUpperCase()}</b>` : 'No key slows you down';
+    box.querySelector('.btn').hidden = !slow.length;
+  }
+}
+for (const b of document.querySelectorAll('.keys-box .btn')) b.addEventListener('click', () => { el.results.hidden = true; startDrill(); });
 
 // /#practice, /#practice/<passage-id> (the /practice pages link here) and
 // /#practice/<passage-id>/ghost/<wr|accountId> ("beat my ghost" share links): start typing straight away
@@ -1239,9 +1278,10 @@ function enterState(m) {
 
 function refreshStateUI(m) {
   el.race.classList.toggle('solo', !!m.solo);
+  document.body.classList.toggle('racing', m.state === 'countdown' || m.state === 'racing');
   el.roomCode.textContent = m.code;
   el.roomCode.disabled = !!m.solo;
-  el.roomType.textContent = m.solo ? (m.mode === 'daily' ? 'Daily' : 'Practice') : m.isPrivate ? (m.ranked ? 'Private' : 'Friendly') : 'Ranked';
+  el.roomType.textContent = m.solo ? (m.mode === 'daily' ? 'Daily' : m.mode === 'drill' ? 'Drill' : 'Practice') : m.isPrivate ? (m.ranked ? 'Private' : 'Friendly') : 'Ranked';
   el.roomType.className = `badge ${m.solo ? 'solo' : m.isPrivate ? 'private' : 'public'}`;
   el.roomType.title = m.solo
     ? 'You are typing on your own. It counts for your days in a row, but not for points.'
@@ -1522,6 +1562,9 @@ function scheduleSend(force) {
 
 function showResults(m) {
   const isSolo = !!m.solo;
+  const isDrill = m.mode === 'drill';
+  keys.save();
+  renderKeys();
   el.results.classList.toggle('solo', isSolo);
   el.podium.hidden = isSolo;
   el.resultsTable.hidden = isSolo;
@@ -1535,8 +1578,13 @@ function showResults(m) {
   el.nextRace.hidden = isSolo;
   el.btnShare.hidden = !S.lastResultId;
   if (isSolo) {
+    if (isDrill && drill) {
+      solo.run.drill = drill.letters.filter((l) => drill.now.keys[l]?.[2])
+        .map((l) => ({ l, was: Math.round(drill.was[l]), now: Math.round(drill.now.keys[l][3]) }));
+      drill = null;
+    }
     el.resultsTitle.textContent = solo.title();
-    el.myRace.hidden = false;
+    el.myRace.hidden = isDrill;               // a drill earns nothing and is not saved
     showMyRace();
     el.mrXp.textContent = 'Saving…';
     el.mrXp.classList.add('unranked');

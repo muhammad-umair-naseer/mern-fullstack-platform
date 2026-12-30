@@ -16,7 +16,7 @@ fs.rmSync(path.dirname(DATA), { recursive: true, force: true });
 process.env.GAME_SSO_SECRET = 'run-tests-only-secret-0123456789abcdef';
 const env = {
   ...process.env, PORT: '0', DATA_FILE: DATA,
-  SOCKETS_PER_IP: '200', ROOMS_PER_IP_PER_MIN: '500', GUESTS_PER_IP_PER_HOUR: '500',   // every test client is on 127.0.0.1
+  RANK_GUESTS: '1', SOCKETS_PER_IP: '200', ROOMS_PER_IP_PER_MIN: '500', GUESTS_PER_IP_PER_HOUR: '500',   // every test client is on 127.0.0.1
   LOBBY_WAIT_MS: '700', INTRO_MS: '150', TURN_MS: '1200', AWAY_TURN_MS: '150', PICK_GAP_MS: '40',
   VOTE_MS: '1200', ROUND_RESULT_MS: '150', SECRET_MS: '1500', REVEAL_STEP_MS: '60', TOPIC_END_MS: '150',
   MATCH_END_MS: '500', BOT_MIN_MS: '40', BOT_MAX_MS: '120', RATINGS_PUBLISH_MS: '1200',
@@ -101,6 +101,10 @@ const tooNew = (emoji) => [...emoji].some((ch) => { const cp = ch.codePointAt(0)
 
 function checkBank() {
   const topics = require('../shared/topics.json');
+  const dealt = require('../server/topics');
+  dealt.forEach((t, i) => t.from.forEach((k, j) => assert.strictEqual(t.o[j], topics[i].o[k])));
+  const top = dealt.reduce((n, t) => n + t.from.slice(0, 4).filter((k) => k < 4).length, 0) / dealt.length;
+  assert.ok(top > 0.5 && top < 1.6, `the first four cards must not be the best four (${top.toFixed(2)} of 4 are, chance is 1)`);
   assert.strictEqual(topics.length, TOPIC_COUNT, `expected ${TOPIC_COUNT} topics in shared/topics.json, got ${topics.length}`);
   const ids = new Set();
   for (const t of topics) {
@@ -153,7 +157,10 @@ function checkScoring() {
   assert.deepStrictEqual(res.values, { 3: 40, 1: 30, 0: 20, 2: 10 }, 'value falls by 10 per rank from the top');
   assert.deepStrictEqual(res.change, { a: 55, b: 75 }, '5 points per coin left');
   assert.deepStrictEqual(res.points, { a: 105, b: 105 }, 'card values plus change');
-  console.log('✓ scoring: auction rules');
+  const rank = [...Array(16).keys()];
+  assert.strictEqual(Scoring.soloTopic(rank, [5, 6, 7], 8, 1000, 20000, 0).points, 0, 'nothing right pays nothing');
+  assert.ok(Scoring.soloTopic(rank, [0, 6, 7], 8, 1000, 20000, 0).points > 0);
+  console.log('✓ scoring: auction rules, crowd read');
 }
 
 // The picture script's title matcher: a wrong entity (an actor for a basketball player) is worse than no picture.
@@ -360,6 +367,42 @@ function checkLimits() {
     for (const bad of ['null', '[]', '"x"', '{']) assert.strictEqual((await http(port, '/api/solo', { method: 'POST', body: bad })).status, 400, `body ${bad} is a 400`);
     assert.strictEqual((await http(port, '/healthz')).status, 200, 'still up after bad bodies');
     console.log(`✓ solo: ${graded} pts dealt and graded on the server, +${solo.body.points} ranked, settled once`);
+
+    /* ---------- the Daily read: same five for everyone, no lives, once a day, resumable ---------- */
+    const dA = (await post('/api/solo/start', { token: A.token, daily: true })).body;
+    let dB = (await post('/api/solo/start', { token: B.token, daily: true })).body;
+    assert.strictEqual(dB.topics.length, Scoring.RULES.DAILY_TOPICS);
+    assert.deepStrictEqual(dA.topics, dB.topics, 'everyone gets the same topics');
+    assert.strictEqual((await post('/api/solo/topic', { token: B.token, run: dB.run, t: dB.topics[1] })).status, 409, 'topics come in order');
+    const dealt = require('../server/topics');
+    let shown = 0;
+    for (let i = 0; i < dB.topics.length; i++) {
+      assert.strictEqual((await post('/api/solo/topic', { token: B.token, run: dB.run, t: dB.topics[i] })).status, 200);
+      if (i === 1) {   // page reloaded with topic 2 open: that topic is a miss, the first one is kept
+        dB = (await post('/api/solo/start', { token: B.token, daily: true })).body;
+        assert.deepStrictEqual([dB.rows.length, dB.rows[1].h, dB.total], [2, [0, 0, 0, 0], shown], 'picks up where it stopped');
+        assert.strictEqual((await post('/api/solo', { token: B.token, run: dB.run })).status, 409, 'cannot be settled half way');
+        continue;
+      }
+      const g = (await post('/api/solo/pick', { token: B.token, run: dB.run, f: [-1, -1, -1], d: dealt.find((t) => t.id === dB.topics[i]).from.indexOf(15) })).body;
+      assert.strictEqual(g.lives, Scoring.RULES.SOLO_LIVES, 'a miss costs no life');
+      shown += g.points;
+    }
+    const before = B.profile.soloBest;
+    const dDone = (await post('/api/solo', { token: B.token, run: dB.run })).body;
+    assert.strictEqual(dDone.total, shown, 'the total is the grades already shown');
+    assert.strictEqual(dDone.profile.daily.rows.length, 5);
+    assert.ok(dDone.unlocked.includes('daily_1') && dDone.place >= 1 && dDone.readers >= 1);
+    assert.strictEqual(dDone.profile.soloBest, Math.max(before, solo.body.total), 'the endless-run record is left alone');
+    assert.strictEqual((await post('/api/solo/start', { token: B.token, daily: true })).status, 409, 'once a day');
+    const Bank = require('../server/bank');
+    const days = new Bank(dealt, { rank: () => [] });
+    for (let d = 20000; d < 20060; d++) {
+      const [x, y] = [d, d + 1].map((n) => days.daily(n));
+      assert.strictEqual(new Set([...x, ...y]).size, 10, 'no repeats within a day or from the day before');
+      for (const i of [0, 2, 4]) assert.ok(bk.topics.find((t) => t.id === x[i]).a.filter(Boolean).length >= 9, `day ${d}: topic ${i + 1} has photos`);
+    }
+    console.log(`✓ daily read: ${dB.topics.join(', ')}; ${dDone.total} pts, place ${dDone.place} of ${dDone.readers}`);
 
     /* ---------- pick a category first: quick matches are keyed by it, tables are seeded with it ---------- */
     const C = new Client(port, 'Cyrus'), D = new Client(port, 'Dua'), E = new Client(port, 'Esa'), F = new Client(port, 'Fahad');

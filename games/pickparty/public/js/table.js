@@ -1,7 +1,7 @@
 // Renders a table from server snapshots. The server sends the whole
 // per-seat snapshot plus a small event (ev) describing what just changed;
 // the event decides which animation and sound play.
-import { $, $$, esc, flag, fmt, listJoin, fly } from './ui.js';
+import { $, $$, esc, flag, fmt, listJoin, fly, share } from './ui.js';
 import * as Bank from './bank.js';
 import { sfx } from './sfx.js';
 import { cardArt, artCredit } from './art.js';
@@ -120,7 +120,7 @@ export function createTable(net, hooks) {
     if (r.phase === 'match_end') {
       el.head.emoji.textContent = '🏆';
       el.head.title.textContent = 'Final standings';
-      el.head.sub.textContent = `${MODE_NAME[r.mode]}, ${m.total} topics`;
+      el.head.sub.textContent = `${MODE_NAME[r.mode]}, ${m.total} ${m.total === 1 ? 'topic' : 'topics'}`;
       el.head.pips.innerHTML = '';
       return;
     }
@@ -420,6 +420,7 @@ export function createTable(net, hooks) {
 
     if (ph === 'intro') {
       el.sheet.innerHTML = `<div class="topic-win"><div class="topic-card"><i>${tp.e}</i><div><b>${esc(tp.t)}</b><small>Topic ${m.t + 1} of ${m.total}</small></div></div></div>
+        ${introFan(T)}
         <p>${r.mode === 'auction'
           ? 'Everyone gets 20 coins. The sixteen cards go on the block one at a time and the top bid takes each one. Empty slots get leftovers for free. Cards score by crowd rank, plus 5 for every coin you keep.'
           : r.mode === 'crowd'
@@ -522,6 +523,13 @@ export function createTable(net, hooks) {
     updateVote();
   });
 
+  // Auction cards stay a surprise, so their layout arrives as -1 and there is no fan.
+  function introFan(T) {
+    const five = T.layout.filter((o) => o >= 0).slice(0, 5);
+    if (five.length < 5) return '';
+    return `<div class="intro-fan" aria-hidden="true">${five.map((o, i) => `<div class="fan-card deal" style="--rot:${(i - 2) * 7}deg;--dx:${(i - 2) * 62}%;--delay:${200 + i * 80}ms">${cardArt(T.id, o, 'cover')}</div>`).join('')}</div>`;
+  }
+
   function runReveal(rv, step, instant) {
     const flips = $$('.flip', el.sheet);
     const r = S.room;
@@ -561,19 +569,34 @@ export function createTable(net, hooks) {
           <span>${esc(s.name)}${sid === r.you ? ' <small>you</small>' : ''}${s.bot ? ' <small>bot</small>' : ''}</span>
           <span class="cards">${m.cards[sid]} <small>${m.cards[sid] === 1 ? 'topic' : 'topics'}</small></span><span class="sc">${fmt(m.scores[sid])} <small>pts</small></span></li>`;
       }).join('')}</ol>
+      ${myDraft(r, m)}
       <div class="you-result">${res ? `
         <div class="stat"><b>${place + 1}${['st', 'nd', 'rd'][place] || 'th'}</b><small>your place</small></div>
         <div class="stat"><b>${res.ranked ? '+' + fmt(res.points) : 'Friendly'}</b><small>${res.ranked ? 'ranked points' : 'no ranking change'}</small></div>
         <div class="stat"><b>${fmt(res.profile.points)}</b><small>total points</small></div>` : '<p class="muted">Saving your result…</p>'}</div>
       ${unlocked.length ? `<div class="unlocks">${unlocked.map((a) => `<span class="unlock">${a.icon} ${esc(a.name)}</span>`).join('')}</div>` : ''}
       <div class="lobby-actions">${r.isPrivate
-        ? `<span class="muted">Back to the table in a few seconds.</span><button type="button" class="btn btn-quiet" data-act="home">Leave table</button>`
-        : `<button type="button" class="btn btn-go" data-act="again">Play again</button><button type="button" class="btn btn-quiet" data-act="home">Home</button>`}</div>`;
+        ? `<span class="muted">Back to the table in a few seconds.</span><button type="button" class="btn btn-quiet" data-act="share">Share</button><button type="button" class="btn btn-quiet" data-act="home">Leave table</button>`
+        : `<button type="button" class="btn btn-go" data-act="again">Play again</button><button type="button" class="btn btn-quiet" data-act="share">Share</button><button type="button" class="btn btn-quiet" data-act="home">Home</button>`}</div>`;
+  }
+
+  // What you drafted, topic by topic, as the cards themselves.
+  function myDraft(r, m) {
+    const rows = (m.history || []).filter((h) => (h.lineups[r.you] || []).length);
+    if (!rows.length) return '';
+    return `<section class="my-draft" aria-label="Your draft">${rows.map((h) => `<div class="my-topic ${h.winners.includes(r.you) ? 'won' : ''}"><b>${esc((Bank.topic(h.id) || {}).t || '')}${h.winners.includes(r.you) ? ' <small>won</small>' : ''}</b><div>${h.lineups[r.you].map((o, i) => `<span class="my-card" style="--i:${i}">${cardArt(h.id, o, 'cover')}<small>${esc(Bank.opt(h.id, o).name)}</small></span>`).join('')}</div></div>`).join('')}</section>`;
+  }
+
+  function matchText() {
+    const r = S.room, m = r.match;
+    const topics = (m.history || []).map((h) => (Bank.topic(h.id) || {}).t).filter(Boolean);
+    return `PickParty, ${MODE_NAME[r.mode]}: ${listJoin(topics)}\n${m.standings.map((sid, i) => `${['🥇', '🥈', '🥉'][i] || `${i + 1}.`} ${seat(sid).name} ${fmt(m.scores[sid])}`).join('\n')}\n${hooks.link()}`;
   }
 
   el.finale.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
+    if (b.dataset.act === 'share') share(matchText());
     if (b.dataset.act === 'again') hooks.quick(S.room.mode);
     if (b.dataset.act === 'home') hooks.home();
   });

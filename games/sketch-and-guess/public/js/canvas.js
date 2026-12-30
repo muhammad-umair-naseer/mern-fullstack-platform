@@ -264,6 +264,7 @@
 
   /** Timelapse of `ops`. Resolves true when finished, false if cancelled. */
   function replay(canvasEl, ops, durationMs = 3500) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) durationMs = 1;
     const token = {};
     replayTokens.set(canvasEl, token);
     const stepper = makeStepper(new Board(canvasEl), ops);
@@ -333,5 +334,5 @@
     });
   }
 
-  window.Canvas = { Board, renderOps, replay, exportGif };
+  window.Canvas = { Board, renderOps, replay, exportGif, stroke: (ctx, op) => drawStroke(ctx, op, 0) };
 })();

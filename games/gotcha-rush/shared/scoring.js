@@ -13,7 +13,6 @@
   const RULES = {
     BASE_MIN: 80,
     BASE_PER_DIFF: 60,
-    PARTIAL_FACTOR: 0.4,
     SPEED_BONUS: 0.5,
     FIRST_BONUS: 60,
     COMBO_STEP: 0.15,
@@ -25,6 +24,7 @@
     RUSH_LIVES: 3,
     RUSH_MAX_ROUNDS: 60,
     RUSH_MIN_ANSWER_MS: 700,
+    REVIEW_ROUNDS: 10,
   };
 
   /** Canonical output form: trailing whitespace per line stripped, trailing blank lines dropped. */
@@ -43,14 +43,12 @@
   function grade(answer, output) {
     const lines = output.map((l, i) => !!answer && i < answer.length && linesMatch(answer[i], l));
     const extra = answer ? Math.max(0, answer.length - output.length) : 0;
-    const correctLines = lines.filter(Boolean).length;
-    return { lines, correctLines, extra, full: !!answer && correctLines === output.length && extra === 0 };
+    return { lines, extra, full: !!answer && lines.every(Boolean) && extra === 0 };
   }
 
   /**
    * Points for one round.
-   * @param {object} o  { difficulty, full, correctLines, totalLines, answered,
-   *                      msLeft, roundMs, comboBefore, first, lifeline }
+   * @param {object} o  { difficulty, full, msLeft, roundMs, comboBefore, first, lifeline }
    */
   function roundPoints(o) {
     const base = RULES.BASE_MIN + RULES.BASE_PER_DIFF * o.difficulty;
@@ -62,8 +60,6 @@
       bonus.combo = 1 + RULES.COMBO_STEP * Math.min(RULES.COMBO_CAP, o.comboBefore);
       points = Math.round((base + bonus.speed) * bonus.combo);
       if (o.first) { bonus.first = RULES.FIRST_BONUS; points += RULES.FIRST_BONUS; }
-    } else if (o.answered) {
-      points = Math.round(base * RULES.PARTIAL_FACTOR * (o.correctLines / o.totalLines));
     }
     if (o.lifeline) points = Math.round(points * RULES.LIFELINE_FACTOR);
     return { points, bonus, base };
@@ -72,6 +68,11 @@
   /** Rush timers shrink every round down to a floor. */
   function rushRoundMs(roundNo) {
     return Math.max(RULES.RUSH_ROUND_MIN_MS, RULES.ROUND_MS - (roundNo - 1) * RULES.RUSH_SHRINK_MS);
+  }
+
+  /** Time for one solo round: only Rush gets faster, the Daily Five and the replay of missed puzzles keep the full clock. */
+  function soloRoundMs(mode, roundNo) {
+    return mode === 'rush' ? rushRoundMs(roundNo) : RULES.ROUND_MS;
   }
 
   /** Difficulty window for a Rush round: warms up, then climbs. */
@@ -83,5 +84,5 @@
     return { minDiff: 3, maxDiff: 5, prefer: Math.min(5, 3 + Math.floor((r - 10) / 4)) };
   }
 
-  return { RULES, normalizeOutput, linesMatch, grade, roundPoints, rushRoundMs, rushDifficulty };
+  return { RULES, normalizeOutput, linesMatch, grade, roundPoints, rushRoundMs, soloRoundMs, rushDifficulty };
 }));

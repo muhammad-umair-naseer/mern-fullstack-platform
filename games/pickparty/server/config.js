@@ -36,6 +36,7 @@ module.exports = {
 
   RATINGS_PUBLISH_MS: n('RATINGS_PUBLISH_MS', 10 * 60 * 1000),
   RANKED_PRIVATE: process.env.RANKED_PRIVATE === '1',
+  RANK_GUESTS: process.env.RANK_GUESTS === '1',   // guests on today's Daily read board too: a LAN party, or the test suite
   DEV: process.env.DEV === '1',
   SOLO_POINTS_PER_DAY: n('SOLO_POINTS_PER_DAY', 1200),  // ranked points from solo runs, per account per UTC day
 

@@ -7,7 +7,9 @@ The server is Node + Express 5 + Socket.IO 4 with SQLite (better-sqlite3). The c
 ## Features
 
 - **Two game modes:** Quick Play matches you with strangers and fills empty seats with bots; a private room is for friends with a code and your own rules. See [Game modes](#game-modes).
-- **Lobby settings (private rooms, host only):** 2 to 6 rounds, 60/80/100/120 second draw time, 2 to 12 players, word categories (Tech, Everyday, Food, Animals, Roman Urdu), custom words with a "custom words only" option, and hints on or off.
+- **Solo play:** *Today's eight* deals the same eight doodles to everyone once a day (`/daily`); *Doodle Dash* is one 60 second clock where every right answer buys 4 seconds (`/dash`). The server deals, times and scores both; the browser never gets the word early. Solo play keeps the daily streak but gives no ranking points.
+- **Drawing tools:** brush, straight line, rectangle, oval, fill, eraser, undo, redo. Keys: B L R O F E, 1 to 4 for size, Ctrl+Z and Ctrl+Shift+Z.
+- **Lobby settings (private rooms, host only):** 2 to 6 rounds, 60/80/100/120 second draw time, 2 to 12 players, word categories (eleven packs, from Everyday and Food to Stories and magic and Roman Urdu), custom words with a "custom words only" option, and hints on or off.
 - **Choosing a word:** the drawer gets 3 choices (easy, medium, hard) and has 10 seconds to pick, after which one is picked at random. A word is not offered twice in the same game while unused words remain.
 - **Drawing tools:** 20-colour palette, 4 brush sizes, eraser, flood fill, undo (also Ctrl/Cmd+Z) and clear. Strokes are smoothed.
 - **Guessing:** guesses are not case-sensitive. A guess one letter away gets a private "so close!" message. Players who have guessed chat in a secret channel that only other correct guessers and the drawer can see.
@@ -66,6 +68,9 @@ Open http://localhost:3000 in two browser windows (or on two devices) to play. A
 │   ├── scoring.js          points for guessers and drawers
 │   ├── words.js            word picking, masks, guess normalisation, Levenshtein, custom word parsing
 │   ├── words.json          word bank by category and difficulty
+│   ├── doodles.json        the doodles bots and solo play use (built by scripts/build-doodles.js)
+│   ├── doodles.js          unpacks a doodle, accepts other names for it (sofa, couch)
+│   ├── dash.js             solo play: Today's eight and Doodle Dash
 │   ├── validate.js         payload sanitising (drawing ops, names, chat, settings) and per-socket rate limiters
 │   ├── profanity.js        word-list profanity filter (English and Roman Urdu) with leetspeak folding
 │   ├── db.js               SQLite setup, player identities and the gallery table
@@ -101,7 +106,8 @@ Open http://localhost:3000 in two browser windows (or on two devices) to play. A
 
 Bots in Quick Play:
 
-- They never draw, so a round is one turn per human. They only guess: each bot has a skill level, easy words and revealed hints make it more likely to get the word, and it may type a few unrelated wrong guesses first. Their guesses go through the same chat checks and scoring as everyone else's, and they can give a thumbs up.
+- They draw when few people are in the room: a round always has at least three turns, people first, and a lone player starts by guessing. Their drawings are real doodles from `server/doodles.json`, drawn line by line. A bot drawing can win the Best Drawing vote but never goes in the public gallery.
+- They also guess, but only once there is enough of a drawing to go on: each bot has a skill level, easy words and revealed hints make it more likely to get the word, and it may type a few unrelated wrong guesses first. Their guesses go through the same chat checks and scoring as everyone else's, and they can give a thumbs up.
 - A human joining a full quick room takes a bot's seat. When the last human leaves, the bots go too and the room is closed.
 - Bots are never saved to the database or the leaderboard. A quick game is ranked only if at least 2 humans finished it.
 - The timings live in the exported `QUICK` object in `server/game.js` (the tests shorten them).
@@ -113,7 +119,7 @@ Bots in Quick Play:
 3. Every player draws once per round. When it's your turn, pick one of the three words within 10 seconds.
 4. If you're drawing: draw the word. No letters or numbers! Chat is off for the drawer during the turn.
 5. If you're guessing: type guesses into the chat. A correct guess is never shown to the others. They only see that you got it.
-6. A turn ends when time runs out, when everyone has guessed, or when the drawer leaves. The word and everyone's points are then shown for 5 seconds.
+6. A turn ends when time runs out, when everyone has guessed, or when the drawer leaves. Once every person has guessed, bots get 5 more seconds, not the rest of the clock. The word and everyone's points are then shown for 5 seconds.
 7. After the last round, vote for the best drawing (you can't vote for your own). In a private room the host can then take everyone back to the lobby for another game. A quick room moves on to the next game by itself.
 
 ## Scoring
@@ -220,3 +226,7 @@ How it behaves:
 ## License
 
 MIT (as declared in `package.json`).
+
+## Doodle credit
+
+`server/doodles.json` is made from the [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset) by Google, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 265 words and 1,416 drawings were picked, scaled and packed by `scripts/build-doodles.js`; each drawing was checked by eye and the unclear, written-on or rude ones were cut.

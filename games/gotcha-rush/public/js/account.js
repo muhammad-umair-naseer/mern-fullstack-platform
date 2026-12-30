@@ -32,7 +32,8 @@ export function titleFor(level) {
 
 const EMPTY = {
   points: 0, matches: 0, wins: 0, podiums: 0, rounds: 0, correct: 0, accuracy: 0, bestCombo: 0, bestRush: 0, rushRuns: 0,
-  perfects: 0, friendlies: 0, friendlyWins: 0, langs: { js: { rounds: 0, correct: 0 }, py: { rounds: 0, correct: 0 } },
+  perfects: 0, friendlies: 0, friendlyWins: 0, langs: { js: { rounds: 0, correct: 0 }, py: { rounds: 0, correct: 0 }, sql: { rounds: 0, correct: 0 } },
+  daily: null, dailyOpen: null, missed: 0,
   streak: 0, bestStreak: 0, playedToday: false, today: { points: 0, matches: 0, wins: 0 }, week: { points: 0, matches: 0, wins: 0 },
   achievements: [], rivals: [],
 };

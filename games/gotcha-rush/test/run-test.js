@@ -56,16 +56,16 @@ function correctAnswer(bank, room) { return bank.byId.get(room.puzzleId).output;
   console.log('✓ quick match paired both players in', a.room.code);
   await a.until((c) => c.room.state === 'round', 15000, 'round 1');
   assert.ok(a.room.players.filter((p) => p.isBot).length >= 2, 'bots filled the lobby');
-  assert.ok(a.room.puzzleId && a.room.lines >= 1 && !a.room.puzzle, 'round carries a puzzle id and line count only');
+  assert.ok(a.room.puzzleId && !a.room.puzzle && a.room.choices.length === 4 && a.room.choices.includes(correctAnswer(bank, a.room).join('\n')), 'round carries a puzzle id and four options, the answer among them');
   assert.strictEqual(a.room.ranked, true, 'public match is ranked');
-  { const pz = bank.byId.get(a.room.puzzleId); console.log(`✓ round 1: ${pz.lang} "${pz.title}" d${pz.difficulty}, ${a.room.lines} line(s) — id on the wire, code from the client bank`); }
+  { const pz = bank.byId.get(a.room.puzzleId); console.log(`✓ round 1: ${pz.lang} "${pz.title}" d${pz.difficulty} — id on the wire, code from the client bank`); }
 
   // round 1: A correct fast, B uses lifeline then answers wrong
   const r1 = a.room.roundNo;
   a.send({ type: 'answer', lines: correctAnswer(bank, a.room) });
   b.send({ type: 'lifeline' });
   await b.until((c) => c.lifeline, 3000, 'lifeline choices');
-  assert.ok(b.lifeline.choices.length >= 3 && b.lifeline.choices.includes(correctAnswer(bank, a.room).join('\n')), 'choices contain the answer');
+  assert.ok(b.lifeline.choices.length === 2 && b.lifeline.choices.includes(correctAnswer(bank, a.room).join('\n')) && b.lifeline.choices.every((c) => a.room.choices.includes(c)), 'the lifeline leaves the answer and one wrong option');
   const wrong = b.lifeline.choices.find((c) => c !== correctAnswer(bank, a.room).join('\n'));
   b.send({ type: 'answer', lines: wrong.split('\n') });
   await a.until((c) => c.reveals.length >= 1, 15000, 'reveal 1');
@@ -76,7 +76,7 @@ function correctAnswer(bank, room) { return bank.byId.get(room.puzzleId).output;
   assert.ok(ra.correct && ra.points > 0 && ra.combo === 1, 'A graded correct with points');
   assert.strictEqual(rev.firstCorrectId, a.id, 'A was first correct');
   assert.ok(ra.bonus.first > 0 && ra.bonus.speed > 0, 'first + speed bonuses applied');
-  assert.ok(!rb.correct && rb.lifeline, 'B graded wrong with lifeline flagged');
+  assert.ok(!rb.correct && rb.lifeline && rb.points === 0, 'B graded wrong with lifeline flagged, for nothing');
   assert.ok(rev.output.length && rev.explain.length > 20, 'reveal carries output + explanation');
   console.log(`✓ reveal 1: A +${ra.points} (speed ${ra.bonus.speed}, first ${ra.bonus.first}), B +${rb.points}, standings ${rev.standings.map((s) => s.name + ':' + s.score).join(' ')}`);
 
@@ -129,7 +129,7 @@ function correctAnswer(bank, room) { return bank.byId.get(room.puzzleId).output;
   const bankRes = await get('/api/bank');
   const pub = JSON.parse(bankRes.body);
   assert.strictEqual(pub.puzzles.length, bank.size, 'bank endpoint serves every puzzle');
-  assert.ok(pub.puzzles.every((p) => p.code && p.lines >= 1 && p.output === undefined && p.explain === undefined), 'public bank carries no answers');
+  assert.ok(pub.puzzles.every((p) => p.code && p.output === undefined && p.explain === undefined), 'public bank carries no answers');
   assert.ok(bankRes.headers.etag && /max-age=/.test(bankRes.headers['cache-control']), 'bank is cacheable');
   const again = await get('/api/bank', { 'if-none-match': bankRes.headers.etag });
   assert.strictEqual(again.status, 304, 'ETag revalidation returns 304');
@@ -157,9 +157,11 @@ function correctAnswer(bank, room) { return bank.byId.get(room.puzzleId).output;
     const deal = (await step('next')).json;
     assert.ok(deal.id && deal.roundNo === i + 1 && bank.byId.get(deal.id).lang === 'py', 'a py puzzle is dealt');
     dealt.push(deal.id);
+    const answer = bank.byId.get(deal.id).output.join('\n');
+    assert.ok(deal.choices.length === 4 && deal.choices.includes(answer), 'dealt with four options');
     if (i === 0) {
-      const ch = (await step('choices')).json;
-      assert.ok(ch.choices.includes(bank.byId.get(deal.id).output.join('\n')), 'lifeline choices hold the answer');
+      const ch = (await step('lifeline')).json;
+      assert.ok(ch.choices.length === 2 && ch.choices.includes(answer), 'the lifeline keeps the answer');
     }
     await wait(800);   // faster than 700 ms is not a human
     const rv = (await step('answer', { lines: i < 2 ? bank.byId.get(deal.id).output : ['wrong'] })).json;
@@ -175,7 +177,7 @@ function correctAnswer(bank, room) { return bank.byId.get(room.puzzleId).output;
   assert.strictEqual(rr.rounds, 5, 'five rounds scored');
   assert.strictEqual(rr.correct, 2);
   assert.ok(rr.score > 0 && rr.points > 0 && rr.profile.bestRush === rr.score && rr.profile.rushRuns === 1, 'rush stored on the account');
-  const half = Scoring.roundPoints({ difficulty: bank.byId.get(dealt[0]).difficulty, full: true, correctLines: 1, totalLines: 1, answered: true, msLeft: 0, roundMs: Scoring.rushRoundMs(1), comboBefore: 0, first: true, lifeline: true }).points;
+  const half = Scoring.roundPoints({ difficulty: bank.byId.get(dealt[0]).difficulty, full: true, msLeft: 0, roundMs: Scoring.rushRoundMs(1), comboBefore: 0, first: true, lifeline: true }).points;
   assert.ok(rr.score >= half, 'shared scoring rules applied');
   console.log(`✓ rush dealt and timed by the server: score ${rr.score}, +${rr.points} pts, best rush ${rr.profile.bestRush}`);
 

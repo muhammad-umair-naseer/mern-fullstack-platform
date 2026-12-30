@@ -16,6 +16,7 @@ import { escapeHtml } from './ui.js';
 // every `out` is what the real runtime prints; answers are [you, s1, s2, s3, s4]
 const ROUNDS = [
   { lang: 'js', code: 'console.log(0.1 + 0.2 === 0.3);', out: 'false', answers: ['false', 'true', 'false', 'false', 'true'], order: [2, 0, 3, 1, 4] },
+  { lang: 'sql', code: 'SELECT COUNT(*) FROM users\nWHERE name = NULL;', out: '0', answers: ['0', '3', '0', 'NULL', '0'], order: [4, 0, 2, 3, 1] },
   { lang: 'py', code: 'print("5" * 3)', out: '555', answers: ['555', '15', '555', 'error', '555'], order: [0, 4, 2, 1, 3] },
   { lang: 'js', code: 'console.log(typeof NaN);', out: 'number', answers: ['number', 'NaN', 'number', 'number', 'undefined'], order: [3, 0, 1, 2, 4] },
   { lang: 'py', code: 'x = [0] * 3\nprint(x)', out: '[0, 0, 0]', answers: ['[0, 0, 0]', '[0, 0, 0]', '[0]', '0', '[0, 0, 0]'], order: [1, 0, 4, 3, 2] },
@@ -119,7 +120,7 @@ export function createRoom(host, { avatar = 'bolt', country = 'UN' } = {}) {
   }
 
   function fill(r) {
-    parts.file.textContent = r.lang === 'js' ? 'main.js' : 'main.py';
+    parts.file.textContent = `main.${r.lang}`;
     parts.dot.className = `rc-dot ${r.lang}`;
     parts.round.textContent = (idx % ROUNDS.length) + 1;
     parts.code.innerHTML = highlightLines(r.code, r.lang).map((html, i) => `<span class="rl"><span style="--i:${i}">${html}</span></span>`).join('');

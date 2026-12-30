@@ -1,6 +1,7 @@
 'use strict';
 // Ranking boards computed from accounts on demand (cached briefly).
-const { weekKey } = require('./accounts');
+const cfg = require('./config');
+const { weekKey, dayKey } = require('./accounts');
 
 const META = [
   { id: 'points', label: 'Ranked points', windows: ['all', 'week'] },
@@ -8,6 +9,7 @@ const META = [
   { id: 'crowd', label: 'Votes won', windows: ['all'] },
   { id: 'mind', label: 'Loves read', windows: ['all'] },
   { id: 'solo', label: 'Best crowd read', windows: ['all'] },
+  { id: 'daily', label: "Today's read", windows: ['all'] },
   { id: 'streak', label: 'Best streak', windows: ['all'] },
 ];
 
@@ -18,6 +20,7 @@ function value(acc, cat, win, wk) {
     case 'crowd': return acc.votes;
     case 'mind': return acc.loves;
     case 'solo': return acc.soloBest;
+    case 'daily': return acc.daily && acc.daily.day === dayKey(Date.now(), 0) ? acc.daily.total : 0;
     case 'streak': return acc.streak.best;
     default: return 0;
   }
@@ -36,6 +39,7 @@ class Boards {
       const wk = weekKey(Date.now());
       const rows = this.accounts.all()
         .filter((a) => sc === 'GLOBAL' || a.country === sc)
+        .filter((a) => meta.id !== 'daily' || cfg.RANK_GUESTS || a.id.startsWith('cx_'))   // one go a day: a fresh guest would be a second one
         .map((a) => ({ id: a.id, name: a.name, avatar: a.avatar, country: a.country, v: value(a, meta.id, w, wk) }))
         .filter((r) => r.v > 0)
         .sort((a, b) => b.v - a.v || a.name.localeCompare(b.name));
