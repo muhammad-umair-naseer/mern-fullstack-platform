@@ -100,8 +100,15 @@ Crowd read is for when you want to play alone. On each topic you guess the crowd
 - Your **combo** is a streak of good topics. Each topic with three or more hits grows it, and a bigger combo multiplies your points, up to two times. A topic with fewer than three hits resets it to zero.
 - The clock starts at 20 seconds and drops by one second every topic, down to 10.
 - Locking in quickly earns a small speed bonus.
+- Nothing right means no points for that topic.
 
 The run ends when your lives are gone. Your best run shows on the home screen.
+
+### The Daily read
+
+The **Daily read** is a short version with a finish line. Everyone gets the same five topics each day, and there are no lives to lose, so you always play all five. You can play it once a day. If you close the page half way, press Play again and it carries on from the next topic.
+
+At the end you see a grid of what you got right, out of 20, and, if you are signed in, your place among today's players. Press **Share** to copy the grid and send it to a friend. New topics arrive at midnight UTC.
 
 ## Culture, topics and match length
 

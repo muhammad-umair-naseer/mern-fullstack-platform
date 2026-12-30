@@ -23,12 +23,19 @@ Every round follows a clear and fast-paced turn structure:
 2. **Sketch on the canvas.** The drawer gets a 20-color artist palette, 4 brush sizes, flood fill, eraser, and full undo/redo history. Letters and numbers are forbidden!
 3. **Type your guesses.** Guessers type into the chat box. Guesses are not case-sensitive. If your guess is just one letter off, you'll receive a private "so close!" alert.
 4. **Secret guesser chat.** Once you guess correctly, you enter a secret channel where you can chat with the drawer and other successful guessers without spoiling the word.
-5. **Score reveal.** When the clock runs out or everyone has guessed, the secret word is revealed alongside points earned by both drawer and guessers.
+5. **Score reveal.** When the clock runs out or everyone has guessed (bots only get five extra seconds), the secret word is revealed alongside points earned by both drawer and guessers.
 
 | Mode | Players | Turn Timer | Words | Best For |
 | --- | --- | --- | --- | --- |
-| **Quick Play** | 2–8 | 80 seconds | Everyday, Food, Animals | Jump in instantly & ranked play |
-| **Private Room** | 2–12 | 60–120 seconds | Custom + 5 categories | Game nights with friends & family |
+| **Quick Play** | 2–8 | 80 seconds | Everyday, Food, Animals, Nature, Sports | Jump in instantly & ranked play |
+| **Private Room** | 2–12 | 60–120 seconds | Custom + 11 categories | Game nights with friends & family |
+
+## Playing on your own
+
+Two modes need no other players. In both, a doodle is drawn in front of you and you type what it is. The doodles were drawn by real people for Google's open Quick, Draw! collection.
+
+- **Today's eight** gives everyone the same eight doodles each day. You can play it once a day, and your result can be shared.
+- **Doodle Dash** is one 60-second clock. Every right answer adds 4 seconds, so a good streak keeps you going.
 
 ## Drawing tools and keyboard shortcuts
 
@@ -37,6 +44,7 @@ The drawing canvas runs at a crisp 800×600 resolution with sub-pixel stroke smo
 - **Palette:** 20 hand-picked colors plus an eraser tool.
 - **Brush sizes:** 4 distinct thicknesses for fine outlines, bold silhouettes, or rapid shading.
 - **Flood fill:** Tap the paint bucket to fill enclosed regions with zero color bleed.
+- **Shapes:** Draw a straight line, a box or an oval by dragging from one side to the other.
 - **Undo / Redo:** Tap the undo icon or press **Ctrl+Z** (or **Cmd+Z** on a Mac) to reverse previous strokes.
 - **Clear canvas:** Reset the canvas when you need a fresh start.
 

@@ -250,7 +250,7 @@ print(sum(g), sum(g), list(g))
 
 ## Practise them against other people
 
-These 10 come from a bank of 42 verified Python puzzles in [Gotcha Rush](/games/gotcha-rush). In the game you type the exact output against a clock while up to four other players do the same, then the real output prints line by line against yours, with the explanation underneath. Solo Rush mode gives you three lives and a timer that keeps shrinking.
+These 10 come from a bank of 91 verified Python puzzles in [Gotcha Rush](/games/gotcha-rush). In the game you pick the right output from four options against a clock while up to four other players do the same, then the real output prints line by line next to your pick, with the explanation underneath. Solo Rush mode gives you three lives and a timer that keeps shrinking.
 
 Prefer JavaScript? Try our [10 tricky JavaScript output questions](/blog/javascript-output-questions). For more ways to practise, see our [free coding games](/games).
 

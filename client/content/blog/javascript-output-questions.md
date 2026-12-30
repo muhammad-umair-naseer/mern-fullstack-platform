@@ -227,7 +227,7 @@ console.log(JSON.stringify([undefined]));
 
 ## Practise them against other people
 
-Reading answers is one thing. Typing the exact output against a clock, with four other players locking in around you, is how these stick. That is what [Gotcha Rush](/games/gotcha-rush) does: the same kind of snippets, live rooms, a combo for every round in a row you get right, and an explanation after every reveal. It is free and runs in your browser.
+Reading answers is one thing. Picking the right output against a clock, with four other players locking in around you, is how these stick. That is what [Gotcha Rush](/games/gotcha-rush) does: the same kind of snippets, live rooms, a combo for every round in a row you get right, and an explanation after every reveal. It is free and runs in your browser.
 
 If you also write Python, the same format is waiting in [10 tricky Python output questions](/blog/python-output-questions). For more games like this, see our [free coding games](/games).
 

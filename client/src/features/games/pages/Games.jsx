@@ -22,7 +22,7 @@ const GAMES = [
     kind: 'Code quiz',
     title: 'Gotcha Rush',
     line: 'Read the snippet, call what it prints, beat the clock.',
-    tags: ['JavaScript & Python', 'Live rooms', 'Solo Rush'],
+    tags: ['JS, Python & SQL', 'Live rooms', 'Daily Five'],
     port: 3001,
   },
   {
@@ -38,7 +38,7 @@ const GAMES = [
     kind: 'Party draft',
     title: 'PickParty',
     line: 'Draft the best picks, read the room, dodge the dud.',
-    tags: ['Snake drafts', 'Live auction', 'Mind reader'],
+    tags: ['Snake drafts', 'Live auction', 'Daily read'],
     port: 5001,
   },
   {
@@ -46,7 +46,7 @@ const GAMES = [
     kind: 'Drawing party',
     title: 'Sketch & Guess',
     line: 'Pick a word, sketch it on the canvas, race to guess.',
-    tags: ['Live rooms', 'Smart bots', 'Best Drawing vote'],
+    tags: ['Live rooms', 'Bots that draw', 'Daily doodles'],
     port: 7001,
   },
   {

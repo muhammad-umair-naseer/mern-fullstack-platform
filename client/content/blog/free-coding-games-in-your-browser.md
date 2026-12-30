@@ -9,7 +9,7 @@ image: /blog/covers/free-coding-games-in-your-browser.webp
 imageAlt: "A gaming desk lit in purple and pink neon with a monitor, a PC tower and a glowing HELLO sign"
 ---
 
-These are free coding games that run in your browser: **Gotcha Rush**, where you read a short JavaScript or Python snippet and type exactly what it prints, and **TypeDash**, a live typing race where you can type prose or real lines of code against other players. Both are free, both open in a tab, and neither asks you to make an account first.
+These are free coding games that run in your browser: **Gotcha Rush**, where you read a short JavaScript, Python or SQL snippet and pick what it prints, and **TypeDash**, a live typing race where you can type prose or real lines of code against other players. Both are free, both open in a tab, and neither asks you to make an account first.
 
 Most "coding games" teach one idea with puzzles built for children, or turn programming into a drag and drop exercise. These two are different. They use the real languages, the real symbols and the real behaviour that trips up working developers, and they put you against other people with a clock running.
 
@@ -31,14 +31,14 @@ Both games on this page were built around those four rules.
 
 ## Gotcha Rush: guess what the code prints
 
-Gotcha Rush is a multiplayer **"what does this print?"** game. A room of up to five players sees the same tricky snippet. Everyone types the output they expect, line by line, before the clock runs out. Then the real output prints against your answer, followed by a short explanation of why the language behaved that way.
+Gotcha Rush is a multiplayer **"what does this print?"** game. A room of up to five players sees the same tricky snippet. Everyone picks the output they expect from four options before the clock runs out. Then the real output prints against your answer, followed by a short explanation of why the language behaved that way.
 
-It is built on the gotchas every developer meets sooner or later: type coercion, floating point, closures in loops, the event loop, mutable default arguments, `is` versus `==`. The puzzle bank has 83 snippets, 41 in JavaScript and 42 in Python, and every expected output was produced by actually running the code on [Node.js](https://nodejs.org/) and official [Python Software Foundation runtime](https://www.python.org/), not typed in by hand.
+It is built on the gotchas every developer meets sooner or later: type coercion, floating point, closures in loops, the event loop, mutable default arguments, `is` versus `==`. The puzzle bank has 213 snippets, 92 in JavaScript, 91 in Python and 30 in SQL. Every expected output was produced by actually running the code, on [Node.js](https://nodejs.org/), [Python](https://www.python.org/) or [SQLite](https://www.sqlite.org/), not typed in by hand.
 
 What keeps it a game rather than a quiz:
 
-- **Typed answers, not multiple choice.** You get one box per line of output. Whitespace is forgiven, case is not.
-- **A lifeline** turns a round into four options, for half the points.
+- **Believable wrong options.** The three wrong options in each round are mistakes people often make, so guessing rarely works for long.
+- **A lifeline** takes away two wrong options, for half the points.
 - **Speed matters.** Locking in early earns a bonus, being first in the room earns another, and a combo multiplier grows with every round in a row you get right.
 - **Solo Rush** gives you three lives, endless rounds and a timer that keeps shrinking. Your best run goes on the Rush board.
 
@@ -82,7 +82,7 @@ Each game also has worldwide rankings, with a global board and one for your own 
 
 ## Coding games for beginners
 
-You do not need to be an experienced developer to start. Gotcha Rush puzzles are graded from 1 to 4, and the easiest ones test things you meet in your first weeks of a language, such as what `"1" + 1` gives in JavaScript or how floor division works in Python. Every reveal explains the answer, so a wrong guess still teaches you something.
+You do not need to be an experienced developer to start. Gotcha Rush puzzles are graded from 1 to 5, and the easiest ones test things you meet in your first weeks of a language, such as what `"1" + 1` gives in JavaScript or how floor division works in Python. Every reveal explains the answer, so a wrong guess still teaches you something.
 
 If you are at the very start, a game works best next to a course. Our free [Python development course](/learn/python-development) and [full stack web development course](/learn/full-stack-web) cover the language basics that these puzzles test.
 
@@ -109,7 +109,7 @@ Yes. Both Gotcha Rush and TypeDash are free to play in the browser, with no down
 They help most with the parts of coding that need repetition: reading code quickly, predicting what it will do, and typing symbols without hunting for them. They work best next to a structured course that teaches the concepts first.
 
 ### Which programming languages does Gotcha Rush use?
-JavaScript and Python. The bank has 83 puzzles, 41 in JavaScript and 42 in Python, and every answer was produced by running the code on Node 22 and CPython 3.12.
+JavaScript, Python and SQL. The bank has 213 puzzles: 92 in JavaScript, 91 in Python and 30 in SQL. Every answer was produced by running the code.
 
 ### Can I play TypeDash on my phone?
 Yes. TypeDash works on phones and can be installed as an app from the browser. The keyboard opens as the race starts, so it is ready when the countdown hits go.

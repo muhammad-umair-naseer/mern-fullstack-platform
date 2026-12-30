@@ -104,6 +104,12 @@ When you share a practice result, the share page includes a link so a friend can
 
 Two things to know. Guest scores are not ranked. To get a place on the boards, press the **Sign in** link under the play buttons. Also, practice runs and private games with friends never give ranked points. Those come only from public races.
 
+## Find and fix your slow keys
+
+After a few races, TypeDash shows a small keyboard with your slow keys in a warmer color. You will find it on the results of a practice run and on your stats page. A key counts as slow when you take longer to find it or often miss it.
+
+Press **Practise these** to type 24 real words full of those letters. At the end you see your old time and your new time for each key. A drill gives no points, and your key times stay in your own browser.
+
 ## Tips for your first few races
 
 - Look at the next word, not the letter you just typed.
@@ -126,6 +132,9 @@ The wrong letter does not go into the text. The letter you needed turns red, you
 
 ### Can I play TypeDash on my own?
 Yes. Press Type on your own to practise against a pacer car, your own best run or the ghost of the world record. Practice keeps your play streak going but does not give ranked points.
+
+### Can TypeDash show which keys slow me down?
+Yes. After a few races a small keyboard marks your slowest keys, and Practise these builds a short drill from words that use them.
 
 ### What is the daily paragraph?
 It is one paragraph that everyone in the world types on the same day. Press Have a go in the Today strip to play it. Only your first finished run counts, and it has its own board each day.
