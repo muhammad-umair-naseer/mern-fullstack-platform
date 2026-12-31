@@ -43,6 +43,7 @@
     "build": "npm run blog && npm run sitemap && vite build && npm run prerender",
     "test": "vitest run",
     "sitemap": "node scripts/sitemap.mjs",
+    "sitemap:dates": "node scripts/sitemap.mjs --save",
     "prerender": "node scripts/prerender.mjs",
     "blog": "node scripts/build-blog.mjs",
     "prestart": "npm run sync:vendors && npm run blog",

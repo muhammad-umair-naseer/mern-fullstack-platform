@@ -4,6 +4,7 @@ description: Two free coding games in your browser: guess what JavaScript and Py
 author: Umair
 date: 2026-10-03
 tags: [games, coding, typing]
+home: /games
 targetQuery: free coding games
 image: /blog/covers/free-coding-games-in-your-browser.webp
 imageAlt: "A gaming desk lit in purple and pink neon with a monitor, a PC tower and a glowing HELLO sign"

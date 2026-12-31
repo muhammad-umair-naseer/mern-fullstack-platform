@@ -4,6 +4,7 @@ description: We are building a free offline AI assistant for computer and phone.
 author: Abdullah
 date: 2026-09-27
 tags: [ai, privacy, tools]
+home: /services/ai-automation
 targetQuery: free offline ai assistant
 image: /blog/covers/free-offline-ai-assistant.webp
 imageAlt: "A developer searching and indexing local desktop documents and files with magnifying focus in warm ambient light"

@@ -99,9 +99,9 @@ if (existsSync(DIR)) {
       ...(meta.answer ? { answer: meta.answer, takeaways: [meta.takeaway1, meta.takeaway2, meta.takeaway3].filter(Boolean) } : {}),
       author: meta.author || 'Cortexis Solution Hub',
       ...(meta.showAuthorBio === 'false' ? { showAuthorBio: false } : {}),
-      // A post can live on another page instead of /blog/<slug>: the service
-      // page it belongs to renders it in full, the blog card links there, and
-      // /blog/<slug> redirects, so the words sit at one address only.
+      // The page that also shows this post in full (a course, game or service).
+      // /blog/<slug> still opens, but names that page as canonical and stays
+      // out of the sitemap, so search engines index one copy.
       home: meta.home || '',
       // The course this post is the guide for: its page links back here.
       course: meta.course || '',

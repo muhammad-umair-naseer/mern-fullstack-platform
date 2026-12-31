@@ -4,6 +4,7 @@ description: New to drafting games? Learn PickParty in five minutes. Take turns 
 author: Umair
 date: 2026-10-09
 tags: [games, party games, multiplayer]
+home: /games/pickparty
 targetQuery: drafting party game
 image: /blog/covers/pickparty-online-drafting-party-game.webp
 imageAlt: "The PickParty home screen with a fan of picture cards, the game modes and the culture and match length settings"

@@ -129,9 +129,10 @@ const BlogPost = () => {
         robots="index, follow, max-image-preview:large"
         description={post.description}
         image={post.image ? absolute(post.image) : undefined}
-        // A course guide is read in full on its course page, which is the one
-        // copy search engines should index; this page names it as canonical.
-        path={post.home && post.home.startsWith('/learn/') ? post.home : `/blog/${post.slug}`}
+        // A post with a home is also shown in full on that page (a course, a
+        // game, a service), which is the one copy search engines should index;
+        // this page names it as canonical.
+        path={post.home || `/blog/${post.slug}`}
         schema={[
           {
             '@context': 'https://schema.org',

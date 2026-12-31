@@ -4,6 +4,7 @@ description: How to play Gotcha Rush, a free guess the output game. Read a short
 author: Abdullah
 date: 2026-10-09
 tags: [games, javascript, python, multiplayer]
+home: /games/gotcha-rush
 targetQuery: guess the output game
 image: /blog/covers/gotcha-rush-guess-the-output-game.webp
 imageAlt: "The Gotcha Rush home screen with a language picker and buttons for Quick Match, Solo Rush and Play with friends"

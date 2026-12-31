@@ -4,6 +4,7 @@ description: "A guide to Sketch & Guess: how to pick words, sketch with smooth b
 author: Umair
 date: 2026-10-15
 tags: [games, party games, multiplayer, drawing]
+home: /games/sketch-and-guess
 targetQuery: online drawing guessing game
 image: /blog/covers/sketch-and-guess-online-drawing-game.webp
 imageAlt: "Hands sketching colorful doodles and illustrations on a canvas during an online multiplayer game"

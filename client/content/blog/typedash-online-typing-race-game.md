@@ -4,6 +4,7 @@ description: TypeDash is a free typing race game in your browser. Learn the mode
 author: Umair
 date: 2026-10-09
 tags: [games, typing, multiplayer]
+home: /games/typedash
 targetQuery: online typing race game
 image: /blog/covers/typedash-online-typing-race-game.webp
 imageAlt: "The TypeDash home screen with a live race track, a button to race other people and options to type on your own or play the daily paragraph"
