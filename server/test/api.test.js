@@ -283,6 +283,13 @@ test('play the whole course through to a certificate', async () => {
       const owed = await api('GET', lastTopic, { token });
       assert.equal(owed.data.chapterQuizOwed?.chapterId, chapter.id, "the chapter's last topic leads to its owed quiz");
     }
+    const recapPath = `/api/learn/courses/${course.slug}/chapters/${chapter.position}/complete`;
+    if (lastTopic) {
+      assert.equal((await api('GET', recapPath)).status, 401, 'the recap needs a sign-in');
+      assert.equal((await api('GET', recapPath, { token })).status, 403, 'the recap is closed until the chapter quiz is passed');
+      await api('POST', `/api/learn/quiz/chapter/${chapter.id}`, { token, body: { answers: chapterQuiz.data.questions.map(() => -1) } });
+      assert.equal((await api('GET', recapPath, { token })).status, 403, 'a failed attempt does not open it');
+    }
     const pass = await api('POST', `/api/learn/quiz/chapter/${chapter.id}`, {
       token,
       body: { answers: await answersFor(chapterQuiz.data.questions) },
@@ -290,6 +297,14 @@ test('play the whole course through to a certificate', async () => {
     assert.equal(pass.status, 200, JSON.stringify(pass));
     assert.equal(pass.data.passed, true);
     if (lastTopic) assert.equal((await api('GET', lastTopic, { token })).data.chapterQuizOwed, null, 'a passed chapter quiz is no longer owed');
+    if (lastTopic || chapter === chapters.at(-1)) {
+      const { status, data } = await api('GET', recapPath, { token });
+      assert.equal(status, 200);
+      assert.equal(data.percent, 100);
+      assert.deepEqual(data.recap.map((r) => Boolean(r.title && r.keyPoint)), lessons.map(() => true), 'every topic has its key point');
+      assert.equal(Boolean(data.next?.lessonId), chapter !== chapters.at(-1), 'the next chapter is open, unless this was the last');
+      assert.equal(data.finalUnlocked, chapter === chapters.at(-1));
+    }
   }
 
   const userId = (await q('SELECT id FROM users WHERE email = ?').get(learner.email)).id;

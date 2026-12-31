@@ -2,6 +2,7 @@ import { gameUrlFor } from '../../../config.js';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Seo from '../../../seo/Seo.jsx';
+import { AdSlot } from '../../../lib/adsense.jsx';
 import { breadcrumbs, hostedArticle, itemList } from '../../../seo/schema.js';
 import { absolute } from '../../../seo/site.js';
 import PageHero from '../../../components/PageHero.jsx';
@@ -286,6 +287,8 @@ export default function Games() {
           </div>
         </div>
       </section>
+
+      <AdSlot />
 
       {ARTICLE && <ServiceArticle post={ARTICLE} label="From the playground" />}
     </main>

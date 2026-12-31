@@ -13,6 +13,7 @@ import AiKeyTakeaways from '../../../components/blog/AiKeyTakeaways.jsx';
 import { getAuthor } from '../../../data/authors.js';
 import { parseBlogContent } from '../../../lib/blogParser.js';
 import Seo from '../../../seo/Seo.jsx';
+import { AdSlot, NoAds } from '../../../lib/adsense.jsx';
 import { breadcrumbs, faq } from '../../../seo/schema.js';
 import { SITE, absolute } from '../../../seo/site.js';
 import '../../learning/components/LessonView.css';
@@ -90,6 +91,7 @@ const BlogPost = () => {
   if (!post) {
     return (
       <main className="min-h-screen">
+        <NoAds />
         <Seo title="Post not found" description="That post is not here." path={`/blog/${slug}`} noindex />
         <PageHero
           align="center"
@@ -205,6 +207,8 @@ const BlogPost = () => {
 
           {/* AI Key Takeaways / Executive Summary for AEO & GEO */}
           <AiKeyTakeaways post={post} />
+
+          <AdSlot />
 
           {/* Cleaned Article Body */}
           <div className="cx-lv-in cx-lv-body" style={{ '--i': 3 }}>

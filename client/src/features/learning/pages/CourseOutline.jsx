@@ -10,6 +10,7 @@ import CourseOutlineVisual from '../../../components/heroes/CourseOutlineVisual.
 import { courseCover } from '../../../data/courseCovers.js';
 import { photos } from '../../../assets/lux/index.js';
 import Seo from '../../../seo/Seo.jsx';
+import { AdSlot, NoAds } from '../../../lib/adsense.jsx';
 import { course as courseSchema, breadcrumbs, hostedArticle } from '../../../seo/schema.js';
 import { ClaudeProPill } from '../components/ClaudePro.jsx';
 import { POSTS } from '../../../data/blog.generated.js';
@@ -254,6 +255,7 @@ const CourseOutline = () => {
   if (status === 'error') {
     return (
       <main className="min-h-screen">
+        <NoAds />
         <Seo title="Course not found" description="That course is not in the library." path={`/learn/${slug}`} noindex />
         <PageHero
           align="center"
@@ -820,6 +822,8 @@ const CourseOutline = () => {
           </div>
         </section>
       )}
+
+      <AdSlot />
 
       {guide && <ServiceArticle post={guide} label="The course guide" />}
     </main>

@@ -623,3 +623,63 @@
     animation: none;
   }
 }
+
+/* --- chapter complete -------------------------------------------------- */
+
+.lp-recap {
+  list-style: none;
+  counter-reset: recap;
+  margin: 0;
+  padding: 0.4rem clamp(1.1rem, 0.7rem + 1.6vw, 2rem);
+}
+
+.lp-recap li {
+  counter-increment: recap;
+  position: relative;
+  padding: 1.35rem 0 1.35rem 2.9rem;
+}
+
+.lp-recap li + li {
+  border-top: 1px solid var(--line);
+}
+
+.lp-recap li::before {
+  content: counter(recap, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--copper);
+}
+
+.lp-recap h3,
+.lp-onward-next h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem);
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.lp-recap p {
+  margin: 0.5rem 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lp-onward-next {
+  margin-top: 2.75rem;
+}
+
+.lp-onward-next h3 {
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem);
+}
+
+.lp-onward-next p {
+  margin: 0.9rem 0 1.75rem;
+  max-width: 52ch;
+  line-height: 1.6;
+}

@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import { AdSense } from './lib/adsense.jsx';
+import { AdGate } from './lib/adsense.jsx';
 import RequireAuth from './components/RequireAuth';
 import { AuthProvider } from './context/AuthContext';
 import Footer from './components/Footer';
@@ -52,6 +52,7 @@ const Dashboard = lazy(() => import('./features/learning/pages/Dashboard.jsx'));
 const CourseOutline = lazy(() => import('./features/learning/pages/CourseOutline.jsx'));
 const LessonView = lazy(() => import('./features/learning/pages/LessonView.jsx'));
 const ChapterQuiz = lazy(() => import('./features/learning/pages/ChapterQuiz.jsx'));
+const ChapterComplete = lazy(() => import('./features/learning/pages/ChapterComplete.jsx'));
 const FinalExam = lazy(() => import('./features/learning/pages/FinalExam.jsx'));
 const CertificateView = lazy(() => import('./features/learning/pages/CertificateView.jsx'));
 
@@ -78,13 +79,13 @@ export default function App() {
     <Router>
       {/* Must sit inside Router: it reads the current location. */}
       <ScrollToTop />
-      <AdSense />
       <AuthProvider>
       <div className="App">
         <SilkBackdrop />
         <ClaudeAnnouncementBar />
         <Navbar />
         <RouteTransition>
+        <AdGate>
         <Suspense
           fallback={
             <div className="lx-route-loading" role="status" aria-label="Loading page">
@@ -140,6 +141,7 @@ export default function App() {
             <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
             <Route path="/learn/:slug/lesson/:lessonId" element={<RequireAuth><LessonView /></RequireAuth>} />
             <Route path="/learn/:slug/quiz/:chapterId" element={<RequireAuth><ChapterQuiz /></RequireAuth>} />
+            <Route path="/learn/:slug/chapter/:position/complete" element={<RequireAuth><ChapterComplete /></RequireAuth>} />
             <Route path="/learn/:slug/final" element={<RequireAuth><FinalExam /></RequireAuth>} />
 
             {/* Navigation aliases & clean 301-style client redirects */}
@@ -153,6 +155,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </AdGate>
         </RouteTransition>
         <Footer />
       </div>

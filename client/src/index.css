@@ -660,3 +660,13 @@ html .lx-services, html .lx-values, html .lx-process, html .lx-academy, html .lx
 picture {
   display: contents;
 }
+
+/* An ad (lib/adsense.jsx). The height is fixed before the ad arrives, and
+   stays if none does, so the page never moves. */
+.cx-ad {
+  width: min(100% - 2 * var(--gutter), 970px);
+  margin: 64px auto;
+}
+.cx-lv-sheet .cx-ad, .lx-tool-ui .cx-ad { width: 100%; }
+.cx-ad span { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: center; }
+.cx-ad ins { display: block; height: 280px; overflow: hidden; }

@@ -6,6 +6,7 @@ import { useAuth } from "../../../context/AuthContext.jsx";
 import { useCatalogueFilter } from "../../../hooks/useCatalogueFilter.jsx";
 import { useGridReveal } from "../../../hooks/useGridReveal.jsx";
 import Seo from "../../../seo/Seo.jsx";
+import { AdSlot, NoAds } from "../../../lib/adsense.jsx";
 import { breadcrumbs, itemList, faq as faqSchema } from "../../../seo/schema.js";
 import PageHero from "../../../components/PageHero.jsx";
 import CoursesVisual, { CourseCover } from "../../../components/heroes/CoursesVisual.jsx";
@@ -281,6 +282,7 @@ const Courses = () => {
 
         {status === "error" && (
           <p className="text-center text-ink-3">
+            <NoAds />
             Could not load the course catalogue. Please refresh the page.
           </p>
         )}
@@ -352,6 +354,8 @@ const Courses = () => {
           </div>
         )}
       </section>
+
+      {status === "ready" && filtered.length > 0 && <AdSlot />}
 
       <FaqSection page="/courses" title="Questions about the courses" />
     </main>

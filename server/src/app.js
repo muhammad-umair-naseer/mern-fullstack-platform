@@ -159,9 +159,10 @@ if (process.env.NODE_ENV === 'production') {
     if (/^\/whatsapp-bot(?:\/|$)/.test(req.path)) return res.redirect(301, req.path.replace('/whatsapp-bot', '/your-bot'));
     // Public catalogue routes are all prerendered. Missing slugs must be real
     // HTTP 404s rather than an indexable 200 containing a "not found" page.
-    const lessonRoute = /^\/learn\/([^/]+)\/(?:lesson\/\d+|quiz\/\d+|final)\/?$/.exec(req.path);
+    const lessonRoute = /^\/learn\/([^/]+)\/(?:lesson\/\d+|quiz\/\d+|chapter\/\d+\/complete|final)\/?$/.exec(req.path);
     const knownLesson = lessonRoute && fs.existsSync(path.join(buildDir, 'learn', lessonRoute[1], 'index.html'));
     const known = /^\/(?:login|signup|dashboard|verify|forgot-password)\/?$/.test(req.path) || /^\/certificate\/[^/]+\/?$/.test(req.path) || knownLesson;
+    if (/\/complete\/?$/.test(req.path)) res.set('X-Robots-Tag', 'noindex');
     return res.status(known ? 200 : 404).sendFile(shell);
   });
 }

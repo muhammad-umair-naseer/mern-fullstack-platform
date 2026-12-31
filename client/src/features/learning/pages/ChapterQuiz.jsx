@@ -85,7 +85,8 @@ const ChapterQuiz = () => {
         />
 
         <div className="lp-narrow">
-          <Quiz questions={payload.questions} onSubmit={submit} submitLabel="Check my answers" />
+          <Quiz questions={payload.questions} onSubmit={submit} submitLabel="Check my answers"
+            next={{ to: `/learn/${slug}/chapter/${payload.chapter.position}/complete`, label: 'Continue' }} />
         </div>
       </div>
     </main>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
 import useCountUp from './useCountUp.jsx';
 import bringIntoView from './bringIntoView.js';
 import './Quiz.css';
@@ -35,7 +36,9 @@ const Score = ({ percent }) => {
 // anchorRef (optional) is what to bring into view when a result lands. It
 // defaults to the result card; the final exam passes the block that also holds
 // its "Certificate issued" panel, so the learner sees both at once.
-const Quiz = ({ questions, onSubmit, submitLabel = 'Submit answers', passMark, anchorRef }) => {
+//
+// next (optional), { to, label }, is where a pass leads.
+const Quiz = ({ questions, onSubmit, submitLabel = 'Submit answers', passMark, anchorRef, next }) => {
   const [answers, setAnswers] = useState(() => questions.map(() => -1));
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -81,6 +84,14 @@ const Quiz = ({ questions, onSubmit, submitLabel = 'Submit answers', passMark, a
   };
 
   if (result) {
+    const onward = result.passed && next && (
+      <Link to={next.to} className="btn lx-btn cx-qz-btn">
+        {next.label}
+        <span className="lx-btn-disc" aria-hidden="true">
+          <ArrowRight size={15} />
+        </span>
+      </Link>
+    );
     return (
       <div className="cx-qz" ref={rootRef}>
         <div
@@ -107,6 +118,7 @@ const Quiz = ({ questions, onSubmit, submitLabel = 'Submit answers', passMark, a
           <p className="cx-qz-verdict">
             {result.passed ? 'Passed.' : 'Not passed yet. The ones marked ✕ need another look.'}
           </p>
+          {onward && <p className="cx-qz-onward">{onward}</p>}
         </div>
 
         <ol className="cx-qz-review">
@@ -144,7 +156,8 @@ const Quiz = ({ questions, onSubmit, submitLabel = 'Submit answers', passMark, a
         </ol>
 
         <div className="cx-qz-again cx-anim-rise" style={{ '--i': step(result.review.length, 10) }}>
-          <button type="button" onClick={retry} className="btn lx-btn cx-qz-btn">
+          {onward}
+          <button type="button" onClick={retry} className={`btn ${onward ? 'lx-btn-ghost' : 'lx-btn'} cx-qz-btn`}>
             Try again
             <span className="lx-btn-disc" aria-hidden="true">
               <RotateCcw size={14} />

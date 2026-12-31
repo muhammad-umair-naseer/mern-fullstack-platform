@@ -13,6 +13,7 @@ import ToolCard from '../components/ToolCard.jsx';
 import PrivacyComparisonTable from '../components/PrivacyComparisonTable.jsx';
 import '../../learning/components/ToolCard.css';
 import Seo from '../../../seo/Seo.jsx';
+import { AdSlot, NoAds } from '../../../lib/adsense.jsx';
 import { breadcrumbs, softwareApplication, faq, howTo } from '../../../seo/schema.js';
 const ToolkitRunner = lazy(() => import('../components/ToolkitRunner.jsx'));
 const PdfCompressor = lazy(() => import('../components/PdfCompressor.jsx'));
@@ -125,7 +126,7 @@ export default function ToolDetail() {
   const { slug } = useParams();
   const tool = toolBySlug(slug);
 
-  if (!tool) return <NotFound />;
+  if (!tool) return <><NoAds /><NotFound /></>;
 
   const category = CATEGORIES.find((c) => c.id === tool.category);
   const complexity = COMPLEXITY[tool.complexity];
@@ -378,6 +379,9 @@ export default function ToolDetail() {
 
         {/* High Information Gain Architecture & Privacy Comparison for AEO & GEO */}
         {live && <PrivacyComparisonTable toolName={tool.name} slug={tool.slug} />}
+
+        {/* Below the comparison, clear of the tool's upload and download buttons. */}
+        {live ? <AdSlot /> : <NoAds />}
 
         {/* The long-form guide, keyed by slug rather than mounted inside the
             tool. One component can serve several URLs and each URL needs its

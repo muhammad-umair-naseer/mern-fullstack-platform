@@ -9,6 +9,7 @@ import '../../learning/components/ToolCard.css';
 import { useGridReveal } from '../../../hooks/useGridReveal.jsx';
 import bringIntoView from '../../learning/components/bringIntoView.js';
 import Seo from '../../../seo/Seo.jsx';
+import { AdSlot } from '../../../lib/adsense.jsx';
 import { breadcrumbs, itemList, faq as faqSchema } from '../../../seo/schema.js';
 import FaqSection from '../../../components/FaqSection.jsx';
 import { faqsFor } from '../../../data/faqs.js';
@@ -166,6 +167,7 @@ const Tools = () => {
           </div>
         </div>
       </section>
+      <AdSlot />
       <FaqSection page="/tools" title="Questions about the tools" />
     </main>
   );

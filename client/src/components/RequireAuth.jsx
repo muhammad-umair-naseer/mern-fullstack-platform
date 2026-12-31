@@ -10,8 +10,8 @@ const RequireAuth = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] grid place-items-center">
-        <div className="h-10 w-10 rounded-full border-2 border-indigo-500/30 border-t-indigo-400 animate-spin" />
+      <div className="lx-route-loading" role="status" aria-label="Loading page">
+        <span />
       </div>
     );
   }

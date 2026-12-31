@@ -12,6 +12,7 @@ import {
   submitTopicQuiz,
   getChapterQuiz,
   submitChapterQuiz,
+  getChapterComplete,
 } from './quiz.controller.js';
 import { getFinal, startFinal, answerFinal, submitFinal } from './final.controller.js';
 import { verifyCertificate } from './certificate.controller.js';
@@ -35,7 +36,7 @@ const router = Router();
 const safe = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 // Numeric path ids: anything else is a plain 404 before it reaches a query.
-for (const name of ['id', 'lessonId', 'chapterId']) {
+for (const name of ['id', 'lessonId', 'chapterId', 'position']) {
   router.param(name, (req, res, next, value) =>
     /^\d{1,15}$/.test(value) ? next() : res.status(404).json({ message: 'Not found' })
   );
@@ -56,6 +57,7 @@ router.get('/quiz/lesson/:lessonId', requireAuth, safe(getTopicQuiz));
 router.post('/quiz/lesson/:lessonId', requireAuth, safe(submitTopicQuiz));
 router.get('/quiz/chapter/:chapterId', requireAuth, safe(getChapterQuiz));
 router.post('/quiz/chapter/:chapterId', requireAuth, safe(submitChapterQuiz));
+router.get('/courses/:slug/chapters/:position/complete', requireAuth, safe(getChapterComplete));
 
 // --- final exam ------------------------------------------------------------
 // One timed attempt and one retake; see services/finalExam.service.js.

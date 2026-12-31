@@ -5,6 +5,7 @@ import PageHero from '../../../components/PageHero.jsx';
 import { useGridReveal } from '../../../hooks/useGridReveal.jsx';
 import BlogVisual from '../../../components/heroes/BlogVisual.jsx';
 import Seo from '../../../seo/Seo.jsx';
+import { AdSlot } from '../../../lib/adsense.jsx';
 import { breadcrumbs, itemList } from '../../../seo/schema.js';
 import { SITE } from '../../../seo/site.js';
 
@@ -100,6 +101,7 @@ const Blog = () => {
             </div>
           )}
         </div>
+        <AdSlot />
       </section>
     </main>
   );

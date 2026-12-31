@@ -295,6 +295,8 @@
 
 .cx-qz-again {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   justify-content: center;
   padding-top: 0.6rem;
 }
@@ -373,6 +375,10 @@
   max-width: 32ch;
   font-size: 1.05rem;
   color: var(--ink-2);
+}
+
+.cx-qz-onward {
+  margin: 1.4rem 0 0;
 }
 
 .cx-qz-badge {
