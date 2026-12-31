@@ -30,10 +30,8 @@ import {
  * that section 7 therefore says plainly instead: no URL input, no trimming,
  * no output format other than MP3, one file per run, no tag editing, no
  * stream copy. "mp4 to mp3 without losing quality" is answered as bitrate
- * guidance and never echoed as a claim, because the encode is lossy. "mp4 to
- * mp3 no file size limit" is answered as "no cap enforced by the tool", not
- * as "unlimited", because a multi-gigabyte recording can still fail with a
- * raw error. MKV and AVI are mentioned with the caveat that some file
+ * guidance and never echoed as a claim, because the encode is lossy. The
+ * size limit stated, 50 MB per video, is the enforced one (core/limits.js). MKV and AVI are mentioned with the caveat that some file
  * dialogs will not offer them, since the picker filters on video types.
  *
  * The privacy outcome is stated (nothing stored, nothing retained); the
@@ -56,7 +54,7 @@ export default function Mp4ToMp3SeoArticle() {
       </h2>
 
       <p className="lead text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-8">
-        A two-hour lecture recording, a Zoom call you need to transcribe, a
+        A lecture recording, a Zoom call you need to transcribe, a
         concert clip you only ever listen to. In each case the picture is dead
         weight and the sound is the point. Converting <strong>MP4 to MP3</strong>{' '}
         throws the video away and keeps the audio in a file that is a fraction
@@ -387,8 +385,8 @@ export default function Mp4ToMp3SeoArticle() {
         </h3>
         <ul className="list-disc pl-6 space-y-2">
           <li>
-            <strong>Turning a lecture recording into MP3.</strong> A two-hour
-            screen capture of slides and a voice is enormous and useless on a
+            <strong>Turning a lecture recording into MP3.</strong> A long
+            screen capture of slides and a voice is heavy and useless on a
             phone. At 128 kbps the audio alone fits in a pocket and plays on
             the bus. This is the single most common reason students land here.
           </li>
@@ -543,8 +541,8 @@ export default function Mp4ToMp3SeoArticle() {
               'Pick the video in the panel at the top of this page, leave the bitrate at its default or lower it for speech, and press Extract MP3 Audio Track. The video stream is discarded and only the sound is kept, as an MP3 named after your file. Nothing to sign up for and no watermark.',
             ],
             [
-              'Is there an MP4 to MP3 converter with no file size limit?',
-              'This one does not enforce a size cap or a paid tier for bigger files, which is what most people mean when a converter says the file is too large. Be aware that a very long, multi-gigabyte recording can still fail with an error rather than a polite size warning. If that happens, run the video through our video compressor first; the audio track survives and the smaller file goes through.',
+              'Is there a file size limit on this MP4 to MP3 converter?',
+              'Yes. Each video can be up to 50 MB, with no paid tier for bigger files. If yours is larger, export it at a lower resolution or cut it into parts on your own device first; the audio track survives and the smaller file goes through.',
             ],
             [
               'Which bitrate should I choose: 128, 192 or 320 kbps?',

@@ -31,7 +31,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there any limit on how many PDF files I can compress per day?",
-      a: "No. There are zero daily caps, zero document limits, and no hidden subscriptions. You can compress as many PDF documents as you need, completely free of charge.",
+      a: "No. There are zero daily caps and no hidden subscriptions. Each PDF can be up to 50 MB. You can compress as many PDF documents as you need, completely free of charge.",
     },
   ],
   'pdf-merger': [
@@ -41,7 +41,7 @@ const TOOL_FAQS = {
     },
     {
       q: "How many PDFs can I combine at once, and is there a size limit?",
-      a: "Two is the minimum, and nothing is capped, queued or counted — neither the number of documents nor their size. Large batches simply take longer to work through, though a very large one is limited by the memory available to your session; if a merge stalls, split it into two and merge the two results. The summary at the end tells you how many documents you added, how many pages came out and how large the finished file is.",
+      a: "Two is the minimum. You can add up to 20 PDFs at a time, 50 MB each and 100 MB together, and then add more. Large batches take longer to work through, and a very large one is limited by the memory available to your session; if a merge stalls, split it into two and merge the two results. The summary at the end tells you how many documents you added, how many pages came out and how large the finished file is.",
     },
     {
       q: "Can I choose the order of pages instead of just the order of files?",
@@ -79,7 +79,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit for PDF to Word conversion?",
-      a: "No. There is no size cap and no daily limit on how many documents you convert. Very large files simply take longer to process, and a desktop will get through them faster than a phone.",
+      a: "Yes. Each PDF can be up to 50 MB and 200 pages. There is no daily limit on how many documents you convert. Large files take longer to process, and a desktop will get through them faster than a phone.",
     },
     {
       q: "Are my documents safe when I convert them?",
@@ -117,7 +117,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a limit on how big the PDF can be?",
-      a: "There is no size cap and no page cap. A longer document simply takes proportionally longer, and the progress readout names each split document as it is built. A run carries on to the end once it starts, so it is worth checking your ranges before you begin a very long job.",
+      a: "Each PDF can be up to 50 MB, and there is no page cap. A longer document simply takes proportionally longer, and the progress readout names each split document as it is built. A run carries on to the end once it starts, so it is worth checking your ranges before you begin a very long job.",
     },
     {
       q: "Is it safe to split confidential documents here?",
@@ -143,7 +143,7 @@ const TOOL_FAQS = {
     },
     {
       q: "How long does a long document take?",
-      a: "It depends on the page count and how dense each page is, and we will not quote a figure we have not measured on your file. What we can tell you is the shape of it: pages are handled one after another in order, so the time grows with the number of pages rather than staying flat, and the progress readout names the page it is on so you can judge the pace after the first few. For anything in the hundreds of pages, split it first.",
+      a: "It depends on the page count and how dense each page is, and we will not quote a figure we have not measured on your file. What we can tell you is the shape of it: pages are handled one after another in order, so the time grows with the number of pages rather than staying flat, and the progress readout names the page it is on so you can judge the pace after the first few. Each run takes up to 50 pages, so split a longer document first.",
     },
     {
       q: "Which languages can it recognise?",
@@ -177,7 +177,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a limit on file size or how many PDFs I can convert?",
-      a: "No. There is no size cap and no daily quota. Larger documents simply take longer to work through, and a laptop will get through a very long report faster than a phone will.",
+      a: "Each PDF can be up to 50 MB and 200 pages. Add up to 20 files and 100 MB at a time; there is no daily quota. Larger documents simply take longer to work through, and a laptop will get through a very long report faster than a phone will.",
     },
     {
       q: "Are my documents safe when I convert them?",
@@ -245,7 +245,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a page or file size limit, and are my files kept?",
-      a: "There is no page limit, no size cap and no daily quota; a very long document simply takes longer to render its previews. Your files are not stored on our servers, not retained after your session, and never used for training or analytics.",
+      a: "A PDF can be up to 50 MB and 200 pages, and there is no daily quota. For a longer document, use the PDF splitter, which has no page limit. Your files are not stored on our servers, not retained after your session, and never used for training or analytics.",
     },
   ],
   'pdf-jpg': [
@@ -275,7 +275,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a limit on how many pages I can convert?",
-      a: "No. There is no page cap, no file size limit and no daily quota. A long document simply takes longer to work through than a short one.",
+      a: "Yes. A PDF can be up to 200 pages and 50 MB, and there is no daily quota. Split a longer document first with the PDF splitter.",
     },
   ],
   'pdf-organizer': [
@@ -391,7 +391,7 @@ const TOOL_FAQS = {
     },
     {
       q: "How long does a big PDF take to open in the rotator?",
-      a: "Every page is turned into a thumbnail before the rotate controls appear, so a few pages are ready almost immediately while a several-hundred-page scan needs a minute or so on the progress bar first. Nothing is lost while you wait, and the percentage readout keeps you posted.",
+      a: "Every page is turned into a thumbnail before the rotate controls appear, so a few pages are ready almost immediately while a scan near the 200-page limit needs a minute or so on the progress bar first. Nothing is lost while you wait, and the percentage readout keeps you posted.",
     },
     {
       q: "What happens if I add something that is not a PDF?",
@@ -515,7 +515,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a limit on file size or number of pages?",
-      a: "No. There is no size cap, no page cap and no daily limit on how many documents you run through it. Very long documents simply take longer, and you can trim one down with the page remover or the splitter first if you only need a section.",
+      a: "Yes. A PDF can be up to 50 MB and 200 pages. There is no daily limit on how many documents you run through it. For a longer document, cut out the section you need with the splitter first.",
     },
     {
       q: "Are my files safe when I extract images from a PDF?",
@@ -571,7 +571,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit, and can I convert a whole document?",
-      a: "No file size limit, no page cap and no daily quota. Choose All Pages with PSD or EPS for a ZIP with one file per page, or PS for a single multi-page PostScript document. At 600 DPI on a long document the export itself can become too large to finish, so test one page first.",
+      a: "Each PDF can be up to 50 MB and 200 pages. There is no daily quota. Choose All Pages with PSD or EPS for a ZIP with one file per page, or PS for a single multi-page PostScript document. At 600 DPI on a long document the export itself can become too large to finish, so test one page first.",
     },
   ],
   'pdf-powerpoint': [
@@ -627,7 +627,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size or page limit for converting a large PDF to EPUB?",
-      a: "There is no artificial cap: no page count, no megabyte ceiling and no daily quota. The progress bar walks through every page, so a long document simply takes longer to finish.",
+      a: "Yes. A PDF can be up to 50 MB and 200 pages, and there is no daily quota. The progress bar walks through every page, so a long document takes longer to finish.",
     },
     {
       q: "Will the chapters in my EPUB match the chapters in the PDF?",
@@ -637,7 +637,7 @@ const TOOL_FAQS = {
   'pdf-spreadsheet-suite': [
     {
       q: "How do I convert multiple PDF to Excel at once for free?",
-      a: "Queue every PDF in the panel at the top of this page and click Convert to Excel. The batch becomes one .xlsx workbook with a worksheet for every page. No account, no email step, no watermark, no file cap.",
+      a: "Queue every PDF in the panel at the top of this page and click Convert to Excel. The batch becomes one .xlsx workbook with a worksheet for every page. No account, no email step and no watermark.",
     },
     {
       q: "Can I get a PDF to spreadsheet free online without signing up?",
@@ -661,7 +661,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a bulk PDF to XLSX option with no file limit?",
-      a: "This is it. No limit on files in the queue, no size limit per file and no daily quota. Just keep filenames short enough that 31-character tab names stay distinct, and do not queue the same file twice.",
+      a: "This one has limits: add up to 20 PDFs and 100 MB at a time, with each PDF up to 50 MB and 200 pages. There is no daily quota. Keep filenames short enough that 31-character tab names stay distinct, and do not queue the same file twice.",
     },
   ],
   'pdf-html': [
@@ -828,8 +828,8 @@ const TOOL_FAQS = {
       a: "JPEG cannot store transparency, so any see-through area is filled with black. If the transparent background matters, keep the file as PNG or WebP and shrink it with the PNG compressor instead of converting it.",
     },
     {
-      q: "Is this a JPEG compressor with no file size limit, and is the free JPEG compressor unlimited?",
-      a: "There is no daily quota, no per-file cap set by us, no account tier and no count limit. Extremely large images from high-megapixel cameras can occasionally fail to produce a result; if that happens, run the picture through the image resizer first and try again.",
+      q: "Is there a file size limit on this JPEG compressor, and is it free?",
+      a: "It is free, and each image can be up to 50 MB. There is no daily quota, no account tier and no limit on how many you compress. Extremely large images from high-megapixel cameras can occasionally fail to produce a result; if that happens, run the picture through the image resizer first and try again.",
     },
   ],
   'png-compressor': [
@@ -847,7 +847,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit or a daily limit?",
-      a: "There is no size cap and no daily quota. Compress one image or forty. A very large image takes a little longer to work through than a small one, which is the only practical difference.",
+      a: "Each image can be up to 50 MB, and there is no daily quota. Compress one image or forty. A very large image takes a little longer to work through than a small one.",
     },
     {
       q: "Can I compress several PNG files at once?",
@@ -925,7 +925,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit on this video compressor?",
-      a: "No cap is written into the tool and there is no daily quota, so it is a free video compressor with no file size limit in the ordinary sense. The honest caveat is that multi-gigabyte files and long 4K clips can fail partway or take a long time. Capping the width at 1280 helps those complete.",
+      a: "Yes. Each video can be up to 50 MB, and there is no daily quota. Long 4K clips under that size can still fail partway or take a long time. Capping the width at 1280 helps those complete.",
     },
     {
       q: "Will compressing lose quality?",
@@ -937,7 +937,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Can I compress MP4 without a watermark, free and unlimited?",
-      a: "No watermark, free, and no limit on how many files you run or how often. The only practical constraints are one file at a time and that very large files may not complete. There is no counter ticking down and no upgrade being held back.",
+      a: "No watermark, free, and no limit on how many files you run or how often. The limits are one file at a time and 50 MB per file. There is no counter ticking down and no upgrade being held back.",
     },
     {
       q: "Why did it say Re-encoded MP4 instead of showing a percentage?",
@@ -1026,8 +1026,8 @@ const TOOL_FAQS = {
       a: "No. Every frame is flattened onto a solid black background, so a transparent sticker-style GIF comes out with black behind it. Keep the original for anything that needs a see-through backdrop. Opaque GIFs, which is nearly every screen recording and reaction GIF, are unaffected.",
     },
     {
-      q: "Is it really a free GIF compressor with no watermark and no limits?",
-      a: "Yes. There is no account, no email, no watermark on the output and no daily quota. It handles one GIF per run, and you can run it as many times as you like. The download is a plain animated GIF named after your original with _compressed added.",
+      q: "Is it really a free GIF compressor with no watermark?",
+      a: "Yes. There is no account, no email, no watermark on the output and no daily quota. It handles one GIF of up to 50 MB per run, and you can run it as many times as you like. The download is a plain animated GIF named after your original with _compressed added.",
     },
   ],
   'video-converter': [
@@ -1053,7 +1053,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit?",
-      a: "There is no cap or quota written into the tool, but it is built for ordinary clips rather than multi-gigabyte recordings, and a file of that size may not finish. Hundreds of megabytes is the comfortable range. Capping the resolution at 720p in the same pass makes the output considerably smaller.",
+      a: "Yes. Each file can be up to 50 MB, and there is no daily quota. It is built for ordinary clips rather than multi-gigabyte recordings. Capping the resolution at 720p in the same pass makes the output considerably smaller.",
     },
     {
       q: "Can I convert a video to MP3 or GIF with this tool?",
@@ -1096,8 +1096,8 @@ const TOOL_FAQS = {
       a: "Pick the video in the panel at the top of this page, leave the bitrate at its default or lower it for speech, and press Extract MP3 Audio Track. The video stream is discarded and only the sound is kept, as an MP3 named after your file. Nothing to sign up for and no watermark.",
     },
     {
-      q: "Is there an MP4 to MP3 converter with no file size limit?",
-      a: "This one does not enforce a size cap or a paid tier for bigger files, which is what most people mean when a converter says the file is too large. Be aware that a very long, multi-gigabyte recording can still fail with an error rather than a polite size warning. If that happens, run the video through our video compressor first; the audio track survives and the smaller file goes through.",
+      q: "Is there a file size limit on this MP4 to MP3 converter?",
+      a: "Yes. Each video can be up to 50 MB, with no paid tier for bigger files. If yours is larger, export it at a lower resolution or cut it into parts on your own device first; the audio track survives and the smaller file goes through.",
     },
     {
       q: "Which bitrate should I choose: 128, 192 or 320 kbps?",
@@ -1143,7 +1143,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size or length limit?",
-      a: "The tool enforces no file size cap and no duration cap. Long recordings and the 1080p preset take longer to render, so 720p is the quicker choice for an hour-long podcast, but there is no size at which the tool turns a file away.",
+      a: "Each file can be up to 50 MB, which is about 54 minutes of audio at 128 kbps. There is no separate limit on duration. Long recordings and the 1080p preset take longer to render, so 720p is the quicker choice for a long podcast.",
     },
     {
       q: "Why is my converted video file so big, and how do I shrink it?",
@@ -1169,7 +1169,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Does the WAV compressor need an account, and is there a file limit?",
-      a: "No account, no email and no watermark. There is no daily quota and no cap on how many files you run. Files are handled one at a time, and a very large file simply takes longer than a short one.",
+      a: "No account, no email and no watermark. There is no daily quota and no cap on how many files you run. Files are handled one at a time and can be up to 50 MB each, which is a little under five minutes of CD-quality stereo.",
     },
     {
       q: "Will it keep my metadata, cue points and loop markers?",
@@ -1251,7 +1251,7 @@ const TOOL_FAQS = {
     },
     {
       q: "How do I zip a whole folder and keep its sub-folders?",
-      a: "Use the Add Folder button rather than drag-and-drop. It reads every folder inside the one you pick and records each file with its full relative path, so the archive unzips into the same tree. Dropping a folder onto the panel does not walk its contents; the button does.",
+      a: "Use the Add Folder button rather than drag-and-drop. It reads every folder inside the one you pick and records each file with its full relative path, so the archive unzips into the same tree. Dropping a folder onto the panel does not walk its contents; the button does. A folder can hold up to 20 files and 100 MB; add a bigger one in parts.",
     },
     {
       q: "I got a \"File already exists\" error when creating the archive. What went wrong?",
@@ -1277,7 +1277,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit for the free zip extractor?",
-      a: "No. Nothing in the tool refuses an archive for being large, so a ZIP that another page turned away for its size is not rejected here. A very large extraction simply takes longer than a small one, and the page may feel unresponsive until it finishes.",
+      a: "Yes. An archive can be up to 50 MB, and its contents up to 128 MB once unpacked. For anything bigger, use the unzip tool built into your computer. A large extraction takes longer than a small one, and the page may feel unresponsive until it finishes.",
     },
     {
       q: "Can it open a .tar.gz or a .7z file?",
@@ -1291,7 +1291,7 @@ const TOOL_FAQS = {
   'ebook-converter': [
     {
       q: "Is this markdown to epub converter really free with no signup?",
-      a: "Yes. Choose a .md file, set the title and author, and download the EPUB. No account, no email step, no watermark, no size limit and no cap on how many times you use it.",
+      a: "Yes. Choose a .md file, set the title and author, and download the EPUB. No account, no email step, no watermark, the file-size limits shown above and no cap on how many times you use it.",
     },
     {
       q: "Why does my EPUB table of contents show only one chapter?",
@@ -1341,7 +1341,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Is there a file size limit, and do you keep my spreadsheet?",
-      a: "No size cap is written into the tool and there is no daily quota. Your files are never stored on our servers, nothing is retained once your session ends, and nothing is used for analytics or training.",
+      a: "Each spreadsheet can be up to 50 MB, and there is no daily quota. Your files are never stored on our servers, nothing is retained once your session ends, and nothing is used for analytics or training.",
     },
   ],
   'presentation-converter': [
@@ -1458,8 +1458,8 @@ const TOOL_FAQS = {
   ],
   'file-converter-hub': [
     {
-      q: "Is this really a free online file converter with no limit?",
-      a: "Yes. There is no account, no daily count, no file size cap and no watermark. The only practical ceiling is that a very large video takes longer and may need compressing first. Nothing is held back for a paid tier because there is no paid tier.",
+      q: "Is this really a free online file converter?",
+      a: "Yes. There is no account, no daily count and no watermark. The one limit is size: each file can be up to 50 MB, and a PDF up to 200 pages. Nothing is held back for a paid tier because there is no paid tier.",
     },
     {
       q: "How do I check if a converter uploads or keeps my file?",
@@ -1807,7 +1807,7 @@ const TOOL_FAQS = {
   'pdf-txt-html-rtf-odt': [
     {
       q: "How do I convert a PDF to plain text for free?",
-      a: "Add the PDF to the tool at the top of this page, choose Plain text in the output box, and press Convert. A .txt file named after the PDF downloads, with a blank line before each heading and a page-break character between pages. No account, no watermark, no page limit.",
+      a: "Add the PDF to the tool at the top of this page, choose Plain text in the output box, and press Convert. A .txt file named after the PDF downloads, with a blank line before each heading and a page-break character between pages. No account and no watermark. The PDF can be up to 50 MB and 200 pages.",
     },
     {
       q: "What is the difference between RTF and ODT?",
@@ -2085,7 +2085,7 @@ const TOOL_FAQS = {
   'pdf-bookmarks': [
     {
       q: "How do I add bookmarks to a PDF for free?",
-      a: "Choose the PDF in the tool above, press + Add bookmark for each section and set its title and page, then press Save bookmarks and download. There is no account and no page limit, and your original file stays as it was.",
+      a: "Choose the PDF in the tool above, press + Add bookmark for each section and set its title and page, then press Save bookmarks and download. There is no account, the PDF can be up to 50 MB and 200 pages, and your original file stays as it was.",
     },
     {
       q: "Can I edit bookmarks a PDF already has?",
@@ -2203,7 +2203,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Can I combine several images into one PDF?",
-      a: "Yes. Add as many pictures as you need and each becomes its own page, in the order shown in the list. Use the up arrow on a row to move it earlier and the cross to remove it.",
+      a: "Yes. Add up to 20 pictures at a time, 50 MB each and 100 MB together, then add more if you need to. Each becomes its own page, in the order shown in the list. Use the up arrow on a row to move it earlier and the cross to remove it.",
     },
     {
       q: "Will my JPG to PDF come out blurry?",
@@ -2291,7 +2291,7 @@ const TOOL_FAQS = {
     },
     {
       q: "Can I convert many AVIF files at once?",
-      a: "Yes. Add as many AVIF images as you like and press Convert once. Every image gets its own download, and a ZIP of all of them appears at the top.",
+      a: "Yes. Add up to 20 AVIF images, 100 MB in total, and press Convert once. Every image gets its own download, and a ZIP of all of them appears at the top.",
     },
     {
       q: "What happens to transparent areas in an AVIF?",
@@ -2389,11 +2389,11 @@ const TOOL_FAQS = {
   'ogg-to-mp3': [
     {
       q: "How do I convert Opus to WAV for free?",
-      a: "Add the .opus file to the tool at the top of this page, leave the format on WAV, choose a bit depth and press Convert. Preview it, then download. There is no account and no daily limit.",
+      a: "Add the .opus file to the tool at the top of this page, set the format to WAV, choose a bit depth and press Convert. Preview it, then download. There is no account and no daily limit.",
     },
     {
       q: "Can this tool convert OGG to MP3?",
-      a: "No. It writes WAV or M4A (AAC), and the page says so. Both play on Windows, Mac, iPhone and Android, and WAV avoids a second round of lossy compression. If you strictly need a .mp3, use the Audio Converter.",
+      a: "Yes. MP3 is the default format: add the .ogg, .oga or .opus file, press Convert and download a 128 kbps .mp3. Choose WAV instead for editing, because it avoids a second round of lossy compression. For another MP3 bitrate, use the Audio Converter.",
     },
     {
       q: "Which files does it accept?",
@@ -2404,12 +2404,12 @@ const TOOL_FAQS = {
       a: "QuickTime and the Music app do not read OGG Vorbis, so converting to M4A or WAV fixes playback. Here, Opus needs Safari 17 or later and OGG Vorbis may not open in Safari at all, while Chrome, Edge and Firefox open both.",
     },
     {
-      q: "Which should I choose, WAV or M4A?",
-      a: "Choose WAV for editing, transcription or archiving, with 16-bit for speech and 24-bit or 32-bit float for production. Choose M4A (AAC, 128 kbps) for a small file to keep on an iPhone or share.",
+      q: "Which should I choose, MP3, WAV or M4A?",
+      a: "Choose MP3 for a player or form that asks for it. Choose WAV for editing, transcription or archiving, with 16-bit for speech and 24-bit or 32-bit float for production. Choose M4A (AAC, 128 kbps) for a small file to keep on an iPhone or share.",
     },
     {
       q: "How do I convert OGG to WAV for Audacity?",
-      a: "Add the .ogg, .oga or .opus file above, keep the format on WAV and choose 16-bit for speech or 24-bit or 32-bit float for editing with effects. Press Convert, download the WAV, then use Import > Audio in Audacity or drag the file into the window. WAV opens in Audacity without any extra codec library.",
+      a: "Add the .ogg, .oga or .opus file above, set the format to WAV and choose 16-bit for speech or 24-bit or 32-bit float for editing with effects. Press Convert, download the WAV, then use Import > Audio in Audacity or drag the file into the window. WAV opens in Audacity without any extra codec library.",
     },
     {
       q: "Can I convert a whole folder of voice notes at once?",
@@ -2427,11 +2427,11 @@ const TOOL_FAQS = {
   'm4a-to-mp3': [
     {
       q: "How do I convert M4A to WAV for free?",
-      a: "Add the M4A file to the tool above, leave Format on WAV, choose a bit depth and press Convert. Check the result in the player, then download it; no account is needed.",
+      a: "Add the M4A file to the tool above, set Format to WAV, choose a bit depth and press Convert. Check the result in the player, then download it; no account is needed.",
     },
     {
       q: "Can this tool convert M4A to MP3?",
-      a: "No. It writes WAV or M4A only, and the tool says so. For an MP3, use the Cortexis audio converter, which accepts M4A and AAC files and lets you choose the MP3 bitrate.",
+      a: "Yes. MP3 is the default format: add the file, press Convert and download a 128 kbps .mp3. For another bitrate, use the Cortexis audio converter, which also accepts M4A and AAC files.",
     },
     {
       q: "What settings should I use for a voice memo going to transcription?",
@@ -3069,7 +3069,7 @@ const TOOL_FAQS = {
     },
     {
       q: "How do I check the SHA-256 of an ISO file?",
-      a: "Set Source to File, drop the ISO on the panel and paste the SHA-256 value from the download page into Compare with. If the SHA-256 row turns green, your copy matches. For very large images that are slow to open here, the sha256sum, shasum or certutil command gives the same value.",
+      a: "For an ISO up to 50 MB, set Source to File, drop it on the panel and paste the SHA-256 value from the download page into Compare with. If the SHA-256 row turns green, your copy matches. Most operating system images are bigger than that; the sha256sum, shasum or certutil command on your computer gives the same value.",
     },
     {
       q: "What is a CRC32 checksum used for?",
@@ -3529,7 +3529,7 @@ const TOOL_FAQS = {
     },
     {
       q: "My video is too large for other sites. Can I still remove the audio?",
-      a: "Yes. No file-size cap is set here, so a video too large for other services to accept can still have its audio removed. Long MP4 and MOV recordings go through the same quick track removal as short clips, with no re-encoding. If you also need the result smaller, run the muted copy through the video compressor.",
+      a: "Yes, if it is 50 MB or smaller. MP4 and MOV recordings of any length under that size go through the same quick track removal, with no re-encoding. WebM and MKV clips can be up to 60 seconds. If you also need the result smaller, run the muted copy through the video compressor.",
     },
     {
       q: "Is there an easier way than command-line software to strip the audio track?",

@@ -415,8 +415,8 @@ export default function PdfPngWebpSeoArticle() {
           A very long document takes a while
         </h4>
         <p>
-          Every page is prepared, so a three-hundred-page report is real work
-          and takes real time. A progress readout shows how far along it is, and
+          Every page is prepared, so a two-hundred-page report, the longest
+          this tool accepts, is real work and takes real time. A progress readout shows how far along it is, and
           splitting the file first is usually faster than waiting.
         </p>
         <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">

@@ -57,8 +57,8 @@ export default function PdfWordSeoArticle() {
         paragraphs out of a research paper, that strength becomes the problem.
         A reliable <strong>pdf to word converter</strong> turns a locked document
         back into something you can type in &mdash; and the good ones let you{' '}
-        <strong>convert pdf to word free</strong>, with no account, no watermark
-        and no size cap. This guide covers how the conversion actually works,
+        <strong>convert pdf to word free</strong>, with no account and no
+        watermark. This guide covers how the conversion actually works,
         what survives it, what does not, and how to handle the two cases that
         catch people out: scanned pages and heavy files.
       </p>
@@ -343,14 +343,14 @@ export default function PdfWordSeoArticle() {
         </h3>
         <p>
           Most free converters cap you at around 10&ndash;25 MB, or two files a
-          day, and then ask for a card. There is no such cap here: you can{' '}
-          <strong>convert large pdf to word</strong> without hitting an
-          artificial size ceiling, and you can do it as many times as you like.
+          day, and then ask for a card. Here you can{' '} <strong>convert
+          large pdf to word</strong> files up to 50 MB and 200 pages, and
+          you can do it as many times as you like.
         </p>
         <p>
           The tool works on a phone as well as a laptop, so{' '}
           <strong>pdf to word on mobile</strong> needs no app install and no
-          Play Store detour. A 400-page document will naturally take longer on a
+          Play Store detour. A 200-page document will naturally take longer on a
           budget handset than on a desktop &mdash; the work is real and the
           device has to do it &mdash; so for very heavy files a laptop is the
           calmer choice. If you only need part of a long document, our{' '}
@@ -376,7 +376,7 @@ export default function PdfWordSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Genuinely free, with no trial', 'No account, no email address, no credit card and no seven-day countdown. The tool you are using is the whole product.'],
-            ['No file size limit', 'Convert a 2 MB memo or a 300 MB manual. There is no tier above this one to upsell you to.'],
+            ['PDFs up to 50 MB and 200 pages', 'Convert a 2 MB memo or a 50 MB manual. There is no tier above this one to upsell you to.'],
             ['No watermark on the output', 'Your .docx comes out clean. Nothing is stamped across it and nothing is appended to the last page.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your visit, and never used to train anything.'],
             ['No daily conversion cap', 'Convert one file or forty. There is no counter quietly ticking down in the background.'],
@@ -437,7 +437,7 @@ export default function PdfWordSeoArticle() {
             ],
             [
               'Is there a file size limit for PDF to Word conversion?',
-              'No. There is no size cap and no daily limit on how many documents you convert. Very large files simply take longer to process, and a desktop will get through them faster than a phone.',
+              'Yes. Each PDF can be up to 50 MB and 200 pages. There is no daily limit on how many documents you convert. Large files take longer to process, and a desktop will get through them faster than a phone.',
             ],
             [
               'Are my documents safe when I convert them?',

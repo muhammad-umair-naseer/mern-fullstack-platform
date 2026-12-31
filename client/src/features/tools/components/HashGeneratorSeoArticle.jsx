@@ -402,10 +402,9 @@ export default function HashGeneratorSeoArticle() {
           The terminal is also the right choice for the jobs this tool does
           not do. It hashes one file at a time, and the Compare box takes a
           single checksum, so it cannot check a whole SHA256SUMS or .md5 list
-          line by line. It cannot hash a file from a web address. Very large
-          files, such as multi-gigabyte ISO images, may be slow or fail to
-          open, and there is no progress bar, so for those the commands above
-          are more dependable. Password hashing schemes such as bcrypt, scrypt,
+          line by line. It cannot hash a file from a web address. Files can
+          be up to 50 MB, so a multi-gigabyte ISO image is too big for this
+          page; use the commands above for those. Password hashing schemes such as bcrypt, scrypt,
           Argon2 and PBKDF2 are not offered either.
         </p>
         <p>
@@ -486,7 +485,7 @@ export default function HashGeneratorSeoArticle() {
             ],
             [
               'How do I check the SHA-256 of an ISO file?',
-              'Set Source to File, drop the ISO on the panel and paste the SHA-256 value from the download page into Compare with. If the SHA-256 row turns green, your copy matches. For very large images that are slow to open here, the sha256sum, shasum or certutil command gives the same value.',
+              'For an ISO up to 50 MB, set Source to File, drop it on the panel and paste the SHA-256 value from the download page into Compare with. If the SHA-256 row turns green, your copy matches. Most operating system images are bigger than that; the sha256sum, shasum or certutil command on your computer gives the same value.',
             ],
             [
               'What is a CRC32 checksum used for?',

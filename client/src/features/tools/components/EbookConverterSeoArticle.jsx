@@ -174,7 +174,7 @@ export default function EbookConverterSeoArticle() {
           2. How to Convert Markdown, TXT or HTML to EPUB Free (Step-by-Step)
         </h3>
         <p>
-          No account, no email, no watermark, no file cap. Whether you want a{' '}
+          No account, no email, no watermark. Files can be up to 50 MB. Whether you want a{' '}
           <strong>free markdown to epub converter online</strong>, a{' '}
           <strong>txt to epub converter online free no signup</strong>, or an{' '}
           <strong>html to epub converter free</strong> of gates, the steps are

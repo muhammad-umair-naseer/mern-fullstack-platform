@@ -165,8 +165,8 @@ export default function PdfBookmarksSeoArticle() {
         </h3>
         <p>
           The tool above lets you{' '}
-          <strong>add bookmarks to PDF online free</strong>, with no account
-          and no page cap, working on the finished PDF rather than the original
+          <strong>add bookmarks to PDF online free</strong>, with no
+          account, working on the finished PDF rather than the original
           Word file. The steps are the same on Windows, Mac and Linux, and you
           can <strong>add bookmarks to PDF on Chromebook</strong> the same way.
         </p>
@@ -411,7 +411,7 @@ Chapter 2 | 15`}</code></pre>
         </p>
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
-            ['Free, no account, no caps', 'No sign-up, no page limit and no tasks-per-hour counter.'],
+            ['Free, no account', 'No sign-up and no tasks-per-hour counter. PDFs can be up to 50 MB and 200 pages.'],
             ['Keeps the bookmarks you have', 'Existing outlines load into the tree, named destinations included, so you edit what is there instead of starting over.'],
             ['Paste a whole outline', 'One line per entry as Title | page, two spaces per level. A long contents list becomes a nested tree in one go.'],
             ['Contents page on request', 'A printed table of contents at the front, with bookmarks shifted to match and one added for the contents page itself.'],
@@ -449,7 +449,7 @@ Chapter 2 | 15`}</code></pre>
           {[
             [
               'How do I add bookmarks to a PDF for free?',
-              'Choose the PDF in the tool above, press + Add bookmark for each section and set its title and page, then press Save bookmarks and download. There is no account and no page limit, and your original file stays as it was.',
+              'Choose the PDF in the tool above, press + Add bookmark for each section and set its title and page, then press Save bookmarks and download. There is no account, the PDF can be up to 50 MB and 200 pages, and your original file stays as it was.',
             ],
             [
               'Can I edit bookmarks a PDF already has?',

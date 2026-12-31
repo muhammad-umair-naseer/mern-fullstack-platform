@@ -505,7 +505,7 @@ export default function ImageToPdfSeoArticle() {
             ],
             [
               'Can I combine several images into one PDF?',
-              'Yes. Add as many pictures as you need and each becomes its own page, in the order shown in the list. Use the up arrow on a row to move it earlier and the cross to remove it.',
+              'Yes. Add up to 20 pictures at a time, 50 MB each and 100 MB together, then add more if you need to. Each becomes its own page, in the order shown in the list. Use the up arrow on a row to move it earlier and the cross to remove it.',
             ],
             [
               'Will my JPG to PDF come out blurry?',

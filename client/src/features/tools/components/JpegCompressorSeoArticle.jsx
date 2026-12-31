@@ -35,9 +35,8 @@ import {
  * Declined outright: bulk or drag-and-drop compression (one file, chosen by
  * click), a target-size mode ("compress to 200 KB" is taught as a
  * slider-and-check loop instead), resizing, transparency preservation, and
- * HEIC input, which the hub does not treat as an image at all. "Unlimited"
- * and "no file size limit" are claimed only as the absence of quotas and
- * accounts, not as a guarantee that a very large image will always finish.
+ * HEIC input, which the hub does not treat as an image at all. The size
+ * limit stated, 50 MB per image, is the enforced one (core/limits.js).
  */
 export default function JpegCompressorSeoArticle() {
   return (
@@ -511,8 +510,8 @@ export default function JpegCompressorSeoArticle() {
               'JPEG cannot store transparency, so any see-through area is filled with black. If the transparent background matters, keep the file as PNG or WebP and shrink it with the PNG compressor instead of converting it.',
             ],
             [
-              'Is this a JPEG compressor with no file size limit, and is the free JPEG compressor unlimited?',
-              'There is no daily quota, no per-file cap set by us, no account tier and no count limit. Extremely large images from high-megapixel cameras can occasionally fail to produce a result; if that happens, run the picture through the image resizer first and try again.',
+              'Is there a file size limit on this JPEG compressor, and is it free?',
+              'It is free, and each image can be up to 50 MB. There is no daily quota, no account tier and no limit on how many you compress. Extremely large images from high-megapixel cameras can occasionally fail to produce a result; if that happens, run the picture through the image resizer first and try again.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

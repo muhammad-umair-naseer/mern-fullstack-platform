@@ -274,9 +274,9 @@ export default function ArchiveToZipSeoArticle() {
         </ul>
         <p>
           Hit a wall with a <strong>tar.gz to zip file too large online
-          converter</strong>? We set no file-size cap and charge nothing. A
-          very large backup can take a while, and an exceptionally large one
-          may be too big to repack in one pass; convert its parts separately.
+          converter</strong>? This one takes files up to 50 MB each, holding
+          up to 128 MB once unpacked, and charges nothing. A bigger backup
+          has to be split first; convert its parts separately.
         </p>
       </section>
 
@@ -367,7 +367,7 @@ export default function ArchiveToZipSeoArticle() {
         </p>
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
-            ['Genuinely free, no account', 'No sign-up, no card and no file-size cap set by us.'],
+            ['Genuinely free, no account', 'No sign-up and no card. Each file can be up to 50 MB.'],
             ['See inside before converting', 'Every recognised archive shows its type, entry count and a name and size table.'],
             ['Many archives, one ZIP', 'Tarballs, ZIPs and loose files combine into a single ZIP, each archive in its own folder so nothing overwrites anything.'],
             ['Your archives stay private', 'Files are never stored on our servers and nothing is retained after your session.'],

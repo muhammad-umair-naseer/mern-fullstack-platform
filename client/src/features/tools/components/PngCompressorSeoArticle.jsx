@@ -36,8 +36,8 @@ import {
  *    out larger; Balanced and Maximum Shrink coarsen the three colour channels
  *    and leave the alpha byte alone, which is why "keeps transparency" is
  *    stated flatly rather than hedged. Output is always a .png named
- *    <name>-min.png. One file at a time. No size cap in the code, so none is
- *    claimed and none is denied.
+ *    <name>-min.png. One file at a time. The 50 MB per image limit
+ *    stated is the enforced one (core/limits.js).
  *
  * 3. Privacy is sold strictly as an outcome — nothing stored, nothing retained,
  *    nothing used for training. The mechanism is deliberately absent from every
@@ -361,9 +361,10 @@ export default function PngCompressorSeoArticle() {
           <strong>optimise images for a website</strong>. There is no{' '}
           <strong>bulk PNG compression</strong> here: the
           tool handles one image at a time, deliberately, so you always see the
-          before and after size for the specific file in front of you. And there
-          is no size cap or daily quota written into it &mdash; a very large
-          image simply takes a little longer to work through than a small one.
+          before and after size for the specific file in front of you. Each
+          image can be up to 50 MB and there is no daily quota &mdash; a
+          very large image takes a little longer to work through than a
+          small one.
           If what you are actually trying to slim down is a document rather than
           a picture, the{' '}
           <Link to="/tools/pdf-compressor" className="text-orange-600 font-semibold underline hover:text-orange-700">
@@ -454,7 +455,7 @@ export default function PngCompressorSeoArticle() {
             ],
             [
               'Is there a file size limit or a daily limit?',
-              'There is no size cap and no daily quota. Compress one image or forty. A very large image takes a little longer to work through than a small one, which is the only practical difference.',
+              'Each image can be up to 50 MB, and there is no daily quota. Compress one image or forty. A very large image takes a little longer to work through than a small one.',
             ],
             [
               'Can I compress several PNG files at once?',

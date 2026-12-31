@@ -595,7 +595,7 @@ export default function WavCompressorSeoArticle() {
             ],
             [
               'Does the WAV compressor need an account, and is there a file limit?',
-              'No account, no email and no watermark. There is no daily quota and no cap on how many files you run. Files are handled one at a time, and a very large file simply takes longer than a short one.',
+              'No account, no email and no watermark. There is no daily quota and no cap on how many files you run. Files are handled one at a time and can be up to 50 MB each, which is a little under five minutes of CD-quality stereo.',
             ],
             [
               'Will it keep my metadata, cue points and loop markers?',

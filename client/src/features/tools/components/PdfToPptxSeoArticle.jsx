@@ -469,7 +469,7 @@ export default function PdfToPptxSeoArticle() {
           {[
             ['Free online, with no daily cap', 'Searching for pdf to ppt unlimited free usually means a tool stopped you at the second file. There is no quota here, no trial countdown and no upgrade being withheld.'],
             ['No sign-up and no watermark', 'No account, no email, no stamp across the corner of every slide. A pdf to ppt converter no watermark should mean exactly that, and here it does.'],
-            ['No page or file size limit', 'If a free tier rejected your file, this is pdf to powerpoint no file size limit in practice: no cap on pages and no size ceiling; a big file simply takes longer than a small one.'],
+            ['PDFs up to 50 MB and 200 pages', 'The limit is the same for everyone, with no paid tier above it. Split a longer document first.'],
             ['Slides that match the PDF exactly', 'Because every slide is a rendered picture, fonts, tables and layouts cannot shift. What you saw in the PDF is what you present.'],
             ['Real settings, not a vague dropdown', 'Two named ratios and three named resolutions in DPI, so you can match the deck to the room and the file size to the job.'],
             ['Your files stay private', 'Nothing you convert is stored on our servers, retained after your session, or used to train anything.'],

@@ -57,9 +57,8 @@ import {
  * Everything factual here traces to PdfOcr.js and lib/pdfOcr.js: one .pdf per
  * run, a filename-only .pdf check at the dropzone, nine selectable recognition
  * languages, per-page progress messages, page-delimited combined text, a copy
- * button and a "<name>-ocr-text.txt" download. No size cap and no page cap
- * appear anywhere in the code, so the article says there is none — with the
- * practical caveat above, and claims nothing further. The copy button calls
+ * button and a "<name>-ocr-text.txt" download. The limits stated
+ * are the enforced ones: 50 pages (lib/pdfOcr.js), 50 MB (core/limits.js). The copy button calls
  * navigator.clipboard.writeText without awaiting it, so the copy claim is
  * worded as an action, never as a guarantee, and the .txt download is named as
  * the dependable route.
@@ -514,11 +513,10 @@ export default function PdfOcrSeoArticle() {
           {[
             ['Genuinely free, no account', 'No sign-up, no email address, no credit card and no trial that expires. What you are using is the whole product.'],
             [
-              'No page limit, no file size cap',
+              'Up to 50 pages and 50 MB per run',
               <>
-                There is no page limit and no file size cap coded into the tool
-                — though a very long document is a long run, so work in sections
-                if you are scanning hundreds of pages. The{' '}
+                Each run reads a PDF of up to 50 pages and 50 MB, so work in
+                sections if you are scanning a longer document. The{' '}
                 <Link to="/tools/pdf-splitter" className="text-orange-600 font-semibold underline hover:text-orange-700">
                   PDF splitter
                 </Link>{' '}
@@ -590,7 +588,7 @@ export default function PdfOcrSeoArticle() {
             ],
             [
               'How long does a long document take?',
-              'It depends on the page count and how dense each page is, and we will not quote a figure we have not measured on your file. What we can tell you is the shape of it: pages are handled one after another in order, so the time grows with the number of pages rather than staying flat, and the progress readout names the page it is on so you can judge the pace after the first few. For anything in the hundreds of pages, split it first.',
+              'It depends on the page count and how dense each page is, and we will not quote a figure we have not measured on your file. What we can tell you is the shape of it: pages are handled one after another in order, so the time grows with the number of pages rather than staying flat, and the progress readout names the page it is on so you can judge the pace after the first few. Each run takes up to 50 pages, so split a longer document first.',
             ],
             [
               'Which languages can it recognise?',

@@ -156,7 +156,7 @@ export default function FileRenamerSeoArticle() {
           2. How to Bulk Rename Files Online in Four Steps
         </h3>
         <p>
-          No account, no email and no cap on the number of files. To <strong>batch rename files</strong> with the tool above:
+          No account and no email. Add up to 20 files at a time, 50 MB each and 100 MB together, then add more. To <strong>batch rename files</strong> with the tool above:
         </p>
         <div className="grid md:grid-cols-2 gap-6 not-prose my-6">
           {[
@@ -407,7 +407,7 @@ export default function FileRenamerSeoArticle() {
             there are no saved presets or undo history.
           </li>
           <li>
-            <strong>No stated size cap, but no guarantee either.</strong> A very
+            <strong>Big batches can fail.</strong> A very
             large batch may fail with an &ldquo;Export error&rdquo; message; if
             that happens, split it into smaller batches.
           </li>
@@ -443,7 +443,7 @@ export default function FileRenamerSeoArticle() {
         </h3>
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
-            ['Genuinely free, every time', 'No account, no email, no trial countdown and no file cap.'],
+            ['Genuinely free, every time', 'No account, no email, no trial countdown.'],
             ['Originals are never touched', 'You get renamed copies in a ZIP. A wrong pattern costs a second look at the preview, not a folder of mangled names.'],
             ['Live preview on every keystroke', 'Original name beside new name for every file, before anything is packed.'],
             ['kebab-case and snake_case built in', 'Web-safe naming is a menu choice, not a script. Spaces, mixed case and underscores are normalised in one move.'],

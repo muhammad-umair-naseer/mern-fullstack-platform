@@ -23,8 +23,9 @@ const linkClass = 'text-orange-600 font-semibold underline hover:text-orange-700
  * Same shape as the other tool guides: H2 under the page's H1, anchored
  * contents, H3 sections, benefit grid, FAQ. Three decisions shaped the copy.
  *
- * 1. The slug says MP3 but the tool writes WAV or M4A. The lead and section 1
- *    say so plainly and route anyone who truly needs MP3 to audio-converter.
+ * 1. The tool writes MP3 (128 kbps, its default), WAV or M4A. Section 1 says
+ *    when each is the right pick and routes other MP3 bitrates to
+ *    audio-converter.
  *
  * 2. The audience is mostly iPhone Voice Memos and AAC exports, so the steps,
  *    the trim, the mono downmix and the -1 dB peak normalise are written for
@@ -46,7 +47,7 @@ export default function M4aToMp3SeoArticle() {
       </div>
 
       <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight not-prose mb-4">
-        The Free <span className="text-orange-600 dark:text-orange-400">M4A to WAV Converter</span> for Voice Memos and AAC Audio: Trim, Mono, Louder, and the Honest Word on M4A to MP3
+        The Free <span className="text-orange-600 dark:text-orange-400">M4A to MP3 and WAV Converter</span> for Voice Memos and AAC Audio: Trim, Mono, Louder
       </h2>
 
       <p className="lead text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-8">
@@ -55,11 +56,9 @@ export default function M4aToMp3SeoArticle() {
         <strong>M4A to WAV</strong> job, and the tool above is a free{' '}
         <strong>m4a to wav converter</strong> built for exactly that: it reads
         M4A and raw AAC files, lets you trim the dead air, fold the recording to
-        mono and lift a quiet take, then hands back a clean WAV or a fresh
-        compact M4A. One thing up front, because the address of this page says
-        otherwise: it does not write MP3. If you searched{' '}
-        <strong>m4a to mp3</strong>, section 1 explains why WAV is usually the
-        better answer and where to go when MP3 really is required.
+        mono and lift a quiet take, then hands back an MP3, a clean WAV or a
+        fresh compact M4A. If you searched <strong>m4a to mp3</strong>, that is
+        the default format; section 1 explains when WAV is the better answer.
       </p>
 
       <div className="my-8 not-prose">
@@ -77,8 +76,8 @@ export default function M4aToMp3SeoArticle() {
           />
           <div className="p-4 bg-slate-900/90 border-t border-slate-800 text-center text-xs text-slate-400">
             <span>
-              A phone recording goes in; a WAV that every editor, transcription
-              service and player understands comes out, trimmed and levelled.
+              A phone recording goes in; an MP3, or a WAV that every editor and
+              transcription service understands, comes out trimmed and levelled.
             </span>
           </div>
         </div>
@@ -92,7 +91,7 @@ export default function M4aToMp3SeoArticle() {
         <ul className="grid sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300 font-medium">
           {[
             ['#mp3-or-wav', '1. M4A to MP3 or M4A to WAV? What You Actually Need'],
-            ['#how-to-convert', '2. How to Convert M4A to WAV in Four Steps'],
+            ['#how-to-convert', '2. How to Convert M4A to MP3 or WAV in Four Steps'],
             ['#voice-memos', '3. How to Convert a Voice Memo to WAV'],
             ['#trim-louder-mono', '4. Trim, Make a Voice Memo Louder, Convert to Mono'],
             ['#bit-depth', '5. AAC to WAV Settings: 16-bit, 24-bit or 32-bit Float'],
@@ -144,13 +143,13 @@ export default function M4aToMp3SeoArticle() {
         <div className="p-5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 not-prose flex gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <p className="text-sm text-amber-900 dark:text-amber-100 leading-relaxed">
-            <strong>This tool does not make MP3.</strong> The page says so on
-            the tool itself. If a car stereo or a form insists on MP3, use the{' '}
+            <strong>Need an MP3?</strong> If a car stereo or a form insists on
+            it, leave Format on MP3 and this <strong>m4a to mp3 converter
+            free</strong> writes a 128 kbps file. For another bitrate, use the{' '}
             <Link to="/tools/audio-converter" className={linkClass}>
               audio converter
             </Link>
-            , which accepts M4A and AAC and writes MP3 at a bitrate you pick. It
-            is the honest answer to <strong>m4a to mp3 converter free</strong>.
+            .
           </p>
         </div>
       </section>
@@ -159,7 +158,7 @@ export default function M4aToMp3SeoArticle() {
       <section id="how-to-convert" className="scroll-mt-24 space-y-4 mt-12">
         <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Sparkles className="w-6 h-6 text-orange-500 shrink-0" />
-          2. How to Convert M4A to WAV in Four Steps
+          2. How to Convert M4A to MP3 or WAV in Four Steps
         </h3>
         <p>
           The whole process with the <strong>m4a to wav converter online free</strong>{' '}
@@ -175,8 +174,9 @@ export default function M4aToMp3SeoArticle() {
           </li>
           <li>
             <strong>Pick the output.</strong> Under <em>2. Output</em>, leave
-            Format on <em>WAV (PCM, lossless, universal)</em>, or choose{' '}
-            <em>M4A / AAC</em> for a small file, and pick a WAV bit depth.
+            Format on <em>MP3</em>, or choose{' '}
+            <em>WAV (PCM, lossless, universal)</em> and a bit depth, or{' '}
+            <em>M4A / AAC</em> for a small file.
           </li>
           <li>
             <strong>Adjust if you need to.</strong> Set <em>Trim start</em> and{' '}
@@ -186,7 +186,7 @@ export default function M4aToMp3SeoArticle() {
           </li>
           <li>
             <strong>Convert, listen, download.</strong> Press <em>Convert</em>.
-            Check the result in the player, then download it under your
+            Check a WAV or M4A in the player, then download it under your
             original name with the new extension.
           </li>
         </ol>
@@ -374,8 +374,8 @@ export default function M4aToMp3SeoArticle() {
             ['Your recordings stay private', 'Interviews, meetings and personal notes are never stored on our servers and nothing is retained after your session.'],
             ['Never used for training', 'Your audio is never used for training. A voice memo stays yours by policy, not by luck.'],
             ['Made for spoken recordings', 'Trim, mono downmix and peak normalise to −1 dB sit next to the format choice, so a memo is ready in one pass.'],
-            ['Honest about MP3 and DRM', 'The page tells you it does not write MP3 and that protected purchases cannot be converted, instead of failing with a vague error.'],
-            ['Listen before you save', 'Every result has a player, so you can check the trim and the level before downloading. Your original file is untouched.'],
+            ['MP3, WAV or M4A', 'MP3 for a player or form that insists on it, WAV for editing and transcription, M4A for a smaller file.'],
+            ['Listen before you save', 'WAV and M4A results have a player, so you can check the trim and the level before downloading. Your original file is untouched.'],
           ].map(([title, body]) => (
             <div
               key={title}
@@ -412,11 +412,11 @@ export default function M4aToMp3SeoArticle() {
           {[
             [
               'How do I convert M4A to WAV for free?',
-              'Add the M4A file to the tool above, leave Format on WAV, choose a bit depth and press Convert. Check the result in the player, then download it; no account is needed.',
+              'Add the M4A file to the tool above, set Format to WAV, choose a bit depth and press Convert. Check the result in the player, then download it; no account is needed.',
             ],
             [
               'Can this tool convert M4A to MP3?',
-              'No. It writes WAV or M4A only, and the tool says so. For an MP3, use the Cortexis audio converter, which accepts M4A and AAC files and lets you choose the MP3 bitrate.',
+              'Yes. MP3 is the default format: add the file, press Convert and download a 128 kbps .mp3. For another bitrate, use the Cortexis audio converter, which also accepts M4A and AAC files.',
             ],
             [
               'What settings should I use for a voice memo going to transcription?',

@@ -521,7 +521,7 @@ export default function ImageCropperSeoArticle() {
             ['No watermark on your picture', 'The cropped image comes out clean. Nothing is stamped in a corner and nothing is added along an edge.'],
             ['Cut from the full-size original', 'The crop is taken from your picture at its native size rather than from the preview you dragged over, so nothing is scaled down on the way out.'],
             ['Your images stay private', 'Files are never stored on our servers, never retained after your visit, and never used to train or analyse anything.'],
-            ['No daily limit and no file size limit imposed', 'Crop one photo or fifty. There is no counter ticking down and no tier above this one. Very large images are limited only by what your device can handle.'],
+            ['No daily limit, images up to 50 MB', 'Crop one photo or fifty. There is no counter ticking down and no tier above this one. Very large images also depend on what your device can handle.'],
             ['An honest account of the limits', 'We tell you what the tool does not do before you spend time on it, rather than after you have spent time on it.'],
           ].map(([title, body]) => (
             <div

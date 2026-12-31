@@ -416,10 +416,10 @@ export default function VideoCompressorSeoArticle() {
             Change Video, pick the next.
           </li>
           <li>
-            <strong>Very large files can fail.</strong> There is no size cap
-            written into the tool and no daily quota, but a multi-gigabyte
-            file or a long 4K clip may fail partway or take a very long time.
-            We would rather say that than promise unlimited.
+            <strong>Videos can be up to 50 MB.</strong> There is no daily
+            quota, but a bigger file is refused, and a long 4K clip under
+            that size may still fail partway or take a very long time. We
+            would rather say that than promise unlimited.
           </li>
           <li>
             <strong>Not for looping clips.</strong> For a reaction clip, the{' '}
@@ -501,7 +501,7 @@ export default function VideoCompressorSeoArticle() {
             ],
             [
               'Is there a file size limit on this video compressor?',
-              'No cap is written into the tool and there is no daily quota, so it is a free video compressor with no file size limit in the ordinary sense. The honest caveat is that multi-gigabyte files and long 4K clips can fail partway or take a long time. Capping the width at 1280 helps those complete.',
+              'Yes. Each video can be up to 50 MB, and there is no daily quota. Long 4K clips under that size can still fail partway or take a long time. Capping the width at 1280 helps those complete.',
             ],
             [
               'Will compressing lose quality?',
@@ -513,7 +513,7 @@ export default function VideoCompressorSeoArticle() {
             ],
             [
               'Can I compress MP4 without a watermark, free and unlimited?',
-              'No watermark, free, and no limit on how many files you run or how often. The only practical constraints are one file at a time and that very large files may not complete. There is no counter ticking down and no upgrade being held back.',
+              'No watermark, free, and no limit on how many files you run or how often. The limits are one file at a time and 50 MB per file. There is no counter ticking down and no upgrade being held back.',
             ],
             [
               'Why did it say Re-encoded MP4 instead of showing a percentage?',

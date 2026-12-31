@@ -173,7 +173,7 @@ export default function PdfToHtmlSeoArticle() {
         </p>
         <div className="grid md:grid-cols-3 gap-6 not-prose my-6">
           {[
-            ['Select your PDF', 'Click the panel and choose a .pdf file. The tool checks that it really is a PDF and reports the page count. There is no file size cap.'],
+            ['Select your PDF', 'Click the panel and choose a .pdf file. The tool checks that it really is a PDF and reports the page count. It can be up to 50 MB and 200 pages.'],
             ['Set the page range', 'Two boxes, From and To, default to the whole document. Narrow them if you only need a chapter. Section 4 explains the one thing to watch.'],
             ['Convert and download', 'Press Convert PDF to HTML. A progress bar ticks through the pages, the file downloads automatically as your-document.html, and a preview appears beneath the button.'],
           ].map(([title, body], i) => (

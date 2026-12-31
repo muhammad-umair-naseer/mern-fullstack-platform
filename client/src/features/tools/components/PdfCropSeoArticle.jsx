@@ -237,8 +237,8 @@ export default function PdfCropSeoArticle() {
           ))}
         </div>
         <p>
-          There is no watermark on the output, no queue, no daily cap and no
-          size ceiling on the file you bring. If you decide halfway through that
+          There is no watermark on the output, no queue and no daily cap.
+          The PDF can be up to 50 MB and 200 pages. If you decide halfway through that
           you picked the wrong document, &ldquo;Change PDF&rdquo; clears
           everything and starts again.
         </p>
@@ -498,7 +498,7 @@ export default function PdfCropSeoArticle() {
           {[
             ['Free with no trial attached', 'No account, no email, no card and no seven-day countdown. The tool on this page is the entire product.'],
             ['No watermark on the output', 'Your cropped PDF comes out clean. Nothing is stamped across the page and nothing is appended to the end.'],
-            ['No size or page limit', 'Crop a two-page receipt or a six-hundred-page scanned volume. There is no tier above this one to upsell you to.'],
+            ['PDFs up to 50 MB and 200 pages', 'Crop a two-page receipt or a long scanned volume. There is no tier above this one to upsell you to.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used for training or analytics.'],
             ['Quality is never traded away', 'Text stays selectable, vectors stay sharp and images are not recompressed. Cropping costs you nothing in fidelity.'],
             ['We tell you the limits', 'Cropping hides rather than deletes, and we say so on the page instead of letting you find out later.'],

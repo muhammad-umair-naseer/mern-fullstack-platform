@@ -21,10 +21,9 @@ import {
  * Same shape as the other tool guides: H2 under the page's H1, anchored
  * contents, H3 sections, benefit grid, FAQ. Three decisions shaped the copy.
  *
- * 1. The slug says MP3 but the tool writes WAV or M4A. Section 3 says so up
- *    front, explains why that still fixes the real problem (a file that will
- *    not play), and routes anyone who strictly needs .mp3 to the Audio
- *    Converter.
+ * 1. The tool writes MP3 (128 kbps, its default), WAV or M4A. Section 3 says
+ *    when MP3 is the right pick and when WAV or M4A keeps more, and routes
+ *    anyone who needs another MP3 bitrate to the Audio Converter.
  *
  * 2. The page leads with voice notes (WhatsApp .opus, Telegram .oga, Discord
  *    Opus, WebM audio), because that is who arrives, and covers the options
@@ -49,17 +48,16 @@ export default function OggToMp3SeoArticle() {
       </div>
 
       <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight not-prose mb-4">
-        How to Convert <span className="text-orange-600 dark:text-orange-400">Opus to WAV</span> or M4A: Voice Notes, OGG Files and the MP3 Question
+        How to Convert <span className="text-orange-600 dark:text-orange-400">OGG and Opus to MP3</span>, WAV or M4A: Voice Notes and OGG Files
       </h2>
 
       <p className="lead text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-8">
         A WhatsApp voice note nothing will open. A Telegram message ending in .oga. A Discord recording or a game sound in OGG Vorbis. Most people searching{' '}
-        <strong>ogg to mp3</strong> or <strong>opus to mp3</strong> do not
-        care about MP3 as such; they want a file that plays. This guide shows
-        how to turn <strong>Opus to WAV</strong> or to a compact M4A with the
-        free <strong>OGG converter</strong> above, which output suits editing,
-        transcription or an iPhone, and, honestly, where to go if you really
-        do need a .mp3.
+        <strong>ogg to mp3</strong> or <strong>opus to mp3</strong> want one
+        thing: a file that plays. The free <strong>OGG converter</strong> above
+        gives you an MP3 by default, or turns <strong>Opus to WAV</strong> or a
+        compact M4A. This guide shows how, and which output suits a car stereo,
+        editing, transcription or an iPhone.
       </p>
 
       <div className="my-8 not-prose">
@@ -77,8 +75,8 @@ export default function OggToMp3SeoArticle() {
           />
           <div className="p-4 bg-slate-900/90 border-t border-slate-800 text-center text-xs text-slate-400">
             <span>
-              OGG, Opus, OGA and WebM audio in; WAV for editing or M4A for
-              your phone out, with trim, mono and loudness options on the way.
+              OGG, Opus, OGA and WebM audio in; MP3, WAV or M4A out, with
+              trim, mono and loudness options on the way.
             </span>
           </div>
         </div>
@@ -92,8 +90,8 @@ export default function OggToMp3SeoArticle() {
         <ul className="grid sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300 font-medium">
           {[
             ['#what-is-opus', '1. What Is an Opus File, and Why Will It Not Play?'],
-            ['#how-to-convert', '2. How to Convert Opus to WAV or M4A in Four Steps'],
-            ['#mp3-question', '3. Searching OGG to MP3? Why You Get WAV or M4A'],
+            ['#how-to-convert', '2. How to Convert OGG or Opus to MP3, WAV or M4A in Four Steps'],
+            ['#mp3-question', '3. OGG to MP3: When MP3 Is Right, and When It Is Not'],
             ['#voice-notes', '4. WhatsApp, Telegram and Discord Voice Notes'],
             ['#choose-output', '5. WAV 16-bit, 24-bit, 32-bit Float or M4A?'],
             ['#fix-playback', '6. Opus File Won’t Play? Fixes for Windows, Mac and iPhone'],
@@ -147,10 +145,10 @@ export default function OggToMp3SeoArticle() {
       <section id="how-to-convert" className="scroll-mt-24 space-y-4 mt-12">
         <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Sparkles className="w-6 h-6 text-orange-500 shrink-0" />
-          2. How to Convert Opus to WAV or M4A in Four Steps
+          2. How to Convert OGG or Opus to MP3, WAV or M4A in Four Steps
         </h3>
         <p>
-          The tool above is a free <strong>ogg to wav converter</strong> and{' '}
+          The tool above is a free ogg to mp3 converter, <strong>ogg to wav converter</strong> and{' '}
           <strong>opus to m4a</strong> converter in one. It accepts .ogg,
           .oga, .opus and .webm audio, one file at a time.
         </p>
@@ -160,9 +158,9 @@ export default function OggToMp3SeoArticle() {
             from your files. An info line confirms the duration, sample rate and channels.
           </li>
           <li>
-            <strong>Choose the format.</strong> WAV (the default) for editing,
-            transcription or anything that must simply play; M4A for a small
-            file on an iPhone or in Apple Music. For WAV, pick 16-bit, 24-bit
+            <strong>Choose the format.</strong> MP3 (the default) for anything
+            that must simply play; WAV for editing or transcription; M4A for a
+            small file on an iPhone or in Apple Music. For WAV, pick 16-bit, 24-bit
             or 32-bit float.
           </li>
           <li>
@@ -173,7 +171,7 @@ export default function OggToMp3SeoArticle() {
           </li>
           <li>
             <strong>Convert and download.</strong> Press <em>Convert</em>,
-            listen in the built-in player, then download. Your original is left alone.
+            listen in the built-in player (WAV and M4A), then download. Your original is left alone.
           </li>
         </ol>
         <p>
@@ -185,18 +183,19 @@ export default function OggToMp3SeoArticle() {
       <section id="mp3-question" className="scroll-mt-24 space-y-4 mt-12">
         <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <AlertTriangle className="w-6 h-6 text-orange-500 shrink-0" />
-          3. Searching OGG to MP3? Why You Get WAV or M4A
+          3. OGG to MP3: When MP3 Is Right, and When It Is Not
         </h3>
         <p>
-          Straight answer: this tool does not write MP3. It gives you WAV or M4A, and for most people that is the better result. Opus and Vorbis are already lossy;
-          turning them into MP3 means a second round of lossy compression on
-          top of the first. WAV adds no second lossy step at all, and M4A (AAC) plays on phones, laptops and messaging apps. If what you wanted from an{' '}
-          <strong>ogg to mp3 converter online free</strong> was a file that
-          plays anywhere, either output does that.
+          Leave Format on MP3, press Convert, and this{' '}
+          <strong>ogg to mp3 converter online free</strong> writes a 128 kbps
+          .mp3 that plays almost anywhere. One thing to know: Opus and Vorbis
+          are already lossy, so turning them into MP3 means a second round of
+          lossy compression on top of the first. For speech you are unlikely to
+          notice. For editing or archiving, choose WAV, which adds no second
+          lossy step.
         </p>
         <p>
-          If you strictly need a .mp3, say for a device or a form that accepts
-          nothing else, use the{' '}
+          If you need an MP3 at a different bitrate, use the{' '}
           <Link to="/tools/audio-converter" className={link}>
             Audio Converter
           </Link>
@@ -233,7 +232,7 @@ export default function OggToMp3SeoArticle() {
             computer, download it from the chat. It arrives as .opus or .ogg.
             For a <strong>WhatsApp voice note to WAV</strong>, pick WAV 16-bit;
             for anyone hoping to <strong>save WhatsApp voice message as audio
-            file iPhone</strong> apps can play, pick M4A.
+            file iPhone</strong> apps can play, pick MP3 or M4A.
           </li>
           <li>
             <strong>Telegram.</strong> The question{' '}
@@ -350,11 +349,7 @@ export default function OggToMp3SeoArticle() {
             <strong>Car stereos.</strong> Searching{' '}
             <strong>ogg to mp3 for car stereo</strong>? Many units that read
             USB sticks also play WAV, so check your stereo&rsquo;s manual for
-            the formats it lists. If yours reads only MP3, use the{' '}
-            <Link to="/tools/audio-converter" className={link}>
-              Audio Converter
-            </Link>
-            .
+            the formats it lists. If yours reads only MP3, leave Format on MP3.
           </li>
         </ul>
         <div className="p-5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 not-prose flex gap-3">
@@ -384,7 +379,7 @@ export default function OggToMp3SeoArticle() {
             ['Never used for training', 'Your audio is never used to train models. It is converted for you and that is all.'],
             ['Every voice-note format', 'OGG Vorbis, Opus, OGA and WebM audio all open, which covers WhatsApp, Telegram and Discord recordings.'],
             ['Ready to edit or transcribe', 'Trim, downmix to mono and normalise the peak to -1 dB in the same step, so quiet notes come out usable.'],
-            ['Honest about MP3', 'You get WAV or M4A, both of which play everywhere, and a clear route to MP3 when nothing else will do.'],
+            ['MP3, WAV or M4A', 'MP3 for a player that takes nothing else, WAV for editing, M4A for a small file on your phone.'],
           ].map(([title, body]) => (
             <div
               key={title}
@@ -417,11 +412,11 @@ export default function OggToMp3SeoArticle() {
           {[
             [
               'How do I convert Opus to WAV for free?',
-              'Add the .opus file to the tool at the top of this page, leave the format on WAV, choose a bit depth and press Convert. Preview it, then download. There is no account and no daily limit.',
+              'Add the .opus file to the tool at the top of this page, set the format to WAV, choose a bit depth and press Convert. Preview it, then download. There is no account and no daily limit.',
             ],
             [
               'Can this tool convert OGG to MP3?',
-              'No. It writes WAV or M4A (AAC), and the page says so. Both play on Windows, Mac, iPhone and Android, and WAV avoids a second round of lossy compression. If you strictly need a .mp3, use the Audio Converter.',
+              'Yes. MP3 is the default format: add the .ogg, .oga or .opus file, press Convert and download a 128 kbps .mp3. Choose WAV instead for editing, because it avoids a second round of lossy compression. For another MP3 bitrate, use the Audio Converter.',
             ],
             [
               'Which files does it accept?',
@@ -432,12 +427,12 @@ export default function OggToMp3SeoArticle() {
               'QuickTime and the Music app do not read OGG Vorbis, so converting to M4A or WAV fixes playback. Here, Opus needs Safari 17 or later and OGG Vorbis may not open in Safari at all, while Chrome, Edge and Firefox open both.',
             ],
             [
-              'Which should I choose, WAV or M4A?',
-              'Choose WAV for editing, transcription or archiving, with 16-bit for speech and 24-bit or 32-bit float for production. Choose M4A (AAC, 128 kbps) for a small file to keep on an iPhone or share.',
+              'Which should I choose, MP3, WAV or M4A?',
+              'Choose MP3 for a player or form that asks for it. Choose WAV for editing, transcription or archiving, with 16-bit for speech and 24-bit or 32-bit float for production. Choose M4A (AAC, 128 kbps) for a small file to keep on an iPhone or share.',
             ],
             [
               'How do I convert OGG to WAV for Audacity?',
-              'Add the .ogg, .oga or .opus file above, keep the format on WAV and choose 16-bit for speech or 24-bit or 32-bit float for editing with effects. Press Convert, download the WAV, then use Import > Audio in Audacity or drag the file into the window. WAV opens in Audacity without any extra codec library.',
+              'Add the .ogg, .oga or .opus file above, set the format to WAV and choose 16-bit for speech or 24-bit or 32-bit float for editing with effects. Press Convert, download the WAV, then use Import > Audio in Audacity or drag the file into the window. WAV opens in Audacity without any extra codec library.',
             ],
             [
               'Can I convert a whole folder of voice notes at once?',

@@ -179,10 +179,9 @@ export default function SpreadsheetConverterSeoArticle() {
           ))}
         </div>
         <p>
-          No size cap is written into the tool, which matters if another
-          converter has turned a large export away. It is an{' '}
-          <strong>xlsx to csv converter no file size limit</strong> in the
-          plain sense; a large export simply takes longer to read. Press{' '}
+          Each spreadsheet can be up to 50 MB, which matters if another
+          converter has turned a large export away. A large export takes
+          longer to read. Press{' '}
           <strong>New</strong> to load the next file.
         </p>
       </section>
@@ -395,7 +394,7 @@ export default function SpreadsheetConverterSeoArticle() {
             ['One page, every pairing', 'Five inputs and six outputs on one page, not a page per format pair. Load once, export as often as you like.'],
             ['You choose the sheet', 'A Sheet dropdown and a live preview of the exact tab you are exporting, before the download.'],
             ['Whole workbook or one tab', 'For XLSX and ODS output, keep every sheet with one checkbox, or write just the selected tab.'],
-            ['No file size limit, no signup', 'No account, no email, no daily quota and no size cap written into the tool.'],
+            ['Files up to 50 MB, no signup', 'No account, no email and no daily quota.'],
             ['Your data stays private', 'Your spreadsheets are never stored on our servers, never retained after your session, never used for training or analytics.'],
             ['Honest about what it drops', 'Values and formulas move; styling, charts and macros do not. We say so here, up front.'],
           ].map(([title, body]) => (
@@ -458,7 +457,7 @@ export default function SpreadsheetConverterSeoArticle() {
             ],
             [
               'Is there a file size limit, and do you keep my spreadsheet?',
-              'No size cap is written into the tool and there is no daily quota. Your files are never stored on our servers, nothing is retained once your session ends, and nothing is used for analytics or training.',
+              'Each spreadsheet can be up to 50 MB, and there is no daily quota. Your files are never stored on our servers, nothing is retained once your session ends, and nothing is used for analytics or training.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

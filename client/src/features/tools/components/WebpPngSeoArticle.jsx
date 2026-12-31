@@ -411,7 +411,7 @@ export default function WebpPngSeoArticle() {
           {[
             ['WebP to PNG converter, free every time', 'No account, no email, no trial that expires. Every conversion is free, not the first three of the day.'],
             ['No signup, no watermark', 'The PNG you download is your picture and nothing else. Nothing is stamped in the corner or gated behind a login.'],
-            ['Unlimited, with no daily quota', 'No per-day cap, no conversion counter and no fixed file-size limit written into the tool. Convert as many times as the job needs; only an enormous image with a very large pixel count can fail, and that is a size problem, not a quota.'],
+            ['Unlimited, with no daily quota', 'No per-day cap and no conversion counter. Each image can be up to 50 MB. Convert as many times as the job needs; an image with a very large pixel count can still fail, and that is a size problem, not a quota.'],
             ['Transparency kept, pixels untouched', 'The alpha channel survives and the PNG comes out at the exact dimensions of the WebP. Nothing is flattened, resized or padded.'],
             ['Your images stay private', 'Nothing you convert is stored on our servers, retained after your session, or used for training or analytics.'],
             ['See the size before you download', 'The result card prints the output size in KB beside the filename, so a surprise never reaches your downloads folder.'],

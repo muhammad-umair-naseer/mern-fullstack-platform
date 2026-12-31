@@ -80,7 +80,7 @@ export default function PdfCompressorSeoArticle() {
           <li>
             <a href="#scanned-pdf-compression" className="hover:text-orange-600 dark:hover:text-orange-400 flex items-center gap-1.5 transition">
               <ArrowRight className="w-3.5 h-3.5 text-orange-500 shrink-0" />
-              4. Compressing Heavy Scanned PDFs Over 100MB
+              4. Compressing Heavy Scanned PDFs up to 50MB
             </a>
           </li>
           <li>
@@ -159,7 +159,7 @@ export default function PdfCompressorSeoArticle() {
             </span>
             <h4 className="font-bold text-slate-900 dark:text-white text-base mb-2">Upload Your PDF</h4>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Drag and drop your PDF file into the upload box above, or click <strong>"Choose PDF File"</strong>. Supports files from 1MB up to <strong>over 100MB</strong>.
+              Drag and drop your PDF file into the upload box above, or click <strong>"Choose PDF File"</strong>. Supports files up to <strong>50MB</strong>.
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export default function PdfCompressorSeoArticle() {
               </tr>
               <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
                 <td className="p-3.5 font-bold text-orange-600 dark:text-orange-400">Reduce PDF Size Below 1MB</td>
-                <td className="p-3.5">10MB – 50MB+</td>
+                <td className="p-3.5">10MB – 50MB</td>
                 <td className="p-3.5">Standard or Strong Mode</td>
                 <td className="p-3.5">Corporate brochures, annual reports, multi-page contracts</td>
               </tr>
@@ -262,10 +262,10 @@ export default function PdfCompressorSeoArticle() {
       <section id="scanned-pdf-compression" className="scroll-mt-24 space-y-4 mt-12">
         <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Flame className="w-6 h-6 text-orange-500 shrink-0" />
-          4. How to Compress Scanned PDF Documents and Heavy Files Over 100MB
+          4. How to Compress Scanned PDF Documents and Heavy Files up to 50MB
         </h3>
         <p>
-          Office multifunction printers and mobile scanner apps (like Adobe Scan, CamScanner, or Apple Notes) frequently save scans as uncompressed high-resolution bitmap images. A 10-page document scanned at 300 DPI in 24-bit RGB color can easily result in a <strong>compress large pdf file</strong> dilemma reaching 60MB to 120MB in size. When you need to <strong>compress pdf over 100mb</strong> or <strong>compress large pdf files free</strong> without application crashes, Cortexis serves as your high-efficiency <strong>compress pdf free online tool</strong>.
+          Office multifunction printers and mobile scanner apps (like Adobe Scan, CamScanner, or Apple Notes) frequently save scans as uncompressed high-resolution bitmap images. A 10-page document scanned at 300 DPI in 24-bit RGB color can easily result in a <strong>compress large pdf file</strong> dilemma reaching 60MB to 120MB in size. This tool takes PDFs up to 50MB, so split a bigger scan on your computer first, or scan it again at 150 to 200 DPI, then <strong>compress large pdf files free</strong> here.
         </p>
         <p>
           When you <strong>compress scanned pdf</strong> files or <strong>reduce size of pdf document</strong> with Cortexis:
@@ -366,7 +366,7 @@ export default function PdfCompressorSeoArticle() {
           7. Why Cortexis is the Best Free PDF Compressor (Comparison Matrix)
         </h3>
         <p>
-          Many online PDF tools lure users with promises of "free compression" only to hit them with restrictive daily document limits, mandatory subscription paywalls, forced email registration, or branding watermarks stamped across their pages. When searching for the <strong>best free pdf compressor</strong>, <strong>free pdf compressor no limit</strong>, or a solution to <strong>shrink pdf file size</strong>, Cortexis stands out as the premier <strong>compress pdf online high quality</strong> platform and <strong>pdf compressor without losing quality</strong>.
+          Many online PDF tools lure users with promises of "free compression" only to hit them with restrictive daily document limits, mandatory subscription paywalls, forced email registration, or branding watermarks stamped across their pages. When searching for the <strong>best free pdf compressor</strong> or a solution to <strong>shrink pdf file size</strong>, Cortexis stands out as the premier <strong>compress pdf online high quality</strong> platform and <strong>pdf compressor without losing quality</strong>.
         </p>
         <p>
           Cortexis was engineered with an unwavering commitment to <strong>Bank-Grade Document Privacy</strong>, <strong>Zero Data Retention</strong>, and <strong>Unlimited Free Processing</strong>. Here is how Cortexis compares to typical online alternatives:
@@ -425,11 +425,11 @@ export default function PdfCompressorSeoArticle() {
                 <td className="p-3.5 text-emerald-600">Included</td>
               </tr>
               <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                <td className="p-3.5 font-semibold">Large Files Support (100MB+)</td>
+                <td className="p-3.5 font-semibold">Largest File</td>
                 <td className="p-3.5 font-bold text-emerald-600 flex items-center gap-1">
-                  <Check className="w-4 h-4 text-emerald-600" /> Supported Free
-                </td>
-                <td className="p-3.5 text-rose-500">Strict 15MB–25MB free caps</td>
+                  <Check className="w-4 h-4 text-emerald-600" /> 50MB, free
+                  </td> <td className="p-3.5 text-rose-500">Strict 15MB–25MB
+                  free caps</td>
                 <td className="p-3.5 text-emerald-600">Supported</td>
               </tr>
             </tbody>
@@ -506,7 +506,7 @@ export default function PdfCompressorSeoArticle() {
               Is there any limit on how many PDF files I can compress per day?
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              No. There are zero daily caps, zero document limits, and no hidden subscriptions. You can compress as many PDF documents as you need, completely free of charge.
+              No. There are zero daily caps and no hidden subscriptions. Each PDF can be up to 50 MB. You can compress as many PDF documents as you need, completely free of charge.
             </p>
           </div>
         </div>

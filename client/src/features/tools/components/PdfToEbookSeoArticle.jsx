@@ -474,7 +474,7 @@ export default function PdfToEbookSeoArticle() {
             ],
             [
               'Is there a file size or page limit for converting a large PDF to EPUB?',
-              'There is no artificial cap: no page count, no megabyte ceiling and no daily quota. The progress bar walks through every page, so a long document simply takes longer to finish.',
+              'Yes. A PDF can be up to 50 MB and 200 pages, and there is no daily quota. The progress bar walks through every page, so a long document takes longer to finish.',
             ],
             [
               'Will the chapters in my EPUB match the chapters in the PDF?',

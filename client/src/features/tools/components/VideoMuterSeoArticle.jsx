@@ -340,9 +340,10 @@ export default function VideoMuterSeoArticle() {
         </p>
         <p>
           Hit a size cap elsewhere? When a <strong>video too large</strong> for{' '}
-          other sites to accept is the problem, note that no file-size cap is set
-          here, and long phone recordings in MP4 or MOV go through the same
-          quick track removal as short ones.
+          other sites to accept is the problem, note that this tool takes
+          videos up to 50 MB. MP4 and MOV recordings of any length under
+          that size go through the same quick track removal; WebM and MKV
+          clips can be up to 60 seconds.
         </p>
       </section>
 
@@ -432,7 +433,7 @@ export default function VideoMuterSeoArticle() {
             ],
             [
               'My video is too large for other sites. Can I still remove the audio?',
-              'Yes. No file-size cap is set here, so a video too large for other services to accept can still have its audio removed. Long MP4 and MOV recordings go through the same quick track removal as short clips, with no re-encoding. If you also need the result smaller, run the muted copy through the video compressor.',
+              'Yes, if it is 50 MB or smaller. MP4 and MOV recordings of any length under that size go through the same quick track removal, with no re-encoding. WebM and MKV clips can be up to 60 seconds. If you also need the result smaller, run the muted copy through the video compressor.',
             ],
             [
               'Is there an easier way than command-line software to strip the audio track?',

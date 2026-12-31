@@ -165,7 +165,7 @@ export default function PresentationConverterSeoArticle() {
           2. How to Convert PPTX to Markdown Online Free (Step-by-Step)
         </h3>
         <p>
-          No account, no email, no watermark and no slide cap. To use the{' '}
+          No account, no email, no watermark. Files can be up to 50 MB. To use the{' '}
           <strong>PPTX to Markdown converter online free</strong> at the top of
           this page:
         </p>

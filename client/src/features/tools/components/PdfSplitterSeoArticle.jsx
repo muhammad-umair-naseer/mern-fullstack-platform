@@ -232,8 +232,8 @@ export default function PdfSplitterSeoArticle() {
           ))}
         </div>
         <p>
-          That is the entire flow. There is no page limit, no file size ceiling
-          and no watermark stamped across the output &mdash; the usual catch
+          That is the entire flow. A PDF can be up to 50 MB. There is no
+          page limit and no watermark stamped across the output &mdash; the usual catch
           with a free tier elsewhere. Every split document comes out clean. The
           one thing worth doing before you press the button is reading your
           ranges back to yourself, because a run goes through to the end once it
@@ -504,7 +504,7 @@ export default function PdfSplitterSeoArticle() {
           Large and very long files
         </h4>
         <p>
-          There is no size cap and no page cap. Very long documents take
+          A PDF can be up to 50 MB, with no page cap. Very long documents take
           proportionally longer &mdash; a <strong>large PDF split</strong> of
           several hundred pages is several hundred documents to build, one after
           another &mdash; and the progress readout names each one as it goes, so
@@ -534,7 +534,7 @@ export default function PdfSplitterSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Genuinely free, every time', 'No account, no email address, no card and no trial that expires on Friday. The tool above is the whole product.'],
-            ['No file size or page limit', 'Split a four-page memo or a six-hundred-page manual. There is no premium tier waiting above this one.'],
+            ['PDFs up to 50 MB, no page cap', 'Split a four-page memo or a six-hundred-page manual. There is no premium tier waiting above this one.'],
             ['No watermark on any output', 'Every split document comes out clean. Nothing is stamped across the pages and nothing is appended at the end.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used for training or analytics.'],
             ['Page quality is untouched', 'Pages are copied, not re-rendered, so each smaller PDF is visually identical to the source. Document-level extras such as bookmarks and form fields do not carry over.'],
@@ -596,7 +596,7 @@ export default function PdfSplitterSeoArticle() {
             ],
             [
               'Is there a limit on how big the PDF can be?',
-              'There is no size cap and no page cap. A longer document simply takes proportionally longer, and the progress readout names each split document as it is built. A run carries on to the end once it starts, so it is worth checking your ranges before you begin a very long job.',
+              'Each PDF can be up to 50 MB, and there is no page cap. A longer document simply takes proportionally longer, and the progress readout names each split document as it is built. A run carries on to the end once it starts, so it is worth checking your ranges before you begin a very long job.',
             ],
             [
               'Is it safe to split confidential documents here?',

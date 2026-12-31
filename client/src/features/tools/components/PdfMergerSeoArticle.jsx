@@ -475,7 +475,7 @@ export default function PdfMergerSeoArticle() {
           {[
             ['Genuinely free, with no trial', 'No account, no email, no card and no countdown to a paid tier. The tool you are using is the whole product.'],
             ['Page-level control, not just file order', 'Reorder and exclude individual pages across every document you added, in one grid, before anything runs.'],
-            ['No imposed file or quantity limit', 'Merge three memos or a stack of scanned chapters. There is no ceiling put there to upsell you past and no daily counter ticking down — only the practical limit of a very large batch, which splits neatly into two merges.'],
+            ['PDFs up to 50 MB each', 'Merge three memos or a stack of scanned chapters. Add up to 20 files and 100 MB at a time, then add more. There is no daily counter ticking down.'],
             ['No watermark on the output', 'Your merged PDF comes out clean. Nothing is stamped across the pages and nothing is appended to the end.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used to train or analyse anything.'],
             ['Honest about what it will not do', 'Encrypted and damaged files are named as such the moment you add them, instead of failing quietly halfway through.'],
@@ -516,7 +516,7 @@ export default function PdfMergerSeoArticle() {
             ],
             [
               'How many PDFs can I combine at once, and is there a size limit?',
-              'Two is the minimum, and nothing is capped, queued or counted — neither the number of documents nor their size. Large batches simply take longer to work through, though a very large one is limited by the memory available to your session; if a merge stalls, split it into two and merge the two results. The summary at the end tells you how many documents you added, how many pages came out and how large the finished file is.',
+              'Two is the minimum. You can add up to 20 PDFs at a time, 50 MB each and 100 MB together, and then add more. Large batches take longer to work through, and a very large one is limited by the memory available to your session; if a merge stalls, split it into two and merge the two results. The summary at the end tells you how many documents you added, how many pages came out and how large the finished file is.',
             ],
             [
               'Can I choose the order of pages instead of just the order of files?',

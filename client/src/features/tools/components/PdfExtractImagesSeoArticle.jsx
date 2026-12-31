@@ -474,9 +474,9 @@ export default function PdfExtractImagesSeoArticle() {
           Very long or very heavy documents
         </h4>
         <p>
-          There is <strong>no file size limit</strong> and no page cap. A
-          three-hundred page manual will genuinely take a while, because that is
-          three hundred full-resolution images to produce and preview. If you
+          A PDF can be up to <strong>50 MB and 200 pages</strong>. A
+          two-hundred page manual will genuinely take a while, because that
+          is two hundred full-resolution images to produce and preview. If you
           only want a section, trim the document with the{' '}
           <Link to="/tools/pdf-page-remover" className="text-orange-600 font-semibold underline hover:text-orange-700">
             page remover
@@ -507,7 +507,7 @@ export default function PdfExtractImagesSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Genuinely free, no account', 'No sign-up, no email address, no credit card and no seven-day trial. The tool on this page is the whole product, every time you come back.'],
-            ['No file size or page limit', 'Extract from a two-page invoice or a three-hundred page manual. There is no tier above this one waiting to be sold to you.'],
+            ['PDFs up to 50 MB and 200 pages', 'Extract from a two-page invoice or a two-hundred page manual. There is no tier above this one waiting to be sold to you.'],
             ['No watermark on any image', 'Your PNGs come out clean. Nothing is stamped across the corner and no branding is baked into the page.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used to train or analyse anything.'],
             ['Filenames that make sense', 'Every image is named for its source document and its page number, so a folder of them stays readable months later.'],
@@ -565,7 +565,7 @@ export default function PdfExtractImagesSeoArticle() {
             ],
             [
               'Is there a limit on file size or number of pages?',
-              'No. There is no size cap, no page cap and no daily limit on how many documents you run through it. Very long documents simply take longer, and you can trim one down with the page remover or the splitter first if you only need a section.',
+              'Yes. A PDF can be up to 50 MB and 200 pages. There is no daily limit on how many documents you run through it. For a longer document, cut out the section you need with the splitter first.',
             ],
             [
               'Are my files safe when I extract images from a PDF?',

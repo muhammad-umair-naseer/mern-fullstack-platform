@@ -92,14 +92,14 @@ const TOOL_SEO = {
       'Convert WebM to MP4 free so it plays on iPhone, QuickTime and PowerPoint. Choose resolution, frame rate and quality, keep audio, no watermark.',
   },
   'ogg-to-mp3': {
-    title: 'Opus to WAV & OGG to M4A Converter, Free Online',
+    title: 'OGG to MP3 Converter: Opus to MP3, WAV or M4A, Free',
     description:
-      'Convert Opus, OGG, OGA and WebM voice notes to WAV or M4A that play anywhere. Trim, mono and normalise options. Free, and files are never stored.',
+      'Convert OGG, Opus, OGA and WebM voice notes to MP3, WAV or M4A. Trim, mono and normalise options. Free, no sign-up, and files are never stored.',
   },
   'm4a-to-mp3': {
-    title: 'M4A to WAV Converter for Voice Memos and AAC, Free',
+    title: 'M4A to MP3 Converter for Voice Memos, or WAV, Free',
     description:
-      'Convert M4A and AAC voice memos to WAV free. Trim dead air, downmix to mono, lift quiet recordings to -1 dB peak, and pick 16 or 24-bit output.',
+      'Convert M4A and AAC voice memos to MP3 or WAV free. Trim dead air, downmix to mono, and lift quiet recordings to a -1 dB peak. No sign-up.',
   },
   'csv-json': {
     title: 'CSV to JSON Converter - Free, Two-Way, Nested JSON to CSV',
@@ -129,7 +129,7 @@ const TOOL_SEO = {
   'archive-to-zip': {
     title: 'TAR.GZ to ZIP Converter: TGZ, TAR and GZ Free',
     description:
-      'Convert TAR.GZ, TGZ, TAR and GZ to ZIP free. Preview contents first, merge several archives into one ZIP, no sign-up and no size cap.',
+      'Convert TAR.GZ, TGZ, TAR and GZ to ZIP free. Preview contents first, merge several archives into one ZIP, no sign-up. Up to 50 MB each.',
   },
   'timestamp-converter': {
     title: 'Unix Timestamp Converter: Epoch to Date and Back',
@@ -254,12 +254,12 @@ const TOOL_SEO = {
   'pdf-compressor': {
     title: 'Compress PDF Online Free — Reduce PDF Size',
     description:
-      'Reduce PDF file size online for free. Compress to 100KB, 200KB, 500KB or 1MB for email and application portals. No sign-up, no watermark, no size limit.',
+      'Reduce PDF file size online for free. Compress to 100KB, 200KB, 500KB or 1MB for email and application portals. No sign-up, no watermark, files up to 50 MB.',
   },
   'pdf-word': {
-    title: 'PDF to Word Converter — Free, No Limits',
+    title: 'PDF to Word Converter — Free, No Sign-Up',
     description:
-      'Convert PDF to Word online free. Turn any PDF into an editable DOCX you can type in. No account, no watermark and no file size cap.',
+      'Convert PDF to Word online free. Turn any PDF into an editable DOCX you can type in. No account, no watermark, PDFs up to 50 MB.',
   },
   'pdf-merger': {
     title: 'Merge PDF Files Online Free — Combine PDFs',
@@ -274,7 +274,7 @@ const TOOL_SEO = {
   'pdf-ocr': {
     title: 'PDF OCR Free — Make a Scanned PDF Searchable',
     description:
-      'Extract selectable, searchable text from scanned and image-only PDFs. Free online OCR with no sign-up and no file size limit.',
+      'Extract selectable, searchable text from scanned and image-only PDFs. Free online OCR with no sign-up, up to 50 pages at a time.',
   },
   'pdf-excel': {
     title: 'PDF to Excel Free — Extract Tables to XLSX',
@@ -289,12 +289,12 @@ const TOOL_SEO = {
   'extract-pages-from-pdf': {
     title: 'Extract Pages from PDF Free — Save as New PDF',
     description:
-      'Pick any pages from a PDF and save them as a brand new document. Free page extractor with no limits and no watermark.',
+      'Pick any pages from a PDF and save them as a brand new document. Free page extractor with no sign-up and no watermark.',
   },
   'pdf-jpg': {
     title: 'PDF to JPG Converter Free — And JPG to PDF',
     description:
-      'Convert PDF pages into JPG images, or build a PDF from a set of JPGs. Free both ways, with no watermark and no upload limit.',
+      'Convert PDF pages into JPG images, or build a PDF from a set of JPGs. Free both ways, with no watermark. PDFs up to 50 MB.',
   },
   'pdf-organizer': {
     title: 'Organise PDF Pages — Reorder and Duplicate',
@@ -344,7 +344,7 @@ const TOOL_SEO = {
   'pdf-resize': {
     title: 'Resize PDF Page Size Free — A4, Letter, Custom',
     description:
-      'Change a PDF between A4, Letter and custom page sizes without rebuilding the document. Free PDF resizer with no limits.',
+      'Change a PDF between A4, Letter and custom page sizes without rebuilding the document. Free PDF resizer for files up to 50 MB.',
   },
   'extract-images-from-pdf': {
     title: 'Extract Images from PDF Free — Save Pictures',
@@ -354,12 +354,12 @@ const TOOL_SEO = {
   'pdf-png-webp-tiff-bmp-gif': {
     title: 'PDF to PNG, WebP, TIFF, BMP and GIF — Free',
     description:
-      'Export PDF pages to PNG, WebP, TIFF, BMP or GIF at full quality. Free converter, no account and no file size cap.',
+      'Export PDF pages to PNG, WebP, TIFF, BMP or GIF at full quality. Free converter, no account, PDFs up to 50 MB.',
   },
   'png-compressor': {
     title: 'Compress PNG Free — Keep Transparency',
     description:
-      'Shrink PNG file size while transparency stays exactly as it was. Free PNG compressor with no watermark and no upload limit.',
+      'Shrink PNG file size while transparency stays exactly as it was. Free PNG compressor with no watermark, for images up to 50 MB.',
   },
   'qr-generator': {
     title: 'Free QR Code Generator — URL, Wi-Fi, vCard',
@@ -384,7 +384,7 @@ const TOOL_SEO = {
   'colour-picker': {
     title: 'Colour Picker from Image — HEX, RGB and HSL',
     description:
-      'Sample an exact colour from any image and copy it as HEX, RGB or HSL. Free colour picker, no account and no limits.',
+      'Sample an exact colour from any image and copy it as HEX, RGB or HSL. Free colour picker, no account and no daily limit.',
   },
   'save-web-as-pdf': {
     title: 'Save Webpage as PDF – URL to PDF, Free',
@@ -394,12 +394,12 @@ const TOOL_SEO = {
   'archive-converter': {
     title: 'ZIP to TAR.GZ Converter - Free Online',
     description:
-      'Convert ZIP, TAR and TAR.GZ in any direction with folder structure intact. No account, no size cap, no quota.',
+      'Convert ZIP, TAR and TAR.GZ in any direction with folder structure intact. No account, no quota, archives up to 50 MB.',
   },
   'mp3-mp4': {
     title: 'MP3 to MP4 Converter - Free, No Watermark',
     description:
-      'Turn any audio track and a cover image into a YouTube-ready MP4 in three clicks. No watermark, no signup, no file size cap.',
+      'Turn any audio track and a cover image into a YouTube-ready MP4 in three clicks. No watermark, no signup, audio files up to 50 MB.',
   },
   'pdf-html': {
     title: 'PDF to HTML Converter – Free, Reflowable',
@@ -432,9 +432,9 @@ const TOOL_SEO = {
       'Convert MP4, MOV or WebM to a clean animated GIF with a custom colour palette, no sign up and no watermark. Trim, pick FPS and width.',
   },
   'video-compressor': {
-    title: 'Video Compressor: Free, No Signup, No Cap',
+    title: 'Video Compressor: Free, No Signup',
     description:
-      'Shrink MP4, MOV, MKV and WebM for email, chat and the web with four plain controls. No watermark, no account, honest before/after sizes.',
+      'Shrink MP4, MOV, MKV and WebM for email, chat and the web with four plain controls. No watermark, no account, videos up to 50 MB.',
   },
   'gif-maker': {
     title: 'GIF Maker from Images: Photos to GIF',
@@ -469,7 +469,7 @@ const TOOL_SEO = {
   'pdf-spreadsheet-suite': {
     title: 'PDF to Excel, CSV, ODS – Multi-PDF Workbook',
     description:
-      'Queue any number of PDFs and download one workbook with a sheet per page — as XLSX, XLS, ODS, CSV, TSV or HTML. Free, no sign-up.',
+      'Queue up to 20 PDFs at a time and download one workbook with a sheet per page — as XLSX, XLS, ODS, CSV, TSV or HTML. Free, no sign-up.',
   },
   'colour-format-utilities': {
     title: 'Color Code Converter: HEX, RGB, HSL, CMYK',
@@ -484,7 +484,7 @@ const TOOL_SEO = {
   'pdf-psd-eps-ps': {
     title: 'PDF to PSD, EPS or PS Converter Free',
     description:
-      'Export any PDF page as a flat PSD, EPS or multi-page PS at 72 to 600 DPI, free, with no sign-up and no file size limit.',
+      'Export any PDF page as a flat PSD, EPS or multi-page PS at 72 to 600 DPI, free, with no sign-up. PDFs up to 50 MB.',
   },
   'pdf-ebook': {
     title: 'PDF to EPUB Converter - Free, Text Preview',
@@ -514,7 +514,7 @@ const TOOL_SEO = {
   'file-converter-hub': {
     title: 'Free Online File Converter for Any File',
     description:
-      'Convert images, audio, video, Excel and PDFs on one page. No signup, no size cap, no watermark, files never stored.',
+      'Convert images, audio, video, Excel and PDFs on one page. No signup, no watermark, files up to 50 MB, never stored.',
   },
   'spreadsheet-converter': {
     title: 'Spreadsheet Converter: XLSX, CSV, ODS, JSON',

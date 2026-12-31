@@ -81,7 +81,7 @@ export const FAQS = [
   {
     page: '/tools',
     q: 'Is there a file size limit?',
-    a: 'There are no arbitrary file size caps. The engine uses non-blocking chunked streaming to process large documents and high-resolution media smoothly.',
+    a: 'Yes. Each file can be up to 50 MB, and you can select up to 20 files and 100 MB at a time. Some tools have a lower limit, such as the number of pages in a PDF, and say so on their page.',
   },
   {
     page: '/tools',

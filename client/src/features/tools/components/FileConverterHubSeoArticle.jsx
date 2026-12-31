@@ -444,11 +444,10 @@ export default function FileConverterHubSeoArticle() {
           &ldquo;File too large for online converter&rdquo;
         </h4>
         <p>
-          The tool enforces no file size cap and no daily quota, which makes it
-          an <strong>unlimited free file converter</strong> in the sense that
-          matters: there is no tier above you. A long video takes longer and a
-          very large one can still fail, in which case compress it first and
-          try again. If another converter has left you watching a bar frozen at
+          Each file can be up to 50 MB. There is no daily quota and no tier
+          above you. A long video takes longer to convert. If yours is over
+          50 MB, trim it or export it at a lower quality first and try
+          again. If another converter has left you watching a bar frozen at
           forty percent on a large video, the progress bar here is a live
           percentage from the encoder, so what you see is real work being done.
         </p>
@@ -504,7 +503,7 @@ export default function FileConverterHubSeoArticle() {
           {[
             ['Five categories on one page', 'Images, audio, video, spreadsheets and PDFs, with the output buttons changing to fit the file you chose. One bookmark instead of five.'],
             ['No signup, no quota, no watermark', 'No account, no email, no ten-a-day limit. Every conversion is free, not free until you hit a wall.'],
-            ['No file size cap', 'There is no enforced limit and no premium tier holding a bigger one back from you.'],
+            ['Files up to 50 MB', 'The limit is the same for everyone. There is no premium tier holding a bigger one back from you.'],
             ['Real settings where they matter', 'A 40 to 100 percent quality slider for JPG and WebP, and a 128, 192 or 320 kbps bitrate menu for MP3, rather than a vague Low, Medium, High.'],
             ['Your files stay private', 'Never stored on our servers, never retained after your session, never used for training or analytics.'],
             ['Honest about its limits', 'First sheet, first page, text layer only, one file at a time. Each limit is written down here, next to the tool that handles the job properly.'],
@@ -540,8 +539,8 @@ export default function FileConverterHubSeoArticle() {
         <div className="space-y-6 mt-4">
           {[
             [
-              'Is this really a free online file converter with no limit?',
-              'Yes. There is no account, no daily count, no file size cap and no watermark. The only practical ceiling is that a very large video takes longer and may need compressing first. Nothing is held back for a paid tier because there is no paid tier.',
+              'Is this really a free online file converter?',
+              'Yes. There is no account, no daily count and no watermark. The one limit is size: each file can be up to 50 MB, and a PDF up to 200 pages. Nothing is held back for a paid tier because there is no paid tier.',
             ],
             [
               'How do I check if a converter uploads or keeps my file?',

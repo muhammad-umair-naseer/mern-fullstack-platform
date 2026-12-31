@@ -520,7 +520,7 @@ export default function PdfOrganizerSeoArticle() {
             ['No watermark on the output', 'Your organized PDF comes out clean. Nothing is stamped across the pages and nothing is appended at the end.'],
             ['Every page as a real thumbnail', 'You work from pictures of your pages with live numbering, not from a page-range box you have to guess at.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used for training or analytics.'],
-            ['No size or page limits', 'Organize a three-page letter or a three-hundred-page manual. There is no tier above this one to upsell you to.'],
+            ['PDFs up to 50 MB and 200 pages', 'Organize a three-page letter or a two-hundred-page manual. There is no tier above this one to upsell you to.'],
             ['Four operations in one pass', 'Reorder, rotate, duplicate and delete in a single sitting, then save once — instead of running four separate tools.'],
           ].map(([title, body]) => (
             <div

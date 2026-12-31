@@ -309,8 +309,8 @@ export default function AvifToJpgSeoArticle() {
           </li>
           <li>
             <strong>How to convert AVIF to JPG on Mac:</strong> use this page in
-            Safari, Chrome or Firefox. It handles a whole folder in one go and
-            gives you a single ZIP, without a round of Preview exports.
+            Safari, Chrome or Firefox. It handles up to 20 images in one go
+            and gives you a single ZIP, without a round of Preview exports.
           </li>
           <li>
             <strong>AVIF to JPG on iPhone:</strong> in Safari on iOS 16.4 or
@@ -397,8 +397,8 @@ export default function AvifToJpgSeoArticle() {
         </p>
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
-            ['Free, no account', 'No sign-up, no email and no files-per-day counter. Convert one AVIF or a whole folder as often as you like.'],
-            ['Batch with one ZIP', 'Add as many AVIF images as you need. Each gets its own preview and download, and a single ZIP collects the lot.'],
+            ['Free, no account', 'No sign-up, no email and no files-per-day counter. Convert one AVIF or a batch of 20 as often as you like.'],
+            ['Batch with one ZIP', 'Add up to 20 AVIF images, 50 MB each and 100 MB together. Each gets its own preview and download, and a single ZIP collects the lot.'],
             ['Your images stay private', 'Your photos are never stored on our servers and nothing is retained once you leave the page.'],
             ['Never used for training', 'Your images are never used to train AI models. What you convert stays yours.'],
             ['You control quality', 'A slider from 40% to 100%, starting at a sensible 90%, plus JPG, PNG or WebP output and a white or black fill for transparent areas.'],
@@ -455,7 +455,7 @@ export default function AvifToJpgSeoArticle() {
             ],
             [
               'Can I convert many AVIF files at once?',
-              'Yes. Add as many AVIF images as you like and press Convert once. Every image gets its own download, and a ZIP of all of them appears at the top.',
+              'Yes. Add up to 20 AVIF images, 100 MB in total, and press Convert once. Every image gets its own download, and a ZIP of all of them appears at the top.',
             ],
             [
               'What happens to transparent areas in an AVIF?',

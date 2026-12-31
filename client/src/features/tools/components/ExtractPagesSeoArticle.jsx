@@ -76,8 +76,8 @@ export default function ExtractPagesSeoArticle() {
         Learning to <strong>extract pages from PDF</strong> files turns a heavy,
         over-sharing attachment into a small, precise one. The tool above lets
         you <strong>save selected PDF pages as a new PDF</strong> by clicking
-        thumbnails or typing a range &mdash; free, with no account, no watermark
-        and no size cap. This guide covers picking the right pages, what happens
+        thumbnails or typing a range &mdash; free, with no account and no
+        watermark. This guide covers picking the right pages, what happens
         to quality, and how this differs from splitting or deleting.
       </p>
 
@@ -498,7 +498,7 @@ export default function ExtractPagesSeoArticle() {
             ['Genuinely free, with no trial', 'No account, no email address, no card and no seven-day countdown. The tool you are using is the whole product.'],
             ['See the pages before you choose', 'Every page is rendered as a thumbnail, so you pick the page you recognise rather than guessing at a number.'],
             ['Lossless output, every time', 'Pages are copied, not re-rendered. Text stays selectable, images stay sharp, fonts stay as the author embedded them.'],
-            ['No watermark and no page cap', 'Extract two pages or two hundred from a file of any length. Nothing is stamped on the result.'],
+            ['No watermark', 'Extract one page or many from a PDF of up to 50 MB and 200 pages. Nothing is stamped on the result.'],
             ['Check the result before you save it', 'The finished panel names the file, counts the pages and shows the size, and the download only happens when you press the button.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used to train anything.'],
             ['Honest about what it does not do', 'It makes one new PDF in page order, and it tells you when the splitter or page remover is the better tool.'],
@@ -571,7 +571,7 @@ export default function ExtractPagesSeoArticle() {
             ],
             [
               'Is there a page or file size limit, and are my files kept?',
-              'There is no page limit, no size cap and no daily quota; a very long document simply takes longer to render its previews. Your files are not stored on our servers, not retained after your session, and never used for training or analytics.',
+              'A PDF can be up to 50 MB and 200 pages, and there is no daily quota. For a longer document, use the PDF splitter, which has no page limit. Your files are not stored on our servers, not retained after your session, and never used for training or analytics.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

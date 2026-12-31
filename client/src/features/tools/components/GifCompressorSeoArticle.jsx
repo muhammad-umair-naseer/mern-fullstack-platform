@@ -567,8 +567,8 @@ export default function GifCompressorSeoArticle() {
               'No. Every frame is flattened onto a solid black background, so a transparent sticker-style GIF comes out with black behind it. Keep the original for anything that needs a see-through backdrop. Opaque GIFs, which is nearly every screen recording and reaction GIF, are unaffected.',
             ],
             [
-              'Is it really a free GIF compressor with no watermark and no limits?',
-              'Yes. There is no account, no email, no watermark on the output and no daily quota. It handles one GIF per run, and you can run it as many times as you like. The download is a plain animated GIF named after your original with _compressed added.',
+              'Is it really a free GIF compressor with no watermark?',
+              'Yes. There is no account, no email, no watermark on the output and no daily quota. It handles one GIF of up to 50 MB per run, and you can run it as many times as you like. The download is a plain animated GIF named after your original with _compressed added.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

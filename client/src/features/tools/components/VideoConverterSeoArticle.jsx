@@ -40,9 +40,8 @@ import {
  * downloading, so the symptom-shaped searches are answered by explaining that
  * recipe rather than by listing extensions.
  *
- * Declined: the "no file size limit" phrase is not promised — there is no cap
- * or quota, but multi-gigabyte files are outside what the tool is built for,
- * and the FAQ says that plainly. The "private video converter" phrase that
+ * Declined: the "no file size limit" phrase is not promised: each file can
+ * be up to 50 MB (core/limits.js), and the FAQ says that plainly. The "private video converter" phrase that
  * asserts where the files stay is also not used verbatim; privacy is sold as
  * an outcome (never stored on our servers, never retained, never used for
  * training) and nothing more. Selecting a file is click-to-choose only, so the
@@ -472,10 +471,9 @@ export default function VideoConverterSeoArticle() {
             <strong>No hard &ldquo;no file size limit&rdquo; promise.</strong>{' '}
             If you searched for an{' '}
             <strong>online video converter no file size limit</strong> after
-            hitting a cap elsewhere: there is no cap, quota or paid tier written
-            into this tool, but it is built for ordinary clips, not multi-gigabyte
-            recordings, and a file of that size may fail to finish. Hundreds of
-            megabytes is the comfortable range.
+            hitting a cap elsewhere: this tool takes files up to 50 MB, with
+            no quota and no paid tier. It is built for ordinary clips, not
+            multi-gigabyte recordings.
           </li>
         </ul>
       </section>
@@ -558,7 +556,7 @@ export default function VideoConverterSeoArticle() {
             ],
             [
               'Is there a file size limit?',
-              'There is no cap or quota written into the tool, but it is built for ordinary clips rather than multi-gigabyte recordings, and a file of that size may not finish. Hundreds of megabytes is the comfortable range. Capping the resolution at 720p in the same pass makes the output considerably smaller.',
+              'Yes. Each file can be up to 50 MB, and there is no daily quota. It is built for ordinary clips rather than multi-gigabyte recordings. Capping the resolution at 720p in the same pass makes the output considerably smaller.',
             ],
             [
               'Can I convert a video to MP3 or GIF with this tool?',

@@ -179,7 +179,7 @@ export default function CreateArchiveSeoArticle() {
         </p>
         <div className="grid md:grid-cols-3 gap-6 not-prose my-6">
           {[
-            ['Add files or a folder', 'Click Add Files to pick any number of files of any type, or Add Folder to pull in a whole folder including its sub-folders. Loose files can also be dragged onto the panel. Keep adding — everything queues up in one list.'],
+            ['Add files or a folder', 'Click Add Files to pick files of any type, or Add Folder to pull in a whole folder including its sub-folders. Each selection can hold up to 20 files, 50 MB per file and 100 MB in total. Loose files can also be dragged onto the panel. Keep adding — everything queues up in one list.'],
             ['Name it and set a level', 'Type an archive name (the .zip ending is added for you) and slide the compression level. 6 is a sensible default; section 3 tells you when 0 or 9 is the better choice.'],
             ['Create and download', 'Press Create & Download ZIP Archive. A progress bar names each file as it goes, and the finished ZIP downloads on its own with a note of its final size and item count.'],
           ].map(([title, body], i) => (
@@ -392,7 +392,7 @@ export default function CreateArchiveSeoArticle() {
           </li>
           <li>
             <strong>Zip files on an iPad without an app.</strong> Add Files
-            works on iPhone and iPad with as many files as you like. The Add
+            works on iPhone and iPad, up to 20 files at a time. The Add
             Folder button is not available on iOS, so there you add files
             individually and they sit at the top level of the archive.
           </li>
@@ -469,7 +469,7 @@ export default function CreateArchiveSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Zip files online without signup', 'No account, no email address, no trial that expires. Open the page and start adding files.'],
-            ['Zip files online, no quota', 'No file count cap and no daily quota imposed by the tool. A very large batch takes longer to build, and past a certain size the build can fail, so split a multi-gigabyte collection into more than one archive.'],
+            ['Zip files online, no quota', 'No daily quota. Add up to 20 files at a time, 50 MB each and 100 MB together, then add more. A very large batch can fail to build, so split a big collection into more than one archive.'],
             ['A real compression level', 'A 0–9 slider with an explicit store-only mode, so already-compressed media is packaged instantly and text is squeezed hard.'],
             ['Folder structure preserved', 'Add Folder keeps every sub-folder path exactly as it was, so the archive unzips into the same tree you started with.'],
             ['Your files stay private', 'Nothing you package is stored on our servers, retained after your session, or used for training or analytics.'],
@@ -523,7 +523,7 @@ export default function CreateArchiveSeoArticle() {
             ],
             [
               'How do I zip a whole folder and keep its sub-folders?',
-              'Use the Add Folder button rather than drag-and-drop. It reads every folder inside the one you pick and records each file with its full relative path, so the archive unzips into the same tree. Dropping a folder onto the panel does not walk its contents; the button does.',
+              'Use the Add Folder button rather than drag-and-drop. It reads every folder inside the one you pick and records each file with its full relative path, so the archive unzips into the same tree. Dropping a folder onto the panel does not walk its contents; the button does. A folder can hold up to 20 files and 100 MB; add a bigger one in parts.',
             ],
             [
               'I got a "File already exists" error when creating the archive. What went wrong?',

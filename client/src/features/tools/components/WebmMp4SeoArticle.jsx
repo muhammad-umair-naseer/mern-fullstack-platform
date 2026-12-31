@@ -431,7 +431,7 @@ export default function WebmMp4SeoArticle() {
           {[
             ['Free, with no watermark', 'No account, no email and no logo on the result. This is a free WebM to MP4 converter without watermark in the plain sense: the video you download is only your video.'],
             ['Both directions on one page', 'WebM to MP4 for playback and editing, MP4 to WebM for your website, with the output pre-set to the format you most likely want.'],
-            ['No size cap from us', 'Anyone searching WebM to MP4 no file size limit has usually been turned away elsewhere. We set no file size cap and no sign-up wall. Long, high-resolution recordings take longer; if one struggles, trim it first with the video trimmer.'],
+            ['Files up to 50 MB', 'There is no sign-up wall. MP4 output handles clips up to 60 seconds at up to 1080p, or 30 seconds at 60 frames a second. For a longer recording, use the video converter.'],
             ['Real control over quality', 'Resolution, frame rate, a ten-step Quality slider and a Keep audio switch, with a preview player before you save.'],
             ['Your recordings stay private', 'Screen recordings often show work content. Files are never stored on our servers and nothing is retained after your session.'],
             ['Nothing is used for training', 'Your videos are never used to train anything. What you convert stays yours.'],

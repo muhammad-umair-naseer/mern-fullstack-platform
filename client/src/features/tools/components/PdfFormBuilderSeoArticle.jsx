@@ -492,7 +492,7 @@ export default function PdfFormBuilderSeoArticle() {
             ['No watermark on your form', 'The PDF you download is clean. Nothing is stamped across the page and nothing is appended to the last sheet.'],
             ['Real AcroForm fields, not pictures', 'The output carries genuine interactive widgets that any standard reader recognises, so people can type into it and save their answers.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your visit and never used to train or analyse anything.'],
-            ['No page or file count limits', 'Build one form or forty, on a two-page consent slip or a hundred-page pack. There is no counter quietly ticking down.'],
+            ['PDFs up to 50 MB and 200 pages', 'Build one form or forty, on a two-page consent slip or a hundred-page pack. There is no counter quietly ticking down.'],
             ['A straight account of the limits', 'We tell you what the builder places and what it does not before you invest an hour in it, rather than after.'],
           ].map(([title, body]) => (
             <div

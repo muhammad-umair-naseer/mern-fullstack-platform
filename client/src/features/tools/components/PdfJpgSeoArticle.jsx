@@ -169,7 +169,7 @@ export default function PdfJpgSeoArticle() {
         </p>
         <div className="grid md:grid-cols-3 gap-6 not-prose my-6">
           {[
-            ['Drop in your PDF', 'Use the PDF panel above. Any length of document is accepted — there is no page cap and no file size limit.'],
+            ['Drop in your PDF', 'Use the PDF panel above. It can be up to 50 MB and 200 pages.'],
             ['Set quality and scale', 'Two sliders control how the images come out. The defaults suit most jobs; section 3 explains when to move them.'],
             ['Download the zip', 'Every page arrives as a numbered JPG inside a single zip named after your document. A progress readout names each page as it goes.'],
           ].map(([title, body], i) => (
@@ -288,8 +288,8 @@ export default function PdfJpgSeoArticle() {
           5. How to Convert JPG to PDF: The Other Direction
         </h3>
         <p>
-          The second panel runs the job backwards. Select any number of images and
-          they become one PDF, one image per page, in the order you added them.
+          The second panel runs the job backwards. Select up to 20 images at
+          a time and they become one PDF, one image per page, in the order you added them.
           Use it to <strong>convert JPG to PDF</strong> when a portal wants a
           single document, or when a set of phone photos of a paper form needs to
           arrive as one file rather than six attachments.
@@ -362,7 +362,7 @@ export default function PdfJpgSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Genuinely free, both directions', 'No account, no email, no trial countdown. The same tool converts each way and neither side is behind a tier.'],
-            ['No page or file size limit', 'A four-hundred page manual is allowed. There is no upgrade being held back from you.'],
+            ['PDFs up to 50 MB and 200 pages', 'Split a longer manual first. There is no upgrade being held back from you.'],
             ['No watermark on anything', 'Not on the JPGs, not on the rebuilt PDF. Nothing is stamped across the corner.'],
             ['You control quality and resolution', 'Two real sliders rather than a vague Low/Medium/High dropdown, so you can tune the result to the job.'],
             ['Your files stay private', 'Nothing you convert is stored, retained after your session, or used to train anything.'],
@@ -435,7 +435,7 @@ export default function PdfJpgSeoArticle() {
             ],
             [
               'Is there a limit on how many pages I can convert?',
-              'No. There is no page cap, no file size limit and no daily quota. A long document simply takes longer to work through than a short one.',
+              'Yes. A PDF can be up to 200 pages and 50 MB, and there is no daily quota. Split a longer document first with the PDF splitter.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

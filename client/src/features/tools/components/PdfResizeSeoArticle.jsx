@@ -535,7 +535,7 @@ export default function PdfResizeSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Free, with no trial attached', 'No account, no email, no card and no seven-day countdown. This is the whole product, not a sample of it.'],
-            ['No file size or page limit', 'Resize a two-page letter or a four-hundred-page manual on the same terms. There is no tier above this one to be sold.'],
+            ['PDFs up to 50 MB, no page cap', 'Resize a two-page letter or a four-hundred-page manual on the same terms. There is no tier above this one to be sold.'],
             ['No watermark on the result', 'Your resized PDF comes out clean. Nothing is stamped across the pages and nothing is appended to the last one.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session and never used to train anything. No file is kept, queued or logged.'],
             ['Quality survives the resize', 'Pages are rescaled as documents rather than pictures, so text stays selectable and line art stays sharp at the new dimensions.'],

@@ -181,7 +181,7 @@ export default function ExtractArchiveSeoArticle() {
         </p>
         <div className="grid md:grid-cols-3 gap-6 not-prose my-6">
           {[
-            ['Drop in the ZIP', 'Drag the archive onto the panel or click Choose Archive. There is no file size limit enforced, so a large download from a client or a photographer is fine.'],
+            ['Drop in the ZIP', 'Drag the archive onto the panel or click Choose Archive. It can be up to 50 MB, and up to 128 MB once unpacked.'],
             ['Read the list', 'Every entry appears with its folder path and uncompressed size. Scroll through it, check the totals in the header, and decide whether you want one file or all of them.'],
             ['Download or Extract All', 'Click Download next to a single entry, or Extract All to take everything. On Chrome and Edge you will be asked which folder to put it in; section 3 explains the rest.'],
           ].map(([title, body], i) => (
@@ -393,10 +393,9 @@ export default function ExtractArchiveSeoArticle() {
             office PC.
           </li>
           <li>
-            <strong>Unzip a large zip file online.</strong> No size limit is
-            enforced here, so a very large archive that another page rejected
-            is not turned away. A very large extraction takes longer than a
-            small one and the page may feel unresponsive while it works; let it
+            <strong>Unzip a large zip file online.</strong> Archives up to
+            50 MB open here, holding up to 128 MB once unpacked. A large
+            extraction takes longer than a small one and the page may feel unresponsive while it works; let it
             finish rather than starting again.
           </li>
         </ul>
@@ -418,7 +417,7 @@ export default function ExtractArchiveSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Free, with no signup', 'No account, no email, no trial countdown. It is a free zip extractor every time you open it, not for the first three files.'],
-            ['No file size limit', 'Nothing in the tool rejects an archive for being large. The size caps other pages impose do not apply here.'],
+            ['Archives up to 50 MB', 'The contents can come to 128 MB once unpacked. For a bigger archive, use the unzip tool built into your computer.'],
             ['Contents first, extraction second', 'You see every path and size before anything is decompressed, so a suspicious attachment can be inspected and closed without a single file being written.'],
             ['A real folder, not a pile of downloads', 'On Chrome, Edge and ChromeOS, Extract All writes into a folder you choose with subfolders preserved, exactly like a desktop extractor.'],
             ['Your files stay private', 'Nothing you open is stored on our servers, retained after your session, or used for training or analytics.'],
@@ -475,7 +474,7 @@ export default function ExtractArchiveSeoArticle() {
             ],
             [
               'Is there a file size limit for the free zip extractor?',
-              'No. Nothing in the tool refuses an archive for being large, so a ZIP that another page turned away for its size is not rejected here. A very large extraction simply takes longer than a small one, and the page may feel unresponsive until it finishes.',
+              'Yes. An archive can be up to 50 MB, and its contents up to 128 MB once unpacked. For anything bigger, use the unzip tool built into your computer. A large extraction takes longer than a small one, and the page may feel unresponsive until it finishes.',
             ],
             [
               'Can it open a .tar.gz or a .7z file?',

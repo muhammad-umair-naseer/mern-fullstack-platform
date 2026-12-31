@@ -67,8 +67,8 @@ export default function PdfSpreadsheetSuiteSeoArticle() {
         One PDF into one spreadsheet is a solved problem. The job that still
         eats afternoons is the pile: twelve monthly statements, a quarter of
         supplier invoices, a folder of reports that all belong in the same
-        workbook. This tool is built for the pile. Queue as many files as you
-        like, <strong>convert multiple PDF to Excel</strong> in one run, and
+        workbook. This tool is built for the pile. Queue up to 20 files at a
+        time, <strong>convert multiple PDF to Excel</strong> in one run, and
         download a single .xlsx with a worksheet for every page, each tab named
         after its source file. This <strong>PDF to spreadsheet</strong> guide
         covers what you get, how tabs are named, what needs tidying, and how to
@@ -179,7 +179,7 @@ export default function PdfSpreadsheetSuiteSeoArticle() {
         </p>
         <div className="grid md:grid-cols-3 gap-6 not-prose my-6">
           {[
-            ['Queue every PDF', 'Drop the files into the panel above or pick them from the chooser. “Add more” keeps adding; the X beside a file removes it. No file-count or size limit.'],
+            ['Queue every PDF', 'Drop the files into the panel above or pick them from the chooser. “Add more” keeps adding; the X beside a file removes it. Add up to 20 files and 100 MB at a time; each PDF can be up to 50 MB and 200 pages.'],
             ['Convert to Excel (.xlsx)', 'One click runs the whole queue. The progress readout names each file as it goes; cancel is available between files.'],
             ['Preview, then download', 'Click through the sheet tabs to check the result, then download. A single file is named after that PDF; a batch is extracted-tables.xlsx.'],
           ].map(([title, body], i) => (
@@ -506,7 +506,7 @@ export default function PdfSpreadsheetSuiteSeoArticle() {
           {[
             [
               'How do I convert multiple PDF to Excel at once for free?',
-              'Queue every PDF in the panel at the top of this page and click Convert to Excel. The batch becomes one .xlsx workbook with a worksheet for every page. No account, no email step, no watermark, no file cap.',
+              'Queue every PDF in the panel at the top of this page and click Convert to Excel. The batch becomes one .xlsx workbook with a worksheet for every page. No account, no email step and no watermark.',
             ],
             [
               'Can I get a PDF to spreadsheet free online without signing up?',
@@ -530,7 +530,7 @@ export default function PdfSpreadsheetSuiteSeoArticle() {
             ],
             [
               'What limits apply to bulk PDF conversion?',
-              'Use the displayed file-count and size limits. Keep batches small and check the resulting workbook.',
+              'This one has limits: add up to 20 PDFs and 100 MB at a time, with each PDF up to 50 MB and 200 pages. There is no daily quota. Keep filenames short enough that 31-character tab names stay distinct, and do not queue the same file twice.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

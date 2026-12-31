@@ -442,7 +442,7 @@ export default function PdfToExcelSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Genuinely free, no trial', 'No account, no email address, no card and no countdown. What you are using is the whole product, not a sampler.'],
-            ['No file size limit', 'A two-page invoice or a 400-page annual report. There is no premium tier above this one to upsell you to.'],
+            ['PDFs up to 50 MB and 200 pages', 'A two-page invoice or a 200-page annual report. There is no premium tier above this one to upsell you to.'],
             ['No watermark, no row cap', 'Free converters love to give you the first ten rows. Your workbook comes out complete and unstamped.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used for training or analytics.'],
             ['Preview before you download', 'Check the parsed grid sheet by sheet on screen first, so a bad extraction costs you seconds rather than a wasted download.'],
@@ -503,7 +503,7 @@ export default function PdfToExcelSeoArticle() {
             ],
             [
               'Is there a limit on file size or how many PDFs I can convert?',
-              'No. There is no size cap and no daily quota. Larger documents simply take longer to work through, and a laptop will get through a very long report faster than a phone will.',
+              'Each PDF can be up to 50 MB and 200 pages. Add up to 20 files and 100 MB at a time; there is no daily quota. Larger documents simply take longer to work through, and a laptop will get through a very long report faster than a phone will.',
             ],
             [
               'Are my documents safe when I convert them?',

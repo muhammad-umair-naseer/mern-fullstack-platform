@@ -510,7 +510,7 @@ export default function PdfProtectSeoArticle() {
             ['Real permission control', 'Printing, copying, modifying and annotating are four separate switches, not one blunt "secure" checkbox you cannot inspect.'],
             ['Your documents stay private', 'Files are never stored on our servers, never queued, never logged and never retained after your session.'],
             ['Nothing is used for training', 'Your documents are never fed into training data or analytics. A confidential file stays confidential by policy, not by luck.'],
-            ['No watermark, no imposed limit', 'The protected PDF comes back clean, with nothing stamped across the pages, and there is no page count or file-size cap imposed as policy. Very large or image-heavy documents are the honest exception — heavy files are heavy work, and one may not get through.'],
+            ['No watermark, PDFs up to 50 MB', 'The protected PDF comes back clean, with nothing stamped across the pages, and there is no page cap. Very large or image-heavy documents are the honest exception — heavy files are heavy work, and one may not get through.'],
             ['Your original is left alone', 'The lock is written to a new -protected.pdf copy, so you always keep an unencrypted master to work from.'],
           ].map(([title, body]) => (
             <div

@@ -466,7 +466,7 @@ export default function PdfRotateSeoArticle() {
           <span>
             It works from a phone as comfortably as from a laptop, so{' '}
             <strong>rotating a PDF on mobile</strong> needs no app store detour.
-            On a phone, a 300-page document is simply a lot of thumbnails to
+            On a phone, a 200-page document is simply a lot of thumbnails to
             scroll through, so a larger screen is easier to work through for long
             files. It sits alongside a wider set of{' '}
             <Link to="/tools" className="text-orange-600 font-semibold underline hover:text-orange-700">
@@ -507,7 +507,7 @@ export default function PdfRotateSeoArticle() {
             ],
             [
               'How long does a big PDF take to open in the rotator?',
-              'Every page is turned into a thumbnail before the rotate controls appear, so a few pages are ready almost immediately while a several-hundred-page scan needs a minute or so on the progress bar first. Nothing is lost while you wait, and the percentage readout keeps you posted.',
+              'Every page is turned into a thumbnail before the rotate controls appear, so a few pages are ready almost immediately while a scan near the 200-page limit needs a minute or so on the progress bar first. Nothing is lost while you wait, and the percentage readout keeps you posted.',
             ],
             [
               'What happens if I add something that is not a PDF?',

@@ -30,9 +30,9 @@ import {
  * ".gz" are all searched for and all fail here, so section 6 sends each of
  * them somewhere honest rather than pretending. The long-tail term that
  * qualifies "zip to tar converter" by where the processing runs was declined
- * outright: it asks for a description we do not publish. "no file size
- * limit" is used, because nothing in the code caps the size, with the caveat
- * that a multi-gigabyte archive can still fail to complete.
+ * outright: it asks for a description we do not publish. The limits
+ * stated are the enforced ones: 50 MB per archive (core/limits.js), 128 MB
+ * unpacked (core/zip.js).
  */
 export default function ArchiveConverterSeoArticle() {
   return (
@@ -415,10 +415,10 @@ export default function ArchiveConverterSeoArticle() {
         </ul>
         <p>
           On size: if an <strong>online converter says the file is too large</strong>{' '}
-          for a tar.gz, the cap is that site&rsquo;s business model, not the
-          format. Nothing here imposes one. Genuinely enormous archives, many
-          gigabytes, can still fail to complete; then extract, split the
-          contents into a few folders, and re-archive each with{' '}
+          for a tar.gz, the cap belongs to that site, not to the format.
+          This tool takes archives up to 50 MB, holding up to 128 MB once
+          unpacked. For anything bigger, extract it on your computer, split
+          the contents into a few folders, and re-archive each with{' '}
           <Link to="/tools/create-archive" className="text-orange-600 font-semibold underline hover:text-orange-700">
             create archive
           </Link>
@@ -435,7 +435,7 @@ export default function ArchiveConverterSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Free with no sign-up', 'An archive converter online free of accounts, email gates and trial counters. Every conversion, not just the first few.'],
-            ['No file size limit, no quota', 'A tar.gz to zip converter no file size limit is imposed on, and no files-per-day ceiling. Convert as many archives as you have.'],
+            ['Up to 50 MB, no quota', 'Each archive can be up to 50 MB, and 128 MB once unpacked. There is no files-per-day ceiling, so convert as many archives as you have.'],
             ['Honest about what is kept', 'File bytes and folder paths survive; permissions, timestamps and links do not. You read that here, not in a bug report afterwards.'],
             ['Every direction between three formats', 'ZIP, TAR and TAR.GZ in and out, including tar to tar.gz to add compression.'],
             ['Your archives stay private', 'Nothing you convert is stored on our servers, retained after your session, or used for training or analytics.'],

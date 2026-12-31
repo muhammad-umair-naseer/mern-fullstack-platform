@@ -406,7 +406,7 @@ export default function ImageConverterSeoArticle() {
           <Link to="/tools/pdf-jpg" className="text-orange-600 font-semibold underline hover:text-orange-700">
             PDF to JPG tool
           </Link>{' '}
-          takes any number of images at once, or convert each here and combine
+          takes up to 20 images at a time, or convert each here and combine
           them with the{' '}
           <Link to="/tools/pdf-merger" className="text-orange-600 font-semibold underline hover:text-orange-700">
             PDF merger
@@ -468,7 +468,7 @@ export default function ImageConverterSeoArticle() {
             ['Image converter, no signup', 'No account, no email, no trial that ends. Drop in a picture and convert it, every time.'],
             ['Image converter without watermark', 'Nothing is stamped on the output. The JPG, PNG, WebP or PDF you download is only your picture.'],
             ['A private image converter', 'Your files are never stored on our servers, nothing is retained after your session, and nothing is used for training or analytics. ID scans are safe here.'],
-            ['No file size cap', 'A full-resolution photograph or large scan is accepted as readily as a small icon. No paid tier holds a bigger limit back.'],
+            ['Files up to 50 MB', 'That is room for a full-resolution photograph or a large scan. No paid tier holds a bigger limit back.'],
             ['A real quality control', 'A 40–100% slider in steps of five, not a Low/Medium/High dropdown, with the resulting size shown before you download.'],
             ['Pixel-exact PDF pages', 'Image to PDF makes a page the exact size of the picture, no margins, orientation chosen for you.'],
           ].map(([title, body]) => (

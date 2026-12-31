@@ -417,8 +417,8 @@ export default function Mp3ToMp4SeoArticle() {
           A podcast episode with a logo is the classic use of this tool, and the
           cheapest way to give a show a YouTube presence. Use 720p: the image
           never moves, so the extra pixels of 1080p buy nothing, and an hour-long
-          episode renders faster at the smaller frame. The tool sets no file
-          size cap and no duration cap, so a long episode is allowed; it simply
+          episode renders faster at the smaller frame. The audio file can be
+          up to 50 MB, which is about 54 minutes at 128 kbps; a long episode
           takes longer than a three-minute single.
         </p>
         <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -460,7 +460,7 @@ export default function Mp3ToMp4SeoArticle() {
             ['MP3 to MP4 converter free online, every time', 'No trial, no daily quota, no premium tier holding back the 1080p preset. Every option on the panel is available to everyone.'],
             ['MP3 to MP4 no watermark', 'Nothing is stamped on the video, in any corner, at any size. What you preview is exactly what you download.'],
             ['MP3 to MP4 converter no signup', 'No account and no email address. Open the page, choose a file, press Convert.'],
-            ['MP3 to MP4 converter no file size limit', 'The tool enforces no cap on file size or duration. A two-hour mix is allowed; it takes longer, that is all.'],
+            ['Audio files up to 50 MB', 'That is about 54 minutes at 128 kbps. There is no separate limit on duration, so a lower bitrate fits a longer mix.'],
             ['Your files stay private', 'Your audio and artwork are never stored on our servers, never retained after your session, and never used for training or analytics.'],
             ['You know exactly what you get', 'H.264, yuv420p, AAC 128 kbps, video the length of the track, art fitted without stretching. Written down here rather than discovered after upload.'],
           ].map(([title, body]) => (
@@ -527,7 +527,7 @@ export default function Mp3ToMp4SeoArticle() {
             ],
             [
               'Is there a file size or length limit?',
-              'The tool enforces no file size cap and no duration cap. Long recordings and the 1080p preset take longer to render, so 720p is the quicker choice for an hour-long podcast, but there is no size at which the tool turns a file away.',
+              'Each file can be up to 50 MB, which is about 54 minutes of audio at 128 kbps. There is no separate limit on duration. Long recordings and the 1080p preset take longer to render, so 720p is the quicker choice for a long podcast.',
             ],
             [
               'Why is my converted video file so big, and how do I shrink it?',

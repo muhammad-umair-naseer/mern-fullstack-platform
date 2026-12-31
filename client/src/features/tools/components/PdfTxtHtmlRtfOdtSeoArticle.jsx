@@ -323,7 +323,7 @@ export default function PdfTxtHtmlRtfOdtSeoArticle() {
         </p>
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
-            ['Genuinely free, no account', 'No sign-up, no email, no card, no daily counter, no file-size cap set by policy. The tool on this page is the entire product.'],
+            ['Genuinely free, no account', 'No sign-up, no email, no card, no daily counter. PDFs can be up to 50 MB and 200 pages. The tool on this page is the entire product.'],
             ['Four formats, one extraction', 'TXT, HTML, RTF and ODT from the same box, each written properly for the programs that open it — not four thin pages redirecting to one engine.'],
             ['Headings kept as headings', 'Real heading styles in ODT, bold larger headings in RTF, h1/h2 in HTML, spacing in TXT. Structure you can navigate, not a flat dump.'],
             ['Your documents stay private', 'Files are never stored on our servers, never queued, never logged and never retained after your session, and never used for training.'],
@@ -358,7 +358,7 @@ export default function PdfTxtHtmlRtfOdtSeoArticle() {
           {[
             [
               'How do I convert a PDF to plain text for free?',
-              'Add the PDF to the tool at the top of this page, choose Plain text in the output box, and press Convert. A .txt file named after the PDF downloads, with a blank line before each heading and a page-break character between pages. No account, no watermark, no page limit.',
+              'Add the PDF to the tool at the top of this page, choose Plain text in the output box, and press Convert. A .txt file named after the PDF downloads, with a blank line before each heading and a page-break character between pages. No account and no watermark. The PDF can be up to 50 MB and 200 pages.',
             ],
             [
               'What is the difference between RTF and ODT?',

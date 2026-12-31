@@ -27,8 +27,8 @@ import {
  * re-time an existing animated GIF (a GIF dropped in contributes its first
  * frame only). Neither is promised. "Rotating gif" for product listings is
  * framed honestly as photos shot from several angles played as frames, not a
- * 360 spin effect. "Unlimited" is stated as "no imposed cap" rather than a
- * guarantee, because very large sets of very large images take longer.
+ * 360 spin effect. The limits stated, 20 files and
+ * 100 MB per selection, are the enforced ones (core/limits.js).
  *
  * Two things the code does that the article leans on: frames are appended in
  * the order they finish loading rather than the order they were picked, so
@@ -84,7 +84,7 @@ export default function GifMakerSeoArticle() {
           />
           <div className="p-4 bg-slate-900/90 border-t border-slate-800 text-center text-xs text-slate-400">
             <span>
-              Any number of still images in, one animated GIF out &mdash; with
+              Still images in, one animated GIF out &mdash; with
               the order, timing, fit and palette under your control.
             </span>
           </div>
@@ -198,7 +198,7 @@ export default function GifMakerSeoArticle() {
         </p>
         <div className="grid md:grid-cols-3 gap-6 not-prose my-6">
           {[
-            ['Add your images', 'Drag them onto the panel or use Add Images. Select as many as you like in one go — JPG, PNG, WebP, BMP and SVG are all accepted, and you can keep adding more afterwards.'],
+            ['Add your images', 'Drag them onto the panel or use Add Images. Select up to 20 in one go, 100 MB in total — JPG, PNG, WebP, BMP and SVG are all accepted, and you can keep adding more afterwards.'],
             ['Check the order', 'Each image becomes a numbered thumbnail. Frames appear in the order they finish loading, not always the order you picked them, so glance at the numbers and use the left and right arrows to fix any that landed out of place.'],
             ['Set the properties and generate', 'Dimensions, frame delay, image fit, colour count and the loop checkbox sit in one panel. Press Generate, watch the percentage climb, preview the result, and download animated.gif.'],
           ].map(([title, body], i) => (

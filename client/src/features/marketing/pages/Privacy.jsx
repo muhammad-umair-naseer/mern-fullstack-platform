@@ -28,6 +28,7 @@ const sections = [
         'Usage data: pages visited, actions taken, and time spent on the Services.',
         'Device & technical data: browser type, operating system, and general location inferred from your IP address.',
         'Cookies and similar technologies: used to keep the site working and to understand usage.',
+        'Server logs: your IP address, the page requested, the time and your browser. We keep these for up to 90 days for security and troubleshooting.',
       ] },
     ],
   },
@@ -156,7 +157,7 @@ export default function Privacy() {
       seo={{ title: "Privacy Policy", description: "How Cortexis Solution Hub collects, uses and protects your personal data across our website, courses and internship applications.", path: "/privacy" }}
       title={[{ text: 'Privacy ' }, { text: 'Policy', grad: true }]}
       subtitle="How Cortexis Solution Hub collects, uses, and protects your personal information across our website, courses, and programs."
-      lastUpdated="November 25, 2026"
+      lastUpdated="December 31, 2026"
       sections={sections}
     />
   );

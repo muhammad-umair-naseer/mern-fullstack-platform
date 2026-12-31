@@ -81,8 +81,8 @@ export default function PdfPageRemoverSeoArticle() {
         sending a clean six-page document and apologising for a
         twenty-three-page one. The tool above lets you{' '}
         <strong>remove pages from a PDF free</strong>, by eye, with a thumbnail
-        of every page in front of you &mdash; no account, no watermark and no
-        size cap. This guide covers how <strong>PDF page removal</strong> works,
+        of every page in front of you &mdash; no account and no watermark.
+        This guide covers how <strong>PDF page removal</strong> works,
         which pages to strike, and where it stops.
       </p>
 
@@ -423,11 +423,10 @@ export default function PdfPageRemoverSeoArticle() {
           will put a password back on the finished document.
         </p>
         <p>
-          On size: there is no file size cap and no page limit, and no daily
-          allowance ticking down. One document at a time, as many documents as
-          you like. A four-hundred-page file naturally takes a moment longer to
-          draw all its thumbnails than a ten-page one, but nothing artificial
-          stops you. A progress bar reports each stage of the save &mdash;
+          On size: a PDF can be up to 50 MB and 200 pages, with no daily
+          allowance ticking down. One document at a time, as many documents
+          as you like. A two-hundred-page file naturally takes a moment
+          longer to draw all its thumbnails than a ten-page one. A progress bar reports each stage of the save &mdash;
           opening the document, extracting the pages you kept, writing the
           revised file &mdash; and the finished panel tells you exactly how many
           pages went and how many remain, so you can check the arithmetic before
@@ -510,7 +509,7 @@ export default function PdfPageRemoverSeoArticle() {
             ['You see the page before you cut it', 'A thumbnail of every page in the document, with a clear DELETE or KEEP label on each. No typing page numbers and hoping.'],
             ['No watermark on the output', 'Your trimmed PDF comes out clean. Nothing is stamped across it and nothing is appended to the last page.'],
             ['Your documents stay private', 'Files are never stored on our servers, never retained after your session, and never used to train or analyse anything.'],
-            ['No size cap and no daily limit', 'Trim a two-page memo or a four-hundred-page manual, as often as you like. There is no tier above this one to upsell you to.'],
+            ['PDFs up to 50 MB and 200 pages', 'Trim a two-page memo or a two-hundred-page manual, as often as you like. There is no tier above this one to upsell you to.'],
             ['Odd and even in one click', 'The duplex-scanner problem — an empty page behind every real one — is a single control rather than two hundred clicks.'],
           ].map(([title, body]) => (
             <div

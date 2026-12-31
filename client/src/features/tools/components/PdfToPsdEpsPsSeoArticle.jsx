@@ -454,7 +454,7 @@ export default function PdfToPsdEpsPsSeoArticle() {
         <div className="grid sm:grid-cols-2 gap-5 not-prose my-6">
           {[
             ['Free with no sign-up', 'A PDF to PSD converter with no signup, no email, no trial countdown and no daily allowance. Every export is free, not just the first few.'],
-            ['No file size limit or page cap', 'No quota on how large the PDF is or how many pages it has. The only ceiling is the size of the export itself at very high DPI, which section 4 lets you predict.'],
+            ['PDFs up to 50 MB and 200 pages', 'Split a longer document first. The other ceiling is the size of the export itself at very high DPI, which section 4 lets you predict.'],
             ['Three formats, one panel', 'PSD, EPS and PS from the same preview and settings, so a job that needs two of them is a menu change, not a second tool.'],
             ['Real DPI choices', 'Four explicit resolutions from 72 to 600 DPI instead of a vague quality dropdown, with the size of each spelled out here.'],
             ['Your documents stay private', 'Your files are never stored on our servers, nothing is retained after your session, and nothing is used for training or analytics.'],
@@ -523,7 +523,7 @@ export default function PdfToPsdEpsPsSeoArticle() {
             ],
             [
               'Is there a file size limit, and can I convert a whole document?',
-              'No file size limit, no page cap and no daily quota. Choose All Pages with PSD or EPS for a ZIP with one file per page, or PS for a single multi-page PostScript document. At 600 DPI on a long document the export itself can become too large to finish, so test one page first.',
+              'Each PDF can be up to 50 MB and 200 pages. There is no daily quota. Choose All Pages with PSD or EPS for a ZIP with one file per page, or PS for a single multi-page PostScript document. At 600 DPI on a long document the export itself can become too large to finish, so test one page first.',
             ],
           ].map(([q, a]) => (
             <div key={q}>

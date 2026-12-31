@@ -404,8 +404,8 @@ export default function DiffCheckerSeoArticle() {
           </li>
         </ul>
         <p>
-          There is no hard size limit, but very large files that differ on
-          almost every line can feel slow; compare the relevant section
+          A file can be up to 50 MB, but large files that differ on almost
+          every line can feel slow; compare the relevant section
           instead.
         </p>
       </section>
